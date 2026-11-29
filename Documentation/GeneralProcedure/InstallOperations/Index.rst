@@ -26,6 +26,6 @@ The installation with composer is the preferred way for modern TYPO3 Installatio
 I don't prefer the old way to install the extension in the TYPO3 Extension Manager. If you still use this installation
 method, you can find infos here: :ref:`Managing Extensions - Legacy Guide <t3coreapi:extensions-legacy-management>`.
 
-After installing `operations`, the next steps are to load and configure the TypoScript.
-That is necessary to get `operations` working. I described this already here in the docs:
-:ref:`TypoScript Configuration <typoscript-configuration>`.
+After installing `operations`, the next steps are to add the site set to your site and to configure the
+settings. That is necessary to get `operations` working. I described this already here in the docs:
+:ref:`Site set and settings <site-set>`.

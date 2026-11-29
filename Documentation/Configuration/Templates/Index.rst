@@ -13,7 +13,7 @@ Use your own template files
 
 If you need changes on the Fluid template files, you should copy the needed
 files to your :ref:`Site Package <t3start:creating-a-site-package>`.
-You need the same folder structure as described her:
+You need the same folder structure as described here:
 :ref:`Fluid Templates <t3sitepackage:fluid-templates>`.
 Please copy the needed folders and files in your
 :ref:`Site Package <t3start:creating-a-site-package>` ``Resources/Private`` folder.
@@ -31,36 +31,37 @@ You don't need to copy all files. Just copy the files and folders you need.
 
    If you copy files from subfolders, you must keep the existing subfolder
    structure also in your Site Packages!
-   That means ``Templates/Operation/List.html`` must be copied to a subfolder
-   ``Operation`` in your ``Templates`` folder.
+   That means ``Templates/Operation/List.fluid.html`` must be copied to a
+   subfolder ``Operation`` in your ``Templates`` folder.
 
-After that you can change the paths in constants to your own
-:ref:`Site Package <t3start:creating-a-site-package>` or in
-:ref:`Constants Editor <t3tsref:constant-editor>`.
+After that you can change the paths to your own
+:ref:`Site Package <t3start:creating-a-site-package>` in the
+:ref:`site settings <site-set>`.
 This way you can edit some files but not all. It's easier to check differences
 if you upgrade `operations`.
 Probably you have to change less files after updating.
 
 
-Change the templates paths in TypoScript constants
-""""""""""""""""""""""""""""""""""""""""""""""""""
-Here an example for TypoScript constants to change the paths to Fluid templates.
+Change the template paths in the site settings
+""""""""""""""""""""""""""""""""""""""""""""""
+Set the paths in the module :guilabel:`Sites > Settings` (category "Operations")
+or in the file :file:`config/sites/<identifier>/settings.yaml`:
 
-.. code-block:: typoscript
+.. code-block:: yaml
 
-   plugin.tx_operations {
-           view {
-                   templateRootPath = EXT:your_site_package/Resources/Private/Extensions/operations/Templates/
-                   partialRootPath = EXT:your_site_package/Resources/Private/Extensions/operations/Partials/
-                   layoutRootPath = EXT:your_site_package/Resources/Private/Extensions/operations/Layouts/
-           }
-   }
+   operations:
+     view:
+       templateRootPath: 'EXT:your_site_package/Resources/Private/Extensions/operations/Templates/'
+       partialRootPath: 'EXT:your_site_package/Resources/Private/Extensions/operations/Partials/'
+       layoutRootPath: 'EXT:your_site_package/Resources/Private/Extensions/operations/Layouts/'
+
+Without site set, use the TypoScript constants
+:typoscript:`plugin.tx_operations.view.templateRootPath`,
+:typoscript:`partialRootPath` and :typoscript:`layoutRootPath` instead.
 
 .. tip::
 
-   Some setting should be placed in Site Package and some are better placed
-   in database.
-   Example: :typoscript:`storagePid` should better set in database, but
-   :typoscript:`itemsPerPage` is more an default setting which can be used in
-   different environments in generally. It doesn't depends on the data in
-   database (e.g. different pages/uids)
+   Settings which depend on the data in the database, e.g. the uid of the
+   storage page, belong to the settings of the site. General settings like the
+   template paths can also be set in the site set of your site package, so
+   they are the same in all environments.

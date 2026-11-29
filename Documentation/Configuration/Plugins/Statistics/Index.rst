@@ -15,10 +15,10 @@ Statistics configuration
 Display operations statistics
 =============================
 
-Add a content element type "Operation Statistics view". Set category if
-you want and the last years to show.
-Of courses, storage pid should be already set in TypoScript.
-If not you have to set this in plugin settings too.
+Add a content element of the type "Operations statistics". Set a category if
+you want and the number of years to show.
+The storage page should already be set in the :ref:`site settings <site-set>`.
+If not, you have to set it in the content element too.
 
 This will show you all operations grouped by type and year depending on the
 settings you did.
@@ -32,21 +32,18 @@ Years without any operations will be ignored.
 Change JavaScript for statistics
 ================================
 
-If you need adapting the chart, please use your own JavaScript file and change the path to it in template file:
-``Resources/Private/Templates/Operation/Statistics.html``
+If you need to adapt the chart, use your own JavaScript file and change the path to it in the template file
+``Resources/Private/Templates/Operation/Statistics.fluid.html``:
 
 .. code-block:: html
 
-    <f:section name="FooterAssets">
-        <!-- chart library -->
-        <script src="{f:uri.resource(path: 'Js/Chart.js')}"></script>
-        <!-- change path to your own js file if you need -->
-        <script src="{f:uri.resource(path: 'Js/OperationsChart.js')}"></script>
-    </f:section>
+    <!-- chart library (Chart.js 2.9) -->
+    <f:asset.script identifier="operationsChartLibrary" src="EXT:operations/Resources/Public/Js/Chart.js"/>
+    <!-- change the path to your own JavaScript file -->
+    <f:asset.script identifier="operationsChart" src="EXT:your_site_package/Resources/Public/JavaScript/MyChart.js"/>
 
-I suggest to put those things in an own :ref:`Site Package <t3start:creating-a-site-package>`.
-Change the path in your own template files. using your own template files is described
-here :ref:`Templates <fluid-template-files>`.
+I suggest to put those things in your own :ref:`Site Package <t3start:creating-a-site-package>`.
+Using your own template files is described here: :ref:`Templates <fluid-template-files>`.
 
 
 .. attention::
@@ -61,4 +58,4 @@ here :ref:`Templates <fluid-template-files>`.
 
    You can build a switch with little JavaScript that toggles the view.
    Showing the table or the chart.
-   That is helpful for people with a disabilities.
+   That is helpful for people with disabilities.

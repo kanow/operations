@@ -19,7 +19,7 @@ da diese bei den Einsätzen später benötigt werden.
 .. rst-class:: bignums
 
 
-1. Geht zum Modul :guilabel:`"Web" > "Liste"` und wählt im Seitenbaum den SysOrdner für die Einsatzdaten aus.
+1. Geht zum Modul :guilabel:`Content > Records` und wählt im Seitenbaum den SysOrdner für die Einsatzdaten aus.
 
    .. image:: /Images/Backend/sysfolder-operations.png
       :alt: SysOrdner für die Einsatzdaten
@@ -54,51 +54,22 @@ da diese bei den Einsätzen später benötigt werden.
 
    .. tip::
 
-      Create a root/main category first that is the parent category for all operation categories.
-      You can restrict the visibility of categories in frontend plugins and in operation data with the
-      setting in Site Configuration.
+      Legt zuerst eine Root-/Hauptkategorie an, die die Elternkategorie für alle Einsatzkategorien ist.
+      Mit einer Einstellung in den Site-Einstellungen könnt ihr dann die sichtbaren Kategorien in den
+      Plugins und bei den Einsatzdaten einschränken.
 
-5. Setzt die Root-Kategorie in eurer SiteConfiguration um die Anzeige der Kategorien in den Datensätzen und
-   den Plugins auf die Einsatzkategorien einzuschränken. Wenn ihr noch keine "Site Configuration" habt, erstellt
-   eine im :guilabel:`"Seiten Verwaltung" > "Seiten"` Modul.
+5. Setzt die Uid der Root-Kategorie in den Site-Einstellungen, um die Anzeige der Kategorien in den Datensätzen
+   und den Plugins auf die Einsatzkategorien einzuschränken. Geht dazu zum Modul :guilabel:`Sites > Settings`,
+   bearbeitet die Einstellungen eurer Site und setzt in der Kategorie „Operations“ die „Root category“.
 
-   .. image:: /Images/Backend/module-siteconfig.png
-      :alt: Modul für Seitenkonfiguration
-      :class: with-shadow
+   Die Einstellung wird in der Datei :file:`config/sites/<identifier>/settings.yaml` gespeichert:
 
-   |
+   .. code-block:: yaml
 
-   .. image:: /Images/Backend/button-addsiteconfiguration.png
-      :alt: Button Eine neue Seitenkonfiguration anlegen
-      :class: with-shadow
-
-   |
-
-   Wenn ihr eine neue "Site Configuration" erstellt habt, wurde ein Ordner dafür erstellt.
-   Normalerweise ist das im Ordner :file:`<project-root>/config/sites/<identifier>/`.
-   Dort findet ihr dann eine Datei namens :file:`config.yaml`.
-
-   .. note::
-      Wenn ihr keine Composer basierte Installation habt, befindet sich der config Ordner in :file:`typo3conf/sites`.
-      Wenn eure Installation Composer basiert ist, findet ihr den config Ordner in :file:`<project-root>/config/sites`.
+      operations:
+        rootCategory: 2
 
    .. tip::
-      Fügt diesen Ordner eurer Versionsverwaltung hinzu wenn ihr eine nutzt.
+      Fügt den Ordner :file:`config/sites/` eurer Versionsverwaltung hinzu, wenn ihr eine nutzt.
 
-   Öffnet diese Datei mit einem Text-Editor eurer Wahl und fügt das `settings` auf der ersten Ebene mit ein.
-   Hier ein paar Zeilen Beispiel Code mit dem extra eingefügten Setting für die Root Kategorie `rootCategory`.
-
-   .. code:: yaml
-
-      rootPageId: 1
-      base: 'https://typo3-11.ddev.site/'
-      settings:
-        operations:
-          rootCategory: 2
-      ...
-
-   |
-
-   Sicher, man braucht mehr als nur diese paar Zeilen für eine funktionierende "Site Configuration".
-   Das soll nur ein Beispiel sein wie und wo ihr zusätzliche Einstellungen mittels der Angabe von `settings`
-   dort einfügen könnt.
+   Siehe auch :ref:`Site Set und Einstellungen <site-set>`.

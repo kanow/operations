@@ -21,8 +21,8 @@ Der News/Meldungen Ordner hier in den Screenshots ist einfach nur in meiner
 Entwicklungsumgebung enthalten und für den laufenden Betrieb der Extension
 nicht notwendig.
 
-Ihr solltet den Seitenbaum anlegen bevor ihr mit der TypoScript Konfiguration
-beginnt. Oft braucht ihr Uid Angaben von Seiten die wichtig sind und die ihr
+Ihr solltet den Seitenbaum anlegen, bevor ihr mit der Konfiguration der
+Einstellungen beginnt. Oft braucht ihr Uid Angaben von Seiten die wichtig sind und die ihr
 dann eventuell erst einmal anlegen müsst.
 Das macht es unnötig kompliziert.
 

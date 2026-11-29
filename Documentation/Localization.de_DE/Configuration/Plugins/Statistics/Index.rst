@@ -8,20 +8,20 @@
 .. _plugin-statistics:
 
 ==========================
-Statistiken  Konfiguration
-==========================
+Statistik-Konfiguration
+=======================
 
 
 Einsatzstatistik(en) anzeigen
 =============================
 
 Erstellt einfach ein neues Inhaltselement vom Typ
-"Einstzverwaltung Statistiken".
+"Operations statistics".
 Wenn ihr wollt, könnt ihr noch eine Kategorieauswahl vornehmen und ihr solltet
 die Anzahl der zurückliegenden Jahre einstellen.
-Ich gehe davon aus, dass die Einstellungen für den SysOrdner mit den
-Einsatzdaten im TypoScript bereits gesetzt wurde.
-Wenn nicht, müsste ihr das natürlich auch noch im Plugin einstellen.
+Ich gehe davon aus, dass der SysOrdner mit den Einsatzdaten in den
+:ref:`Site-Einstellungen <site-set>` bereits gesetzt wurde.
+Wenn nicht, müsst ihr das natürlich auch noch im Inhaltselement einstellen.
 
 Das Plugin zeigt euch im Frontend eine Statistik der Einsätze gruppiert nach
 Jahr und Typ.
@@ -36,17 +36,15 @@ JavaScript für Statistiken anpassen
 ===================================
 
 Wenn ihr die Statistiken anpassen wollt, könnt ihr das mit einem eigenen JavaScript machen. Kopiert dazu die
-Templatedatei ``Resources/Private/Templates/Operation/Statistics.html`` an einen Ort eurer Wahl
+Templatedatei ``Resources/Private/Templates/Operation/Statistics.fluid.html`` an einen Ort eurer Wahl
 und passt den Pfad für das JavaScript hier an:
 
 .. code-block:: html
 
-    <f:section name="FooterAssets">
-        <!-- chart library -->
-        <script src="{f:uri.resource(path: 'Js/Chart.js')}"></script>
-        <!-- change path to your own js file if you need -->
-        <script src="{f:uri.resource(path: 'Js/MyChart.js')}"></script>
-    </f:section>
+    <!-- Chart-Bibliothek (Chart.js 2.9) -->
+    <f:asset.script identifier="operationsChartLibrary" src="EXT:operations/Resources/Public/Js/Chart.js"/>
+    <!-- Pfad zu eurer eigenen JavaScript-Datei -->
+    <f:asset.script identifier="operationsChart" src="EXT:your_site_package/Resources/Public/JavaScript/MyChart.js"/>
 
 Am besten nutzt ihr dafür ein eigenes :ref:`Site Package / Theme Extension <t3start:creating-a-site-package>`.
 

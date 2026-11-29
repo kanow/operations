@@ -18,14 +18,14 @@ Die meisten wichtigen Einstellungen könnt ihr im Reiter Plugin vornehmen.
    Unterhalb des Titels für die Felder findet ihr Beschreibungen zu den
    einzelnen Einstellungen.
 
-Diese Einstellungen können aber auch über TypoScript vorgenommen werden.
-Die Einstellungen im Inhaltselement überschreiben immer die Einstellungen
-aus dem TypoScript.
+Die meisten dieser Einstellungen können auch in den
+:ref:`Site-Einstellungen <site-set>` oder im TypoScript vorgenommen werden.
+Die Einstellungen im Inhaltselement überschreiben diese aber immer.
 
 .. tip::
 
-   Dadurch könnt ihr im TypoScript Standards definieren, die ihr bei Bedarf
-   in den einzelnen Inhaltselementen überschreiben könnt.
+   Dadurch könnt ihr in den Site-Einstellungen Standards definieren, die
+   ihr bei Bedarf in den einzelnen Inhaltselementen überschreiben könnt.
 
 .. _different-content-types:
 

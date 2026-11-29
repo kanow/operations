@@ -26,6 +26,6 @@ you want or ignore it.
 
 .. tip::
 
-   Set a :yaml:`rootCategory` in your :ref:`Site Configuration <t3coreapi:sitehandling-basics>` to restrict the displayed categories in your operation
-   data and plugins in backend. This is useful if you have a multi domain instance.
-   This way you can use different categories for each site.
+   Set the site setting :yaml:`operations.rootCategory` (see :ref:`Site set and settings <site-set>`) to restrict
+   the displayed categories in your operation data and plugins in backend. This is useful if you have a multi
+   domain instance. This way you can use different categories for each site.

@@ -19,13 +19,15 @@ Depending on used content element you have different settings in the tab
 
    You find description for those settings below the field title.
 
-Those setting can also be set by using TypoScript but settings in the content
-element always overrides those settings from TypoScript.
+Most of these settings can also be set in the :ref:`site settings <site-set>`
+or in TypoScript, but the settings in the content element always override
+them.
 
 .. tip::
 
-   With that behaviour it's possible to set default settings in TypoScript
-   and override it in a Plugin for some pages, if necessary.
+   With that behaviour it's possible to set default settings in the site
+   settings and override them in a content element for some pages, if
+   necessary.
 
 .. _different-content-types:
 
