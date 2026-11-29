@@ -54,6 +54,11 @@
       "typo3/cms-composer-installers": true
     },
     "bin-dir": ".Build/bin",
+    "policy": {
+      "advisories": {
+        "block": false
+      }
+    },
     "vendor-dir": ".Build/vendor"
   },
   "extra": {
