@@ -43,7 +43,7 @@ und passt den Pfad für das JavaScript hier an:
 
     <f:section name="FooterAssets">
         <!-- chart library -->
-        <script src="{f:uri.resource(path: 'Js/Chart.bundle.js')}"></script>
+        <script src="{f:uri.resource(path: 'Js/Chart.js')}"></script>
         <!-- change path to your own js file if you need -->
         <script src="{f:uri.resource(path: 'Js/MyChart.js')}"></script>
     </f:section>

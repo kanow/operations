@@ -39,7 +39,7 @@ If you need adapting the chart, please use your own JavaScript file and change t
 
     <f:section name="FooterAssets">
         <!-- chart library -->
-        <script src="{f:uri.resource(path: 'Js/Chart.bundle.js')}"></script>
+        <script src="{f:uri.resource(path: 'Js/Chart.js')}"></script>
         <!-- change path to your own js file if you need -->
         <script src="{f:uri.resource(path: 'Js/OperationsChart.js')}"></script>
     </f:section>

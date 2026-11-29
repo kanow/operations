@@ -39,6 +39,14 @@ removed. Before, they loaded jQuery 2.0.3 from the Google CDN by default, a
 version with known vulnerabilities. If your own scripts or templates need
 jQuery, include it yourself, e.g. in your site package.
 
+Chart.js for the statistics was updated from 2.7.0 to 2.9.4 (CVE-2020-7746).
+The file `Resources/Public/Js/Chart.bundle.js` was replaced by
+`Resources/Public/Js/Chart.js`, which does not contain moment.js anymore.
+The bar chart of the statistics does not need it, and the bundled moment.js
+versions have known vulnerabilities. If you use your own `Statistics`
+template, change the path of the chart library to `Js/Chart.js`. If your own
+chart script uses a time axis, include moment.js yourself before Chart.js.
+
 Changed behaviour
 ^^^^^^^^^^^^^^^^^
 

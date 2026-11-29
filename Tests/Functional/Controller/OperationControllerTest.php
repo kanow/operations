@@ -576,7 +576,7 @@ final class OperationControllerTest extends FunctionalTestCase
     {
         $html = $this->renderStatisticsWithOperations();
 
-        self::assertSame(1, substr_count($html, 'Resources/Public/Js/Chart.bundle.js'));
+        self::assertSame(1, substr_count($html, 'Resources/Public/Js/Chart.js'));
         self::assertSame(1, substr_count($html, 'Resources/Public/Js/OperationsChart.js'));
     }
 
@@ -586,7 +586,7 @@ final class OperationControllerTest extends FunctionalTestCase
         $html = $this->renderStatisticsWithOperations();
 
         self::assertStringNotContainsStringIgnoringCase('jquery', $html);
-        $this->assertStringOccursBefore('Resources/Public/Js/Chart.bundle.js', 'Resources/Public/Js/OperationsChart.js', $html);
+        $this->assertStringOccursBefore('Resources/Public/Js/Chart.js', 'Resources/Public/Js/OperationsChart.js', $html);
     }
 
     #[Test]
