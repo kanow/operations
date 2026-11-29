@@ -183,6 +183,28 @@ final class OperationControllerTest extends FunctionalTestCase
     }
 
     #[Test]
+    public function listActionOffersOnlyYearsOfOperationsFromRecordStoragePageInFilter(): void
+    {
+        $this->importCSVDataSet(self::FIXTURES_PATH . 'OperationOnOtherPageInOtherYear.csv');
+
+        $html = $this->renderListWithOperations();
+
+        self::assertStringContainsString('<option value="2023">2023</option>', $html);
+        self::assertStringNotContainsString('<option value="2019">2019</option>', $html);
+    }
+
+    #[Test]
+    public function searchActionOffersOnlyYearsOfOperationsFromRecordStoragePageInFilter(): void
+    {
+        $this->importCSVDataSet(self::FIXTURES_PATH . 'OperationOnOtherPageInOtherYear.csv');
+
+        $html = $this->renderSearchWithOperations(['searchstring' => 'fire']);
+
+        self::assertStringContainsString('<option value="2022">2022</option>', $html);
+        self::assertStringNotContainsString('<option value="2019">2019</option>', $html);
+    }
+
+    #[Test]
     public function listActionWithHideFilterInFlexFormDoesNotRenderFilterForm(): void
     {
         $html = $this->renderListWithOperations('ListContentElementWithHiddenFilter.csv');
