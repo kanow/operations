@@ -2,8 +2,12 @@
 
 namespace Kanow\Operations\Controller;
 
+use TYPO3\CMS\Core\Cache\CacheDataCollector;
+use TYPO3\CMS\Core\Cache\CacheTag;
 use TYPO3\CMS\Core\View\ViewInterface;
+use TYPO3\CMS\Extbase\DomainObject\AbstractEntity;
 use TYPO3\CMS\Extbase\Mvc\Controller\ActionController;
+use TYPO3\CMS\Frontend\Controller\TypoScriptFrontendController;
 
 /***************************************************************
  *  Copyright notice
@@ -43,5 +47,46 @@ class BaseController extends ActionController
     protected function initializeView(ViewInterface $view): void
     {
         $view->assign('contentObjectData', $this->request->getAttribute('currentContentObject')->data);
+    }
+
+    /**
+     * Tags the cached page with the records of a table, so that the page cache is flushed
+     * whenever a record of the table is changed, hidden or deleted. This does not depend
+     * on the core feature "frontend.cache.autoTagging" (TYPO3 13.3+), which does not exist in TYPO3 12.
+     *
+     * The DataHandler flushes the tags "<table>" and "<table>_<uid>" on every change of a record.
+     * A list uses the tag "<table>", so that new records are shown as well.
+     */
+    protected function addCacheTagForTable(string $table): void
+    {
+        $this->addCacheTag($table);
+    }
+
+    /**
+     * Tags the cached page with a single record, see addCacheTagForTable().
+     */
+    protected function addCacheTagForRecord(string $table, AbstractEntity $record): void
+    {
+        $uid = $record->getUid();
+        if ($uid !== null) {
+            $this->addCacheTag($table . '_' . $uid);
+        }
+    }
+
+    /**
+     * TYPO3 13.3+ collects the cache tags in the request attribute "frontend.cache.collector".
+     * TYPO3 12 (and 13 before 13.3) only knows the cache tags of the TypoScriptFrontendController.
+     */
+    private function addCacheTag(string $tag): void
+    {
+        $cacheDataCollector = $this->request->getAttribute('frontend.cache.collector');
+        if ($cacheDataCollector instanceof CacheDataCollector) {
+            $cacheDataCollector->addCacheTags(new CacheTag($tag));
+            return;
+        }
+        $typoScriptFrontendController = $GLOBALS['TSFE'] ?? null;
+        if ($typoScriptFrontendController instanceof TypoScriptFrontendController) {
+            $typoScriptFrontendController->addCacheTags([$tag]);
+        }
     }
 }

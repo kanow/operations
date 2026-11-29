@@ -53,3 +53,7 @@ parameters:
         - '$_FILES'
         - '$_SERVER'
       message: 'Use PSR-7 API instead'
+
+  typo3:
+    requestGetAttributeMapping:
+      frontend.cache.collector: TYPO3\CMS\Core\Cache\CacheDataCollector|null

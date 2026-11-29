@@ -109,6 +109,7 @@ class OperationController extends BaseController
     {
         $demand = $this->createDemandObjectFromSettings(null);
         $operations = $this->operationRepository->findDemanded($demand, $this->settings);
+        $this->addCacheTagForTable('tx_operations_domain_model_operation');
         $types = $this->typeRepository->findAll();
         $years = $this->generateYearsOfPluginOperations();
 
@@ -203,6 +204,7 @@ class OperationController extends BaseController
      */
     public function showAction(Operation $operation): ResponseInterface
     {
+        $this->addCacheTagForRecord('tx_operations_domain_model_operation', $operation);
         $this->view->assign('operation', $operation);
         return $this->htmlResponse();
     }

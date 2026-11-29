@@ -51,6 +51,7 @@ class ResourceController extends BaseController
     public function listAction(): ResponseInterface
     {
         $resources = $this->resourceRepository->findAll();
+        $this->addCacheTagForTable('tx_operations_domain_model_resource');
         $this->view->assign('resources', $resources);
         return $this->htmlResponse();
     }
@@ -62,6 +63,7 @@ class ResourceController extends BaseController
      */
     public function showAction(Resource $resource): ResponseInterface
     {
+        $this->addCacheTagForRecord('tx_operations_domain_model_resource', $resource);
         $this->view->assign('resource', $resource);
         return $this->htmlResponse();
     }
