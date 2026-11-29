@@ -99,7 +99,7 @@ parameters:
 		-
 			rawMessage: 'Parameter #2 $currentPageNumber of class TYPO3\CMS\Extbase\Pagination\QueryResultPaginator constructor expects int, mixed given.'
 			identifier: argument.type
-			count: 2
+			count: 1
 			path: ../../../Classes/Controller/OperationController.php
 
 		-

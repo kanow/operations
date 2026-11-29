@@ -8,6 +8,7 @@ use Kanow\Operations\Controller\BaseController;
 use Kanow\Operations\Controller\OperationController;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\Test;
+use TYPO3\CMS\Core\Http\Stream;
 use TYPO3\CMS\Extbase\Mvc\Controller\Exception\RequiredArgumentMissingException;
 use TYPO3\CMS\Extbase\Property\Exception\TargetNotFoundException;
 use TYPO3\TestingFramework\Core\Functional\Framework\Frontend\InternalRequest;
@@ -85,7 +86,10 @@ final class OperationControllerTest extends FunctionalTestCase
         $this->importCSVDataSet(self::FIXTURES_PATH . 'Operations.csv');
         $this->importCSVDataSet(self::FIXTURES_PATH . 'ListContentElement.csv');
 
-        $queryParameters = [];
+        $queryParameters = [
+            'tx_operations_pi1[controller]' => 'Operation',
+            'tx_operations_pi1[action]' => 'search',
+        ];
         foreach ($demand as $property => $value) {
             $queryParameters['tx_operations_pi1[demand][' . $property . ']'] = $value;
         }
@@ -299,7 +303,7 @@ final class OperationControllerTest extends FunctionalTestCase
     }
 
     #[Test]
-    public function listActionWithDemandForwardsToSearchActionAndFiltersBySearchString(): void
+    public function searchActionFiltersBySearchStringAndKeepsTheDemandInPaginationLinks(): void
     {
         $html = $this->renderSearchWithOperations(['searchstring' => 'fire']);
 
@@ -310,6 +314,50 @@ final class OperationControllerTest extends FunctionalTestCase
         // The pagination links of the search action keep the demand
         self::assertStringContainsString('tx_operations_pi1%5Baction%5D=search', $html);
         self::assertStringContainsString('tx_operations_pi1%5Bdemand%5D%5Bsearchstring%5D=fire', $html);
+    }
+
+    /**
+     * The list action is cached, so a demand of the visitor must not change its output.
+     */
+    #[Test]
+    public function listActionIgnoresDemandInQueryParameters(): void
+    {
+        $this->importCSVDataSet(self::FIXTURES_PATH . 'Operations.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . 'ListContentElement.csv');
+
+        $html = $this->renderPage(self::LIST_PAGE_UID, ['tx_operations_pi1[demand][searchstring]' => 'no-match']);
+
+        self::assertStringContainsString('Kitchen fire', $html);
+        self::assertStringContainsString('Car accident', $html);
+        self::assertStringNotContainsString('No results', $html);
+        self::assertStringNotContainsString('no-match', $html);
+    }
+
+    #[Test]
+    public function listActionIgnoresDemandAndCurrentPageInRequestBody(): void
+    {
+        $this->importCSVDataSet(self::FIXTURES_PATH . 'TwelveOperations.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . 'ListContentElement.csv');
+
+        $body = new Stream('php://temp', 'rw');
+        $body->write(http_build_query([
+            'tx_operations_pi1' => [
+                'demand' => ['searchstring' => 'no-match'],
+                'currentPage' => 2,
+            ],
+        ]));
+        $request = (new InternalRequest())
+            ->withPageId(self::LIST_PAGE_UID)
+            ->withMethod('POST')
+            ->withHeader('Content-Type', 'application/x-www-form-urlencoded')
+            ->withBody($body);
+        $response = $this->executeFrontendSubRequest($request);
+        $html = (string)$response->getBody();
+
+        self::assertSame(200, $response->getStatusCode());
+        self::assertStringContainsString('12 operations found', $html);
+        self::assertStringContainsString('Visible Operations: 1 - 10', $html);
+        self::assertStringNotContainsString('no-match', $html);
     }
 
     #[Test]

@@ -54,6 +54,13 @@ still as expected after the update.
       }
    }
 
+The cached list action of the plugin "Operation list" no longer evaluates a
+filter (`tx_operations_pi1[demand]`) or a page number from the request body.
+Before, a filtered list could end up in the page cache and was then shown to
+all visitors. Filtering is done by the search action only, which the filter
+form already uses. Old links to the list action with a filter now show the
+unfiltered list.
+
 Renamed language files
 ^^^^^^^^^^^^^^^^^^^^^^
 
