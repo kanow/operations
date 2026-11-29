@@ -111,6 +111,7 @@ final class CategoryServiceTest extends UnitTestCase
     {
         $root = $this->createCategory('Root', null, 1);
         $root->setParent($root);
+
         $child = $this->createCategory('Child', $root, 2);
         $repository = self::createStub(CategoryRepository::class);
         $repository->method('findAll')->willReturn($this->createQueryResult([$root, $child]));

@@ -7,6 +7,7 @@ namespace Kanow\Operations\Tests\Functional\Controller;
 use Kanow\Operations\Controller\BaseController;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\Test;
+use TYPO3\CMS\Core\Cache\Backend\Typo3DatabaseBackend;
 use TYPO3\CMS\Core\Database\ConnectionPool;
 use TYPO3\CMS\Core\DataHandling\DataHandler;
 use TYPO3\CMS\Core\Localization\LanguageServiceFactory;
@@ -51,7 +52,7 @@ final class CacheTagTest extends FunctionalTestCase
             'caching' => [
                 'cacheConfigurations' => [
                     'pages' => [
-                        'backend' => \TYPO3\CMS\Core\Cache\Backend\Typo3DatabaseBackend::class,
+                        'backend' => Typo3DatabaseBackend::class,
                     ],
                 ],
             ],
