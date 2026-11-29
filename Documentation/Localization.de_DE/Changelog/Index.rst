@@ -158,27 +158,28 @@ angepasst werden:
 Datenbank-Update
 ^^^^^^^^^^^^^^^^
 
-..  TODO: Provide an upgrade wizard which checks for and fixes empty strings in
-    the "media" / "image" columns, so users do not have to run the SQL below
-    themselves. Note: the database analyzer runs before the upgrade wizards,
-    so the wizard must not depend on an updated database schema.
-
 Die meisten Datenbankspalten werden jetzt automatisch aus dem TCA erzeugt. Der
 Datenbank-Analyzer ändert die Spalten `media` (Einsatz, Fahrzeug, Hilfsmittel)
 und `image` (Einsatzart) von `varchar(255)` auf `int unsigned`, wie bei jedem
 TCA-Feld vom Typ `file`.
 
-Unter MySQL/MariaDB im Strict Mode schlägt diese Änderung mit „Truncated
-incorrect INTEGER value“ fehl, wenn eine dieser Spalten einen leeren String
-enthält. In diesem Fall muss **vor** dem Datenbank-Update folgendes SQL
-ausgeführt werden:
+Diese Änderung schlägt unter MySQL/MariaDB im Strict Mode fehl, wenn eine
+dieser Spalten einen leeren String enthält („Truncated incorrect INTEGER
+value“), und unter PostgreSQL in jedem Fall, weil PostgreSQL den Spaltentyp
+nicht automatisch umwandeln kann. Der Befehl `extension:setup` meldet diesen
+Fehler nicht, die Spalten können also unbemerkt unverändert bleiben.
 
-.. code-block:: sql
+Der Upgrade Wizard „Operations: Prepare the file fields for the database
+update“ muss deshalb **vor** dem Datenbank-Update ausgeführt werden. Er setzt
+die Werte dieser Spalten auf die Anzahl der Dateireferenzen des Datensatzes.
+Unter PostgreSQL ändert er außerdem den Spaltentyp. Wenn das Datenbank-Update
+schon gelaufen und für diese Spalten fehlgeschlagen ist, den Wizard ausführen
+und danach das Datenbank-Update noch einmal.
 
-   UPDATE tx_operations_domain_model_operation SET media = '0' WHERE media = '';
-   UPDATE tx_operations_domain_model_vehicle SET media = '0' WHERE media = '';
-   UPDATE tx_operations_domain_model_resource SET media = '0' WHERE media = '';
-   UPDATE tx_operations_domain_model_type SET image = '0' WHERE image = '';
+.. code-block:: bash
+
+   vendor/bin/typo3 upgrade:run operations_fileFieldCounter
+   vendor/bin/typo3 extension:setup
 
 8.2.2
 =====
