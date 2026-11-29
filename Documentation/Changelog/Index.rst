@@ -61,6 +61,14 @@ all visitors. Filtering is done by the search action only, which the filter
 form already uses. Old links to the list action with a filter now show the
 unfiltered list.
 
+The list and detail plugins of operations, vehicles and resources add cache
+tags for their records to the page cache. A changed, hidden or deleted record
+now flushes the cached pages that show it, even if the core feature
+`frontend.cache.autoTagging` is disabled (the default for installations that
+were upgraded from versions before TYPO3 13.3). Records that are hidden or
+shown by their start or end time still need a cache lifetime or a
+`config.cache` configuration.
+
 Renamed language files
 ^^^^^^^^^^^^^^^^^^^^^^
 
