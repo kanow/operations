@@ -49,13 +49,13 @@ use TYPO3\CMS\Core\Pagination\SlidingWindowPagination;
 use TYPO3\CMS\Core\SingletonInterface;
 use TYPO3\CMS\Core\Utility\GeneralUtility;
 use TYPO3\CMS\Extbase\Configuration\ConfigurationManagerInterface;
-use TYPO3\CMS\Extbase\Http\ForwardResponse;
 use TYPO3\CMS\Extbase\Mvc\Exception\NoSuchArgumentException;
 use TYPO3\CMS\Extbase\Pagination\QueryResultPaginator;
 use TYPO3\CMS\Extbase\Persistence\Exception\InvalidQueryException;
 use TYPO3\CMS\Extbase\Persistence\Generic\QueryResult;
 use TYPO3\CMS\Extbase\Persistence\ObjectStorage;
 use TYPO3\CMS\Extbase\Property\TypeConverter\PersistentObjectConverter;
+use TYPO3\CMS\Extbase\Service\ExtensionService;
 
 class OperationController extends BaseController
 {
@@ -79,41 +79,40 @@ class OperationController extends BaseController
      */
     private CategoryService $categoryService;
 
+    private ExtensionService $extensionService;
+
     public function __construct(
         \Kanow\Operations\Domain\Repository\OperationRepository $operationRepository,
         \Kanow\Operations\Domain\Repository\TypeRepository $typeRepository,
         \Kanow\Operations\Domain\Repository\CategoryRepository $categoryRepository,
-        \Kanow\Operations\Service\CategoryService $categoryService
+        \Kanow\Operations\Service\CategoryService $categoryService,
+        ExtensionService $extensionService
     ) {
         $this->operationRepository = $operationRepository;
         $this->typeRepository = $typeRepository;
         $this->categoryRepository = $categoryRepository;
         $this->categoryService = $categoryService;
+        $this->extensionService = $extensionService;
     }
 
     /**
      * action list
      *
-     * @param OperationDemand|null $demand
-     * @param int $currentPage
-     * @return ResponseInterface
+     * The list action is cached. It must therefore only depend on the plugin settings and on
+     * arguments that are part of the cache identifier of the page (query parameters secured by
+     * cHash). A demand from the visitor is handled by the non-cacheable search action only.
+     *
      * @throws InvalidQueryException
      */
-    public function listAction(?OperationDemand $demand = null, int $currentPage = 1): ResponseInterface
+    public function listAction(): ResponseInterface
     {
-        if ($this->request->hasArgument('demand')) {
-            $forwardResponse = new ForwardResponse('search');
-            return $forwardResponse->withArguments($this->request->getArguments());
-        }
-
-        $demand = $this->createDemandObjectFromSettings($demand);
-        /** @var OperationDemand $demand */
+        $demand = $this->createDemandObjectFromSettings(null);
         $operations = $this->operationRepository->findDemanded($demand, $this->settings);
         $types = $this->typeRepository->findAll();
         $years = $this->generateYears();
 
         if ($this->settings['hidePagination'] != 1) {
-            $currentPage = $this->request->hasArgument('currentPage') ? $this->request->getArgument('currentPage') : $currentPage;
+            $currentPage = $this->getCurrentPageFromQueryParameters();
             $paginationConfiguration = $this->settings['paginate'] ?? [];
             $itemsPerPage = (int)($paginationConfiguration['itemsPerPage'] ?? 0);
             $maximumNumberOfLinks = (int)($paginationConfiguration['maximumLinks'] ?? 0);
@@ -236,6 +235,22 @@ class OperationController extends BaseController
             ]
         );
         return $this->htmlResponse();
+    }
+
+    /**
+     * Reads the current page of the pagination from the query parameters of the plugin only.
+     * Values from the request body are ignored, because they are not part of the page cache
+     * identifier.
+     */
+    protected function getCurrentPageFromQueryParameters(): int
+    {
+        $pluginNamespace = $this->extensionService->getPluginNamespace(
+            $this->request->getControllerExtensionName(),
+            $this->request->getPluginName()
+        );
+        $pluginParameters = $this->request->getQueryParams()[$pluginNamespace] ?? [];
+        $currentPage = is_array($pluginParameters) ? ($pluginParameters['currentPage'] ?? 1) : 1;
+        return is_numeric($currentPage) ? max(1, (int)$currentPage) : 1;
     }
 
     /**
