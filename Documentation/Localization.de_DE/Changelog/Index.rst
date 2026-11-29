@@ -12,6 +12,16 @@
 Änderungen
 ==========
 
+6.0.1
+=====
+
+Sicherheitsupdate: Die Popups der Karte interpretieren Titel, Teaser und Ort
+eines Einsatzes nicht mehr als HTML. Bisher wurde in diesen Feldern
+gespeichertes Markup im Browser jedes Besuchers ausgeführt, der ein Popup
+geöffnet hat (Stored Cross-Site Scripting). Alle Nutzer sollten updaten.
+Details stehen in den
+`Security Advisories <https://github.com/kanow/operations/security/advisories>`__.
+
 Update to 6.x
 ===============
 

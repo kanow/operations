@@ -12,6 +12,16 @@
 Changelog
 =========
 
+6.0.1
+=====
+
+Security release: the map popups no longer interpret the operation title,
+teaser and location as HTML. Before, markup stored in these fields was
+executed in the browser of every visitor who opened a popup (stored
+Cross-Site Scripting). All users should update. See the
+`security advisories <https://github.com/kanow/operations/security/advisories>`__
+for details.
+
 Update to 6.x
 ===============
 
