@@ -42,6 +42,7 @@ use Kanow\Operations\Utility\SqlUtility;
 use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
 use Psr\Log\LoggerAwareInterface;
+use TYPO3\CMS\Core\Database\Connection;
 use TYPO3\CMS\Core\Database\ConnectionPool;
 use TYPO3\CMS\Core\Database\Query\QueryBuilder;
 use TYPO3\CMS\Core\Pagination\SimplePagination;
@@ -109,7 +110,7 @@ class OperationController extends BaseController
         $demand = $this->createDemandObjectFromSettings(null);
         $operations = $this->operationRepository->findDemanded($demand, $this->settings);
         $types = $this->typeRepository->findAll();
-        $years = $this->generateYears();
+        $years = $this->generateYearsOfPluginOperations();
 
         if ($this->settings['hidePagination'] != 1) {
             $currentPage = $this->getCurrentPageFromQueryParameters();
@@ -168,7 +169,7 @@ class OperationController extends BaseController
             ]);
         }
 
-        $years = $this->generateYears();
+        $years = $this->generateYearsOfPluginOperations();
         $types = $this->typeRepository->findAll();
 
         $this->view->assignMultiple([
@@ -268,13 +269,30 @@ class OperationController extends BaseController
     }
 
     /**
-     * Get the years. Only from defined operation uid list.
+     * Get the years of all operations the plugin may show (storage page, categories from the
+     * plugin settings, language and workspace), independent of a demand of the visitor.
      *
-     * @param string $operationUids
-     * @return array
+     * @return array<string, string>
+     * @throws InvalidQueryException
      */
-    protected function generateYears(string $operationUids = ''): array
+    protected function generateYearsOfPluginOperations(): array
     {
+        $operations = $this->operationRepository->findDemandedForStatistics(
+            GeneralUtility::makeInstance(OperationDemand::class),
+            array_merge($this->settings, ['noLimitForStatistics' => 1])
+        );
+        return $this->generateYears($this->buildUidList($operations));
+    }
+
+    /**
+     * Get the years. Only from defined operation uid list.
+     * An empty uid list results in no years, never in the years of all operations.
+     */
+    protected function generateYears(string $operationUids): array
+    {
+        if ($operationUids === '') {
+            return [];
+        }
         $years = [];
         $lastYears = $this->settings['lastYears'];
         $connection = GeneralUtility::makeInstance(ConnectionPool::class);
@@ -282,11 +300,14 @@ class OperationController extends BaseController
         $connection = $connection->getConnectionForTable('tx_operations_domain_model_operation');
         $rows = $queryBuilder
             ->addSelectLiteral(SqlUtility::getSelectYearFromUnixTime($connection, 'begin') . ' AS year')
-            ->from('tx_operations_domain_model_operation');
-        if ($operationUids != '') {
-            $rows = $rows->andWhere('uid IN (' . $operationUids . ')');
-        }
-        $rows = $rows->groupBy('year')
+            ->from('tx_operations_domain_model_operation')
+            ->where(
+                $queryBuilder->expr()->in(
+                    'uid',
+                    $queryBuilder->createNamedParameter(GeneralUtility::intExplode(',', $operationUids, true), Connection::PARAM_INT_ARRAY)
+                )
+            )
+            ->groupBy('year')
             ->orderBy('year', 'DESC')
             ->setMaxResults($lastYears)
             ->executeQuery()
