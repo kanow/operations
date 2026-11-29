@@ -12,6 +12,185 @@
 Änderungen
 ==========
 
+..  TODO: Replace the headline with the final version number before the release.
+
+TYPO3 14 (kommendes Release)
+============================
+
+Kompatibilität mit TYPO3 14.
+
+Sicherheit
+^^^^^^^^^^
+
+Die Popups der Karte interpretieren Titel, Teaser und Ort eines Einsatzes
+nicht mehr als HTML. Bisher wurde in diesen Feldern gespeichertes Markup im
+Browser jedes Besuchers ausgeführt, der ein Popup geöffnet hat (Stored
+Cross-Site Scripting). Die Korrektur gibt es auch in den Releases 8.2.1, 8.0.6
+und 6.0.1. Details stehen in den
+`Security Advisories <https://github.com/kanow/operations/security/advisories>`__.
+
+Breaking Change
+^^^^^^^^^^^^^^^
+
+Die Extension bindet kein jQuery mehr ein. Die Skripte für die Karte und die
+Statistik verwenden jetzt reines JavaScript. Die TypoScript-Konstante
+`plugin.tx_operations.jquery` und das Site Setting `operations.jquery` wurden
+entfernt. Bisher luden sie standardmäßig jQuery 2.0.3 vom Google CDN, eine
+Version mit bekannten Sicherheitslücken. Wenn eigene Skripte oder Templates
+jQuery brauchen, muss es selbst eingebunden werden, z. B. im Sitepackage.
+
+Chart.js für die Statistik wurde von 2.7.0 auf 2.9.4 aktualisiert
+(CVE-2020-7746). Die Datei `Resources/Public/Js/Chart.bundle.js` wurde durch
+`Resources/Public/Js/Chart.js` ersetzt, die kein moment.js mehr enthält. Das
+Balkendiagramm der Statistik braucht es nicht, und die mitgelieferten
+moment.js-Versionen haben bekannte Sicherheitslücken. Wer ein eigenes
+`Statistics`-Template verwendet, muss den Pfad zur Chart-Bibliothek auf
+`Js/Chart.js` ändern. Wenn ein eigenes Chart-Skript eine Zeitachse verwendet,
+muss moment.js selbst vor Chart.js eingebunden werden.
+
+Geändertes Verhalten
+^^^^^^^^^^^^^^^^^^^^
+
+Unbekannte, versteckte oder gelöschte Datensätze in den Detailansichten für
+Einsätze, Fahrzeuge und Hilfsmittel führen jetzt zur 404-Seite der Site.
+Bisher zeigte das Plugin eine Fehlermeldung. Dafür sorgt die
+TypoScript-Einstellung
+`plugin.tx_operations.mvc.showPageNotFoundIfTargetNotFoundException = 1`.
+Mit `0` lässt sich das alte Verhalten wiederherstellen.
+
+Die TypoScript-Einstellung `dontRespectStoragePage` funktionierte in den
+bisherigen Versionen wegen eines falschen Typvergleichs nicht. Jetzt
+funktioniert sie wie vorgesehen: Mit `dontRespectStoragePage = 1` ignorieren
+die Einsatzliste (einschließlich Suche und Filter) und die Statistik den
+Speicherordner und verwenden Einsätze von **allen** Seiten.
+
+Wer diese Option gesetzt hat, sollte nach dem Update prüfen, ob die Ausgabe
+noch wie erwartet ist.
+
+.. code-block:: typoscript
+
+   plugin.tx_operations {
+      settings {
+         dontRespectStoragePage = 1
+      }
+   }
+
+Die gecachte List-Action des Plugins „Operation list“ wertet keinen Filter
+(`tx_operations_pi1[demand]`) und keine Seitenzahl aus dem Request-Body mehr
+aus. Bisher konnte so eine gefilterte Liste im Seitencache landen, die dann
+allen Besuchern angezeigt wurde. Gefiltert wird nur noch über die
+Search-Action, die das Filterformular schon nutzt. Alte Links auf die
+List-Action mit einem Filter zeigen jetzt die ungefilterte Liste.
+
+Die Listen- und Detail-Plugins für Einsätze, Fahrzeuge und Hilfsmittel fügen
+dem Seitencache Cache-Tags für ihre Datensätze hinzu. Ein geänderter,
+versteckter oder gelöschter Datensatz leert jetzt die gecachten Seiten, die
+ihn anzeigen, auch wenn das Core-Feature `frontend.cache.autoTagging`
+deaktiviert ist (der Standard in Installationen, die von einer Version vor
+TYPO3 13.3 aktualisiert wurden). Datensätze, die über ihre Start- oder
+Stoppzeit ein- oder ausgeblendet werden, brauchen weiterhin eine
+Cache-Lebensdauer oder eine `config.cache` Konfiguration.
+
+Die Detailansichten für Einsätze, Fahrzeuge und Hilfsmittel zeigen nur noch
+Datensätze aus dem konfigurierten Speicherordner (Datensatzsammlung des
+Plugins, TypoScript-Konstante oder Site Setting
+`operations.persistence.storagePid`, einschließlich `recursive`). Datensätze
+von anderen Seiten, z. B. aus dem Speicherordner einer anderen Site, führen
+jetzt zur 404-Seite. Für Einsätze schaltet die Einstellung
+`dontRespectStoragePage = 1` diese Prüfung ab. Ohne konfigurierten
+Speicherordner zeigen die Detailansichten wie bisher Datensätze von allen
+Seiten.
+
+Wenn das Detail-Plugin einen anderen Speicherordner verwendet als das
+Listen-Plugin, sollte in beiden Plugins derselbe Speicherordner eingetragen
+werden.
+
+Umbenannte Sprachdateien
+^^^^^^^^^^^^^^^^^^^^^^^^
+
+Die Sprachdateien wurden umbenannt, und alle Labels werden mit der Syntax der
+Übersetzungsdomänen von TYPO3 14 referenziert:
+
+=====================  ================  =======================
+Alte Datei             Neue Datei        Übersetzungsdomäne
+=====================  ================  =======================
+`locallang.xlf`        `messages.xlf`    `operations.messages`
+`locallang_db.xlf`     `db.xlf`          `operations.db`
+`locallang_be.xlf`     `backend.xlf`     `operations.backend`
+=====================  ================  =======================
+
+Eigene Verweise wie
+`LLL:EXT:operations/Resources/Private/Language/locallang.xlf:list.header`
+müssen auf `operations.messages:list.header` angepasst werden. Einträge in
+`$GLOBALS['TYPO3_CONF_VARS']['LANG']['resourceOverrides']` brauchen die neuen
+Dateinamen. Per TypoScript überschriebene Labels (`_LOCAL_LANG`) müssen nicht
+geändert werden, außer bei den unten genannten umbenannten und entfernten
+Labels.
+
+Nicht verwendete Labels, zum Beispiel `backToOperation`, `filter.labelYear`
+und mehrere `tx_operations_domain_model_*` Labels in `messages.xlf`, wurden
+entfernt. Wenn eigene Templates eines davon verwenden, muss das Label in einer
+eigenen Sprachdatei bereitgestellt werden.
+
+Die Labels `tx_operations_domain_model_resources.description` und
+`tx_operations_domain_model_resources.media` in `messages.xlf` wurden in
+`tx_operations_domain_model_resource.description` und
+`tx_operations_domain_model_resource.media` umbenannt. Eigene Templates und
+`_LOCAL_LANG`-Überschreibungen mit den alten Schlüsseln müssen angepasst
+werden.
+
+Die Labels `operationsFound` und `singleOperationFound` wurden durch das
+einzelne Label `list.operationsFound` ersetzt. Es verwendet ICU MessageFormat
+für die Pluralformen und enthält die Anzahl bereits. Ein eigenes
+:file:`List/CountResult` Partial und `_LOCAL_LANG`-Überschreibungen müssen
+angepasst werden:
+
+.. code-block:: html
+
+   <f:translate key="list.operationsFound" arguments="{count: count}" />
+
+.. code-block:: typoscript
+
+   plugin.tx_operations._LOCAL_LANG.de {
+      list.operationsFound = {count, plural, one {# Einsatz gefunden} other {# Einsätze gefunden}}
+   }
+
+Datenbank-Update
+^^^^^^^^^^^^^^^^
+
+..  TODO: Provide an upgrade wizard which checks for and fixes empty strings in
+    the "media" / "image" columns, so users do not have to run the SQL below
+    themselves. Note: the database analyzer runs before the upgrade wizards,
+    so the wizard must not depend on an updated database schema.
+
+Die meisten Datenbankspalten werden jetzt automatisch aus dem TCA erzeugt. Der
+Datenbank-Analyzer ändert die Spalten `media` (Einsatz, Fahrzeug, Hilfsmittel)
+und `image` (Einsatzart) von `varchar(255)` auf `int unsigned`, wie bei jedem
+TCA-Feld vom Typ `file`.
+
+Unter MySQL/MariaDB im Strict Mode schlägt diese Änderung mit „Truncated
+incorrect INTEGER value“ fehl, wenn eine dieser Spalten einen leeren String
+enthält. In diesem Fall muss **vor** dem Datenbank-Update folgendes SQL
+ausgeführt werden:
+
+.. code-block:: sql
+
+   UPDATE tx_operations_domain_model_operation SET media = '0' WHERE media = '';
+   UPDATE tx_operations_domain_model_vehicle SET media = '0' WHERE media = '';
+   UPDATE tx_operations_domain_model_resource SET media = '0' WHERE media = '';
+   UPDATE tx_operations_domain_model_type SET image = '0' WHERE image = '';
+
+8.2.0
+=====
+
+Kleinere Verbesserungen bei den Code-Qualitätsprüfungen und Unterstützung der
+Datenbanksysteme PostgreSQL und SQLite.
+
+8.1.0
+=====
+
+Kompatibilität mit TYPO3 13.
+
 Update to 8.0.0
 ===============
 
