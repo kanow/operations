@@ -19,6 +19,16 @@ TYPO3 14 (kommendes Release)
 
 Kompatibilität mit TYPO3 14.
 
+Site-Einstellungen
+^^^^^^^^^^^^^^^^^^
+
+Das Site Set „Operations“ (`kanow/operations`) definiert jetzt
+Site-Einstellungen, z. B. `operations.persistence.storagePid` und
+`operations.operationSinglePid`. Sie ersetzen die TypoScript-Konstanten und
+lassen sich im Modul :guilabel:`Sites > Settings` ändern. Die alten Konstanten
+funktionieren weiterhin und haben Vorrang vor den Site-Einstellungen. Siehe
+:ref:`Site Set und Einstellungen <site-set>`.
+
 Sicherheit
 ^^^^^^^^^^
 
@@ -170,7 +180,8 @@ nicht automatisch umwandeln kann. Der Befehl `extension:setup` meldet diesen
 Fehler nicht, die Spalten können also unbemerkt unverändert bleiben.
 
 Der Upgrade Wizard „Operations: Prepare the file fields for the database
-update“ muss deshalb **vor** dem Datenbank-Update ausgeführt werden. Er setzt
+update“ muss deshalb **vor** dem Datenbank-Update ausgeführt werden, siehe
+:ref:`Update <update>`. Er setzt
 die Werte dieser Spalten auf die Anzahl der Dateireferenzen des Datensatzes.
 Unter PostgreSQL ändert er außerdem den Spaltentyp. Wenn das Datenbank-Update
 schon gelaufen und für diese Spalten fehlgeschlagen ist, den Wizard ausführen

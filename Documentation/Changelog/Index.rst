@@ -19,6 +19,15 @@ TYPO3 14 (upcoming release)
 
 TYPO3 14 compatibility.
 
+Site settings
+^^^^^^^^^^^^^
+
+The site set "Operations" (`kanow/operations`) now defines site settings, e.g.
+`operations.persistence.storagePid` and `operations.operationSinglePid`. They
+replace the TypoScript constants and can be changed in the module
+:guilabel:`Sites > Settings`. The old constants still work and have priority
+over the site settings. See :ref:`Site set and settings <site-set>`.
+
 Security
 ^^^^^^^^
 
@@ -160,7 +169,7 @@ automatically. The command `extension:setup` does not report this error, so
 the columns can stay unchanged unnoticed.
 
 Run the upgrade wizard "Operations: Prepare the file fields for the database
-update" **before** the database update. It sets the values of these columns
+update" **before** the database update, see :ref:`Update <update>`. It sets the values of these columns
 to the number of file references of the record. On PostgreSQL, it also
 changes the column type. If the database update was already done and failed
 for these columns, run the wizard and then the database update again.
