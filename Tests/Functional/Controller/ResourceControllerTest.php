@@ -123,6 +123,17 @@ final class ResourceControllerTest extends FunctionalTestCase
     }
 
     #[Test]
+    public function showActionForResourceOutsideOfConfiguredStoragePageRendersPageNotFound(): void
+    {
+        $request = (new InternalRequest())->withPageId(self::SHOW_PAGE_UID)
+            ->withQueryParameters(['tx_operations_pi1[resource]' => 4]);
+        $response = $this->executeFrontendSubRequest($request);
+
+        self::assertSame(404, $response->getStatusCode());
+        self::assertStringNotContainsString('Resource on other page', (string)$response->getBody());
+    }
+
+    #[Test]
     public function showActionForUnavailableResourceThrowsTargetNotFoundException(): void
     {
         $this->expectException(TargetNotFoundException::class);

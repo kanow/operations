@@ -502,6 +502,31 @@ final class OperationControllerTest extends FunctionalTestCase
      * exception is not converted to a 404 response.
      */
     #[Test]
+    public function showActionForOperationOutsideOfConfiguredStoragePageRendersPageNotFound(): void
+    {
+        $this->importCSVDataSet(self::FIXTURES_PATH . 'ShowPage.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . 'OperationOnOtherPage.csv');
+
+        $request = (new InternalRequest())->withPageId(self::SHOW_PAGE_UID)
+            ->withQueryParameters(['tx_operations_pi1[operation]' => 10]);
+        $response = $this->executeFrontendSubRequest($request);
+
+        self::assertSame(404, $response->getStatusCode());
+        self::assertStringNotContainsString('Operation of another site', (string)$response->getBody());
+    }
+
+    #[Test]
+    public function showActionWithoutConfiguredStoragePageRendersOperationFromAnyPage(): void
+    {
+        $this->importCSVDataSet(self::FIXTURES_PATH . 'ShowPageWithoutStoragePage.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . 'OperationOnOtherPage.csv');
+
+        $html = $this->renderPage(self::SHOW_PAGE_UID, ['tx_operations_pi1[operation]' => 10]);
+
+        self::assertStringContainsString('Operation of another site', $html);
+    }
+
+    #[Test]
     public function showActionWithoutOperationThrowsRequiredArgumentMissingException(): void
     {
         $this->importCSVDataSet(self::FIXTURES_PATH . 'ShowWithOperation.csv');

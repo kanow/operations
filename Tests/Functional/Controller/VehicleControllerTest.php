@@ -123,6 +123,17 @@ final class VehicleControllerTest extends FunctionalTestCase
     }
 
     #[Test]
+    public function showActionForVehicleOutsideOfConfiguredStoragePageRendersPageNotFound(): void
+    {
+        $request = (new InternalRequest())->withPageId(self::SHOW_PAGE_UID)
+            ->withQueryParameters(['tx_operations_pi1[vehicle]' => 4]);
+        $response = $this->executeFrontendSubRequest($request);
+
+        self::assertSame(404, $response->getStatusCode());
+        self::assertStringNotContainsString('Vehicle on other page', (string)$response->getBody());
+    }
+
+    #[Test]
     public function showActionForUnavailableVehicleThrowsTargetNotFoundException(): void
     {
         $this->expectException(TargetNotFoundException::class);
