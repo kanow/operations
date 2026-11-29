@@ -1,5 +1,9 @@
 plugin.tx_operations {
-  mvc.callDefaultActionIfActionCantBeResolved = 1
+  mvc {
+    callDefaultActionIfActionCantBeResolved = 1
+    # Unknown, hidden or deleted records in the detail views lead to the 404 page
+    showPageNotFoundIfTargetNotFoundException = 1
+  }
   view {
     templateRootPaths {
       0 = EXT:operations/Resources/Private/Templates/

@@ -7,7 +7,6 @@ namespace Kanow\Operations\Tests\Functional\Controller;
 use Kanow\Operations\Controller\VehicleController;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\Test;
-use TYPO3\CMS\Extbase\Property\Exception\TargetNotFoundException;
 use TYPO3\TestingFramework\Core\Functional\Framework\Frontend\InternalRequest;
 use TYPO3\TestingFramework\Core\Functional\FunctionalTestCase;
 
@@ -134,10 +133,11 @@ final class VehicleControllerTest extends FunctionalTestCase
     }
 
     #[Test]
-    public function showActionForUnavailableVehicleThrowsTargetNotFoundException(): void
+    public function showActionForUnavailableVehicleRendersPageNotFound(): void
     {
-        $this->expectException(TargetNotFoundException::class);
+        $request = (new InternalRequest())->withPageId(self::SHOW_PAGE_UID)
+            ->withQueryParameters(['tx_operations_pi1[vehicle]' => 3]);
 
-        $this->renderPage(self::SHOW_PAGE_UID, ['tx_operations_pi1[vehicle]' => 3]);
+        self::assertSame(404, $this->executeFrontendSubRequest($request)->getStatusCode());
     }
 }

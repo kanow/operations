@@ -10,7 +10,6 @@ use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\Test;
 use TYPO3\CMS\Core\Http\Stream;
 use TYPO3\CMS\Extbase\Mvc\Controller\Exception\RequiredArgumentMissingException;
-use TYPO3\CMS\Extbase\Property\Exception\TargetNotFoundException;
 use TYPO3\TestingFramework\Core\Functional\Framework\Frontend\InternalRequest;
 use TYPO3\TestingFramework\Core\Functional\FunctionalTestCase;
 
@@ -482,19 +481,17 @@ final class OperationControllerTest extends FunctionalTestCase
     }
 
     /**
-     * The extension does not set "mvc.showPageNotFoundIfTargetNotFoundException", so the Extbase exception is
-     * not converted to a 404 response. In the "Production" context, the content object exception handler
-     * renders an error message for the plugin instead.
+     * The extension sets "mvc.showPageNotFoundIfTargetNotFoundException", so unknown records lead to the 404 page.
      */
     #[Test]
-    public function showActionForUnavailableOperationThrowsTargetNotFoundException(): void
+    public function showActionForUnavailableOperationRendersPageNotFound(): void
     {
         $this->importCSVDataSet(self::FIXTURES_PATH . 'ShowWithOperation.csv');
 
-        $this->expectException(TargetNotFoundException::class);
-        $this->expectExceptionCode(1297933823);
+        $request = (new InternalRequest())->withPageId(self::SHOW_PAGE_UID)
+            ->withQueryParameters(['tx_operations_pi1[operation]' => 99]);
 
-        $this->renderPage(self::SHOW_PAGE_UID, ['tx_operations_pi1[operation]' => 99]);
+        self::assertSame(404, $this->executeFrontendSubRequest($request)->getStatusCode());
     }
 
     /**

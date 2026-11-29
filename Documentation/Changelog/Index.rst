@@ -29,13 +29,14 @@ also available in the releases 8.2.1, 8.0.6 and 6.0.1. See the
 `security advisories <https://github.com/kanow/operations/security/advisories>`__
 for details.
 
-..  TODO: Unknown records in the detail views (operation, vehicle, resource)
-    throw an Extbase exception instead of showing the 404 page. Set
-    plugin.tx_operations.mvc.showPageNotFoundIfTargetNotFoundException = 1
-    (and adjust the functional tests from #42), then document it here.
-
 Changed behaviour
 ^^^^^^^^^^^^^^^^^
+
+Unknown, hidden or deleted records in the detail views of operations,
+vehicles and resources now lead to the 404 page of the site. Before, the
+plugin showed an error message. This is done by the TypoScript setting
+`plugin.tx_operations.mvc.showPageNotFoundIfTargetNotFoundException = 1`,
+which you can set to `0` to restore the old behaviour.
 
 The TypoScript setting `dontRespectStoragePage` did not work in previous
 versions because of a wrong type comparison. Now it works as intended: with
