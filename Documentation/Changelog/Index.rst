@@ -32,6 +32,17 @@ disabled in installations that were upgraded from versions before TYPO3 13.3.
 Records that are hidden or shown by their start or end time still need a cache
 lifetime or a `config.cache` configuration.
 
+The detail views of operations, vehicles and resources only show records
+from the configured storage page (record storage page of the plugin or
+TypoScript constant `plugin.tx_operations.persistence.storagePid`, including
+`recursive`). Records from other pages, e.g. from the storage folder of
+another site, now result in the 404 page. For operations, the setting
+`dontRespectStoragePage = 1` disables this check. Without a configured storage
+page, the detail views show records from all pages as before.
+
+If the detail plugin uses a different storage page than the list plugin,
+set the same storage page in both plugins.
+
 8.2.1
 =====
 

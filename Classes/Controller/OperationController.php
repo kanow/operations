@@ -61,6 +61,11 @@ use TYPO3\CMS\Extbase\Service\ExtensionService;
 class OperationController extends BaseController
 {
     /**
+     * Whether a storage page was configured before the fallback to the current page
+     */
+    protected bool $storageConfigured = false;
+
+    /**
      * operationRepository
      */
     private OperationRepository $operationRepository;
@@ -204,6 +209,9 @@ class OperationController extends BaseController
      */
     public function showAction(Operation $operation): ResponseInterface
     {
+        if ((int)($this->settings['dontRespectStoragePage'] ?? 0) !== 1) {
+            $this->ensureRecordIsInConfiguredStorage($this->operationRepository, $operation);
+        }
         $this->addCacheTagForRecord('tx_operations_domain_model_operation', $operation);
         $this->view->assign('operation', $operation);
         return $this->htmlResponse();
@@ -412,6 +420,14 @@ class OperationController extends BaseController
     }
 
     /**
+     * The fallback to the current page in storagePidFallback() does not count as configured storage.
+     */
+    protected function isStorageConfigured(): bool
+    {
+        return $this->storageConfigured;
+    }
+
+    /**
      * StoragePid fallback: TypoScript settings will be overridden by plugin date.
      * No flexform settings, field pages of tt_content will be used.
      */
@@ -423,6 +439,8 @@ class OperationController extends BaseController
             'operations_pi1'
         );
 
+        // The configuration of the current plugin includes the record storage page of the content element
+        $this->storageConfigured = parent::isStorageConfigured();
         // Storage PID in plugin data (tt_content->pages) overrides storagePid from TypoScript
         if ($configuration['persistence']['storagePid']) {
             $pid['persistence']['storagePid'] = $configuration['persistence']['storagePid'];

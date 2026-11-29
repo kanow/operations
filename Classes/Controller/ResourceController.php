@@ -63,6 +63,7 @@ class ResourceController extends BaseController
      */
     public function showAction(Resource $resource): ResponseInterface
     {
+        $this->ensureRecordIsInConfiguredStorage($this->resourceRepository, $resource);
         $this->addCacheTagForRecord('tx_operations_domain_model_resource', $resource);
         $this->view->assign('resource', $resource);
         return $this->htmlResponse();

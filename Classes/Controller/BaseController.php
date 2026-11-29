@@ -4,9 +4,14 @@ namespace Kanow\Operations\Controller;
 
 use TYPO3\CMS\Core\Cache\CacheDataCollector;
 use TYPO3\CMS\Core\Cache\CacheTag;
+use TYPO3\CMS\Core\Http\PropagateResponseException;
+use TYPO3\CMS\Core\Utility\GeneralUtility;
 use TYPO3\CMS\Core\View\ViewInterface;
+use TYPO3\CMS\Extbase\Configuration\ConfigurationManagerInterface;
 use TYPO3\CMS\Extbase\DomainObject\AbstractEntity;
 use TYPO3\CMS\Extbase\Mvc\Controller\ActionController;
+use TYPO3\CMS\Extbase\Persistence\Repository;
+use TYPO3\CMS\Frontend\Controller\ErrorController;
 use TYPO3\CMS\Frontend\Controller\TypoScriptFrontendController;
 
 /***************************************************************
@@ -71,6 +76,54 @@ class BaseController extends ActionController
         if ($uid !== null) {
             $this->addCacheTag($table . '_' . $uid);
         }
+    }
+
+    /**
+     * Shows the 404 page if a storage page is configured and the record of a detail view is not
+     * stored there. The record is resolved by its uid by the Extbase property mapper, which
+     * ignores the storage page. Without this check, a detail plugin would show any record of the
+     * table, e.g. from the storage folder of another site.
+     *
+     * Without a configured storage page, all records are shown as before.
+     *
+     * @param Repository<covariant AbstractEntity> $repository
+     * @throws PropagateResponseException
+     */
+    protected function ensureRecordIsInConfiguredStorage(Repository $repository, AbstractEntity $record): void
+    {
+        if (!$this->isStorageConfigured()) {
+            return;
+        }
+        $query = $repository->createQuery();
+        $query->matching($query->equals('uid', (int)$record->getUid()));
+        if ($query->execute()->count() === 0) {
+            throw new PropagateResponseException(
+                GeneralUtility::makeInstance(ErrorController::class)->pageNotFoundAction(
+                    $this->request,
+                    'The requested record is not available on this page.'
+                ),
+                1796032800
+            );
+        }
+    }
+
+    /**
+     * A storage page is configured in the plugin (record storage page) or in TypoScript.
+     */
+    protected function isStorageConfigured(): bool
+    {
+        $configuration = $this->configurationManager->getConfiguration(
+            ConfigurationManagerInterface::CONFIGURATION_TYPE_FRAMEWORK
+        );
+        return $this->containsStoragePid((string)($configuration['persistence']['storagePid'] ?? ''));
+    }
+
+    /**
+     * An empty value or 0 means no storage page.
+     */
+    protected function containsStoragePid(string $storagePids): bool
+    {
+        return array_filter(GeneralUtility::intExplode(',', $storagePids, true), static fn(int $pid): bool => $pid > 0) !== [];
     }
 
     /**

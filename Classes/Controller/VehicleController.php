@@ -63,6 +63,7 @@ class VehicleController extends BaseController
      */
     public function showAction(Vehicle $vehicle): ResponseInterface
     {
+        $this->ensureRecordIsInConfiguredStorage($this->vehicleRepository, $vehicle);
         $this->addCacheTagForRecord('tx_operations_domain_model_vehicle', $vehicle);
         $this->view->assign('vehicle', $vehicle);
         return $this->htmlResponse();
