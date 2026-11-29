@@ -57,6 +57,17 @@ final class OperationControllerTest extends FunctionalTestCase
         self::assertSame($result,$expectedResult);
     }
 
+    #[Test]
+    public function generateYearsReturnsNoYearsForEmptyUidList(): void
+    {
+        $reflection = new \ReflectionClass($this->subject);
+        $settingsProperty = $reflection->getProperty('settings');
+        $settingsProperty->setValue($this->subject, ['lastYears' => 5]);
+        $method = $reflection->getMethod('generateYears');
+
+        self::assertSame([], $method->invoke($this->subject, ''));
+    }
+
     public function tearDown(): void
     {
         parent::tearDown();

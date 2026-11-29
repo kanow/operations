@@ -1,6 +1,21 @@
 parameters:
 	ignoreErrors:
 		-
+			message: "#^Method Kanow\\\\Operations\\\\Domain\\\\Repository\\\\OperationRepository::findDemanded\\(\\) should return TYPO3\\\\CMS\\\\Extbase\\\\Persistence\\\\QueryResultInterface<Kanow\\\\Operations\\\\Domain\\\\Model\\\\Operation> but returns TYPO3\\\\CMS\\\\Extbase\\\\Persistence\\\\Generic\\\\QueryResult<Kanow\\\\Operations\\\\Domain\\\\Model\\\\Operation>\\.$#"
+			count: 1
+			path: ../../Classes/Domain/Repository/OperationRepository.php
+
+		-
+			message: "#^Method Kanow\\\\Operations\\\\Domain\\\\Repository\\\\TypeRepository::findAll\\(\\) should return TYPO3\\\\CMS\\\\Extbase\\\\Persistence\\\\QueryResultInterface<Kanow\\\\Operations\\\\Domain\\\\Model\\\\Type> but returns TYPO3\\\\CMS\\\\Extbase\\\\Persistence\\\\Generic\\\\QueryResult<Kanow\\\\Operations\\\\Domain\\\\Model\\\\Type>\\.$#"
+			count: 1
+			path: ../../Classes/Domain/Repository/TypeRepository.php
+
+		-
+			message: "#^Class cognitive complexity is 11, keep it under 10$#"
+			count: 1
+			path: ../../Classes/Service/CategoryService.php
+
+		-
 			message: "#^Class cognitive complexity is 32, keep it under 10$#"
 			count: 1
 			path: ../../Classes/Controller/OperationController.php

@@ -69,7 +69,8 @@ class ResourceControllerTest extends UnitTestCase
 
         $this->resourceRepositoryMock = $this->createMock(ResourceRepository::class);
         // We need to create an accessible mock in order to be able to set the protected `view`.
-        $methodsToMock = ['htmlResponse', 'redirect', 'redirectToUri'];
+        // Without configured storage page, the show action does not check the storage of the record.
+        $methodsToMock = ['htmlResponse', 'redirect', 'redirectToUri', 'isStorageConfigured'];
         $this->subject = $this->getAccessibleMock(ResourceController::class, $methodsToMock, [
             $this->resourceRepositoryMock,
         ]);

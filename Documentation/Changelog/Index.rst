@@ -12,6 +12,45 @@
 Changelog
 =========
 
+8.2.2
+=====
+
+Bugfix release with several security related fixes. All users should update.
+
+In TYPO3 12, all plugins of versions 8.2.0 and 8.2.1 failed with a
+`TypeError` in `BaseController::initializeView()`. They work again.
+
+The cached list action of the plugin "Operation list" no longer evaluates a
+filter (`tx_operations_pi1[demand]`) or a page number from the request body.
+Before, a filtered list could end up in the page cache and was then shown to
+all visitors. Filtering is done by the search action only, which the filter
+form already uses. Old links to the list action with a filter now show the
+unfiltered list.
+
+The list and detail plugins of operations, vehicles and resources add cache
+tags for their records to the page cache. A changed, hidden or deleted record
+now flushes the cached pages that show it. In TYPO3 12 there is no automatic
+tagging at all, in TYPO3 13 the core feature `frontend.cache.autoTagging` is
+disabled in installations that were upgraded from versions before TYPO3 13.3.
+Records that are hidden or shown by their start or end time still need a cache
+lifetime or a `config.cache` configuration.
+
+The detail views of operations, vehicles and resources only show records
+from the configured storage page (record storage page of the plugin or
+TypoScript constant `plugin.tx_operations.persistence.storagePid`, including
+`recursive`). Records from other pages, e.g. from the storage folder of
+another site, now result in the 404 page. For operations, the setting
+`dontRespectStoragePage = 1` disables this check. Without a configured storage
+page, the detail views show records from all pages as before.
+
+If the detail plugin uses a different storage page than the list plugin,
+set the same storage page in both plugins.
+
+The default of the TypoScript constant `plugin.tx_operations.jquery` changed
+from jQuery 2.0.3 to jQuery 3.7.1 (from the Google CDN), because the old
+version has known vulnerabilities. The JavaScript of the extension works with
+both versions. If you set your own jQuery version, nothing changes.
+
 8.2.1
 =====
 

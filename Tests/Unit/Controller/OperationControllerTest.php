@@ -12,6 +12,7 @@ use PHPUnit\Framework\MockObject\MockObject;
 use TYPO3\CMS\Core\Http\HtmlResponse;
 use TYPO3\CMS\Core\Information\Typo3Version;
 use TYPO3\CMS\Extbase\Mvc\Controller\ActionController;
+use TYPO3\CMS\Extbase\Service\ExtensionService;
 use TYPO3\CMS\Fluid\View\TemplateView;
 use TYPO3\TestingFramework\Core\AccessibleObjectInterface;
 use TYPO3\TestingFramework\Core\Unit\UnitTestCase;
@@ -98,6 +99,7 @@ class OperationControllerTest extends UnitTestCase
             $this->typeRepositoryMock,
             $this->categoryRepositoryMock,
             $this->categoryServiceMock,
+            $this->createMock(ExtensionService::class),
         ]);
 
         $this->viewMock = $this->createMock(TemplateView::class);
