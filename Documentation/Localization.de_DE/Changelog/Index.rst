@@ -12,6 +12,52 @@
 Änderungen
 ==========
 
+8.2.2
+=====
+
+Bugfix-Release mit mehreren sicherheitsrelevanten Korrekturen. Alle Nutzer
+sollten updaten.
+
+In TYPO3 12 brachen in den Versionen 8.2.0 und 8.2.1 alle Plugins mit einem
+`TypeError` in `BaseController::initializeView()` ab. Sie funktionieren
+wieder.
+
+Die gecachte List-Action des Plugins „Operation list view“ wertet keinen
+Filter (`tx_operations_pi1[demand]`) und keine Seitenzahl aus dem Request-Body
+mehr aus. Bisher konnte so eine gefilterte Liste im Seitencache landen, die
+dann allen Besuchern angezeigt wurde. Gefiltert wird nur noch über die
+Search-Action, die das Filterformular schon nutzt. Alte Links auf die
+List-Action mit einem Filter zeigen jetzt die ungefilterte Liste.
+
+Die Listen- und Detail-Plugins für Einsätze, Fahrzeuge und Hilfsmittel fügen
+dem Seitencache Cache-Tags für ihre Datensätze hinzu. Ein geänderter,
+versteckter oder gelöschter Datensatz leert jetzt die gecachten Seiten, die
+ihn anzeigen. TYPO3 12 setzt solche Tags überhaupt nicht automatisch, und in
+TYPO3 13 ist das Core-Feature `frontend.cache.autoTagging` in Installationen
+deaktiviert, die von einer Version vor TYPO3 13.3 aktualisiert wurden.
+Datensätze, die über ihre Start- oder Stoppzeit ein- oder ausgeblendet werden,
+brauchen weiterhin eine Cache-Lebensdauer oder eine `config.cache`
+Konfiguration.
+
+Die Detailansichten für Einsätze, Fahrzeuge und Hilfsmittel zeigen nur noch
+Datensätze aus dem konfigurierten Speicherordner (Datensatzsammlung des
+Plugins oder TypoScript-Konstante `plugin.tx_operations.persistence.storagePid`,
+einschließlich `recursive`). Datensätze von anderen Seiten, z. B. aus dem
+Speicherordner einer anderen Site, führen jetzt zur 404-Seite. Für Einsätze
+schaltet die Einstellung `dontRespectStoragePage = 1` diese Prüfung ab. Ohne
+konfigurierten Speicherordner zeigen die Detailansichten wie bisher
+Datensätze von allen Seiten.
+
+Wenn das Detail-Plugin einen anderen Speicherordner verwendet als das
+Listen-Plugin, sollte in beiden Plugins derselbe Speicherordner eingetragen
+werden.
+
+Der Standardwert der TypoScript-Konstante `plugin.tx_operations.jquery` ist
+jetzt jQuery 3.7.1 statt 2.0.3 (vom Google CDN), weil die alte Version
+bekannte Sicherheitslücken hat. Das JavaScript der Extension funktioniert mit
+beiden Versionen. Wer eine eigene jQuery-Version eingetragen hat, für den
+ändert sich nichts.
+
 8.2.1
 =====
 
