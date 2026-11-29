@@ -7,8 +7,6 @@
 plugin.tx_operations {
   # cat=tx_operations-templating/template/030/; type=string; label=operations.db:tsc.css
   css =
-  # cat=tx_operations-templating/template/045/; type=string; label=operations.db:tsc.jquery
-  jquery = https://ajax.googleapis.com/ajax/libs/jquery/2.0.3/jquery.min.js
 
   view {
     # cat=tx_operations-templating/template/010/; type=string; label=operations.db:tsc.templateRootPath

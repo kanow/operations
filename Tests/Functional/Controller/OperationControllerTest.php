@@ -580,15 +580,12 @@ final class OperationControllerTest extends FunctionalTestCase
         self::assertSame(1, substr_count($html, 'Resources/Public/Js/OperationsChart.js'));
     }
 
-    /**
-     * OperationsChart.js uses jQuery, which the site set includes via page.includeJSFooter.
-     */
     #[Test]
-    public function statisticsActionIncludesChartScriptsAfterJqueryAndChartLibraryBeforeChartScript(): void
+    public function statisticsActionIncludesChartLibraryBeforeChartScript(): void
     {
         $html = $this->renderStatisticsWithOperations();
 
-        $this->assertStringOccursBefore('jquery.min.js', 'Resources/Public/Js/OperationsChart.js', $html);
+        self::assertStringNotContainsStringIgnoringCase('jquery', $html);
         $this->assertStringOccursBefore('Resources/Public/Js/Chart.bundle.js', 'Resources/Public/Js/OperationsChart.js', $html);
     }
 

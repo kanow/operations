@@ -25,12 +25,6 @@ settings:
     label: 'operations.db:tsc.css'
     category: 'Operations.template'
 
-  operations.jquery:
-    type: string
-    default: 'https://ajax.googleapis.com/ajax/libs/jquery/2.0.3/jquery.min.js'
-    label: 'operations.db:tsc.jquery'
-    category: 'Operations.template'
-
   operations.view.templateRootPath:
     type: string
     default: 'EXT:operations/Resources/Private/Templates/'

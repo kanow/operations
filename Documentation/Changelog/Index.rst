@@ -29,6 +29,16 @@ also available in the releases 8.2.1, 8.0.6 and 6.0.1. See the
 `security advisories <https://github.com/kanow/operations/security/advisories>`__
 for details.
 
+Breaking Change
+^^^^^^^^^^^^^^^
+
+The extension no longer includes jQuery. The scripts of the map and the
+statistics now use plain JavaScript. The TypoScript constant
+`plugin.tx_operations.jquery` and the site setting `operations.jquery` were
+removed. Before, they loaded jQuery 2.0.3 from the Google CDN by default, a
+version with known vulnerabilities. If your own scripts or templates need
+jQuery, include it yourself, e.g. in your site package.
+
 Changed behaviour
 ^^^^^^^^^^^^^^^^^
 

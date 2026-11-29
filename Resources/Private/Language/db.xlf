@@ -466,11 +466,6 @@
         <source>Default CSS:Default CSS file, change path to use your own CSS (FE)</source>
       </segment>
     </unit>
-    <unit id="tsc.jquery">
-      <segment>
-        <source>jQuery default:Default path to jquery library. Change or delete path to use your own library.</source>
-      </segment>
-    </unit>
     <unit id="tsc.storagePid">
       <segment>
         <source>Storage Pid:Default storage PID for all data of operations</source>

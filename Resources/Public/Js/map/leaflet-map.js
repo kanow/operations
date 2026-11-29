@@ -2,9 +2,22 @@
 
 // The map and its markers are read only from the map element of the plugin (id "leaflet-map")
 // and from the marker list that belongs to it, never from other elements of the page.
+// Reads a JSON value from a data attribute, null if it is missing or not valid JSON.
+var readJsonData = function(element, name) {
+    var value = element.getAttribute('data-' + name);
+    if (value === null || value === '') {
+        return null;
+    }
+    try {
+        return JSON.parse(value);
+    } catch (e) {
+        return null;
+    }
+};
+
 var mapElement = document.getElementById('leaflet-map');
-var mapData = mapElement ? jQuery(mapElement).data('map') : undefined;
-if(mapData != undefined) {
+var mapData = mapElement ? readJsonData(mapElement, 'map') : null;
+if(mapData != null && typeof mapData === 'object') {
     var map = L.map( mapElement, {
         // center and zoom ahs to be set manually if no fitBounds is activated
         // center: [50.0, 11.0],
@@ -25,17 +38,18 @@ if(mapData != undefined) {
         popupAnchor: [-8, -20],
     });
 
-    var isSingleView = jQuery(mapElement).hasClass('single');
+    var isSingleView = mapElement.classList.contains('single');
 
 // get markers(items) from each item and push it to an array
     var markers = [];
     if(isSingleView)
     {
-        markers.push(jQuery(mapElement).data('marker'));
+        markers.push(readJsonData(mapElement, 'marker'));
     } else {
-        jQuery(mapElement).siblings('ul.list-data').find('li.list-item').each(function() {
-            markers.push(jQuery(this).data('marker'))
-        });
+        var listItems = mapElement.parentNode.querySelectorAll(':scope > ul.list-data li.list-item');
+        for (var j = 0; j < listItems.length; ++j) {
+            markers.push(readJsonData(listItems[j], 'marker'));
+        }
     }
     markers = markers.filter(function(marker) {
         return marker != null && typeof marker === 'object';

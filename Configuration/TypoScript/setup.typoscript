@@ -95,7 +95,6 @@ page {
     map = EXT:operations/Resources/Public/Css/map.css
   }
   includeJSFooter {
-    jquery = {$plugin.tx_operations.jquery ?? $operations.jquery}
     leafletMap = EXT:operations/Resources/Public/Js/map/leaflet-map.js
   }
 }
