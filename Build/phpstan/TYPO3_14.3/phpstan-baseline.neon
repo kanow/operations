@@ -625,38 +625,8 @@ parameters:
 			path: ../../../Classes/Hooks/ItemsProcFunc.php
 
 		-
-			rawMessage: 'Call to an undefined method object::getParent().'
-			identifier: method.notFound
-			count: 1
-			path: ../../../Classes/Service/CategoryService.php
-
-		-
 			rawMessage: 'File is missing a "declare(strict_types=1)" declaration.'
 			identifier: ergebnis.declareStrictTypes
-			count: 1
-			path: ../../../Classes/Service/CategoryService.php
-
-		-
-			rawMessage: 'Method Kanow\Operations\Service\CategoryService::attachChildrenToStorage() has parameter $resultStorage with generic class TYPO3\CMS\Extbase\Persistence\ObjectStorage but does not specify its types: TEntity'
-			identifier: missingType.generics
-			count: 1
-			path: ../../../Classes/Service/CategoryService.php
-
-		-
-			rawMessage: 'Method Kanow\Operations\Service\CategoryService::attachChildrenToStorage() has parameter $stack that is passed by reference.'
-			identifier: ergebnis.noParameterPassedByReference
-			count: 1
-			path: ../../../Classes/Service/CategoryService.php
-
-		-
-			rawMessage: 'Method Kanow\Operations\Service\CategoryService::attachChildrenToStorage() has parameter $stack with no value type specified in iterable type array.'
-			identifier: missingType.iterableValue
-			count: 1
-			path: ../../../Classes/Service/CategoryService.php
-
-		-
-			rawMessage: 'Method Kanow\Operations\Service\CategoryService::attachChildrenToStorage() has parameter $storage with generic class TYPO3\CMS\Extbase\Persistence\ObjectStorage but does not specify its types: TEntity'
-			identifier: missingType.generics
 			count: 1
 			path: ../../../Classes/Service/CategoryService.php
 
@@ -674,18 +644,6 @@ parameters:
 
 		-
 			rawMessage: 'Method Kanow\Operations\Service\CategoryService::findAllDescendants() return type with generic class TYPO3\CMS\Extbase\Persistence\ObjectStorage does not specify its types: TEntity'
-			identifier: missingType.generics
-			count: 1
-			path: ../../../Classes/Service/CategoryService.php
-
-		-
-			rawMessage: 'Method Kanow\Operations\Service\CategoryService::findDescendantsRecursive() has parameter $storage with generic class TYPO3\CMS\Extbase\Persistence\ObjectStorage but does not specify its types: TEntity'
-			identifier: missingType.generics
-			count: 1
-			path: ../../../Classes/Service/CategoryService.php
-
-		-
-			rawMessage: 'Method Kanow\Operations\Service\CategoryService::findDescendantsRecursive() return type with generic class TYPO3\CMS\Extbase\Persistence\ObjectStorage does not specify its types: TEntity'
 			identifier: missingType.generics
 			count: 1
 			path: ../../../Classes/Service/CategoryService.php

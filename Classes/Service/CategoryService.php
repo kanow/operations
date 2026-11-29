@@ -60,35 +60,61 @@ class CategoryService
 
     /**
      * Recursively finds descendants of a category
+     *
+     * Every category is visited only once, so the traversal also ends if the stored
+     * parent relations contain a cycle (e.g. a category that is its own parent).
+     *
+     * @param ObjectStorage<Category> $storage
+     * @return ObjectStorage<Category>
      */
     protected function findDescendantsRecursive(Category $parentCategory, ObjectStorage $storage): ObjectStorage
     {
+        /** @var ObjectStorage<Category> $resultStorage */
         $resultStorage = new ObjectStorage();
         $stack = [$parentCategory];
+        $visited = [$this->getIdentifier($parentCategory) => true];
 
-        while (count($stack) > 0) {
+        while ($stack !== []) {
             $currentRoot = array_pop($stack);
-            $this->attachChildrenToStorage($currentRoot, $storage, $resultStorage, $stack);
+            foreach ($this->findUnvisitedChildren($currentRoot, $storage, $visited) as $identifier => $child) {
+                $visited[$identifier] = true;
+                $resultStorage->attach($child);
+                $stack[] = $child;
+            }
         }
 
         return $resultStorage;
     }
 
     /**
-     * Attaches child categories to result storage and updates the stack
+     * Finds the children of a category, which were not found before
+     *
+     * @param ObjectStorage<Category> $storage
+     * @param array<string, true> $visited identifiers of the categories that were already found
+     * @return array<string, Category> children by their identifier
      */
-    protected function attachChildrenToStorage(
-        Category $currentRoot,
-        ObjectStorage $storage,
-        ObjectStorage $resultStorage,
-        array &$stack
-    ): void {
+    protected function findUnvisitedChildren(Category $parentCategory, ObjectStorage $storage, array $visited): array
+    {
+        $parentIdentifier = $this->getIdentifier($parentCategory);
+        $children = [];
         foreach ($storage as $category) {
-            if ($category->getParent() === $currentRoot) {
-                $resultStorage->attach($category);
-                $stack[] = $category;
+            $identifier = $this->getIdentifier($category);
+            $parent = $category->getParent();
+            if ($parent instanceof Category && !isset($visited[$identifier]) && $this->getIdentifier($parent) === $parentIdentifier) {
+                $children[$identifier] = $category;
             }
         }
+        return $children;
+    }
+
+    /**
+     * Identifies a category by its uid, so that different objects of the same record
+     * are treated as one category. Categories without uid (not persisted) are identified
+     * by their object.
+     */
+    protected function getIdentifier(Category $category): string
+    {
+        return (string)($category->getUid() ?? 'object_' . spl_object_id($category));
     }
 
     /**

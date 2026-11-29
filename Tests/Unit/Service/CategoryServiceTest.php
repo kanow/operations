@@ -106,6 +106,48 @@ final class CategoryServiceTest extends UnitTestCase
         self::assertCount(0, $subject->findAllDescendants($this->root));
     }
 
+    #[Test]
+    public function findAllDescendantsEndsIfTheCategoryIsItsOwnParent(): void
+    {
+        $root = $this->createCategory('Root', null, 1);
+        $root->setParent($root);
+        $child = $this->createCategory('Child', $root, 2);
+        $repository = self::createStub(CategoryRepository::class);
+        $repository->method('findAll')->willReturn($this->createQueryResult([$root, $child]));
+
+        $result = (new CategoryService($repository))->findAllDescendants($root);
+
+        self::assertSame([$child], $result->toArray());
+    }
+
+    #[Test]
+    public function findAllDescendantsEndsIfTheCategoryIsOnAParentCycle(): void
+    {
+        $root = $this->createCategory('Root', null, 1);
+        $child = $this->createCategory('Child', $root, 2);
+        $root->setParent($child);
+        $repository = self::createStub(CategoryRepository::class);
+        $repository->method('findAll')->willReturn($this->createQueryResult([$root, $child]));
+
+        $result = (new CategoryService($repository))->findAllDescendants($root);
+
+        self::assertSame([$child], $result->toArray());
+    }
+
+    #[Test]
+    public function findAllDescendantsComparesParentsByUid(): void
+    {
+        $root = $this->createCategory('Root', null, 1);
+        $otherObjectOfRoot = $this->createCategory('Root (other language overlay)', null, 1);
+        $child = $this->createCategory('Child', $otherObjectOfRoot, 2);
+        $repository = self::createStub(CategoryRepository::class);
+        $repository->method('findAll')->willReturn($this->createQueryResult([$child]));
+
+        $result = (new CategoryService($repository))->findAllDescendants($root);
+
+        self::assertSame([$child], $result->toArray());
+    }
+
     private function createSubject(): CategoryService
     {
         $allCategories = [
@@ -122,10 +164,13 @@ final class CategoryServiceTest extends UnitTestCase
         return new CategoryService($repository);
     }
 
-    private function createCategory(string $title, ?Category $parent = null): Category
+    private function createCategory(string $title, ?Category $parent = null, ?int $uid = null): Category
     {
         $category = new Category();
         $category->setTitle($title);
+        if ($uid !== null) {
+            $category->_setProperty('uid', $uid);
+        }
         if ($parent instanceof Category) {
             $category->setParent($parent);
         }
