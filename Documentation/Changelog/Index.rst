@@ -43,6 +43,11 @@ page, the detail views show records from all pages as before.
 If the detail plugin uses a different storage page than the list plugin,
 set the same storage page in both plugins.
 
+The default of the TypoScript constant `plugin.tx_operations.jquery` changed
+from jQuery 2.0.3 to jQuery 3.7.1 (from the Google CDN), because the old
+version has known vulnerabilities. The JavaScript of the extension works with
+both versions. If you set your own jQuery version, nothing changes.
+
 8.2.1
 =====
 
