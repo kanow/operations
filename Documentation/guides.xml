@@ -11,7 +11,7 @@
                edit-on-github="kanow/operations"
                typo3-core-preferred="stable"
                interlink-shortcode="kanow/operations"/>
-    <project title="operations" release="8.2.0" copyright="since 2014 by Karsten Nowak"/>
+    <project title="operations" release="8.2.1" copyright="since 2014 by Karsten Nowak"/>
     <inventory id="t3coreapi" url="https://docs.typo3.org/m/typo3/reference-coreapi/main/en-us/"/>
     <inventory id="t3docteam" url="https://docs.typo3.org/m/typo3/team-t3docteam/main/en-us/"/>
     <inventory id="t3start" url="https://docs.typo3.org/m/typo3/tutorial-getting-started/main/en-us/"/>
