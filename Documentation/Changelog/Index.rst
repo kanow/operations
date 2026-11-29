@@ -17,6 +17,9 @@ Changelog
 
 Bugfix release with several security related fixes. All users should update.
 
+In TYPO3 12, all plugins of versions 8.2.0 and 8.2.1 failed with a
+`TypeError` in `BaseController::initializeView()`. They work again.
+
 The cached list action of the plugin "Operation list" no longer evaluates a
 filter (`tx_operations_pi1[demand]`) or a page number from the request body.
 Before, a filtered list could end up in the page cache and was then shown to
