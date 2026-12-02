@@ -31,6 +31,27 @@ or directly in the file :file:`config/sites/<identifier>/config.yaml`:
 If you use a site package with its own site set, you can also add
 `kanow/operations` to the dependencies of that site set.
 
+.. _site-set-camino:
+
+Styles for the theme Camino
+---------------------------
+
+If your site uses Camino, the default theme of TYPO3 14
+(`typo3/theme-camino`), use the site set **Operations: styles for theme
+Camino** (`kanow/operations-camino`) instead. It includes `kanow/operations`
+and adds a stylesheet for the default templates, which uses the colours,
+fonts and spacing of Camino. The colour schemes of Camino apply to
+`operations` as well.
+
+.. code-block:: yaml
+
+   dependencies:
+     - typo3/theme-camino
+     - kanow/operations-camino
+
+The site set only sets `operations.css`. If you set your own stylesheet there,
+the Camino styles are not included.
+
 Necessary settings
 ==================
 

@@ -28,6 +28,14 @@ replace the TypoScript constants and can be changed in the module
 :guilabel:`Sites > Settings`. The old constants still work and have priority
 over the site settings. See :ref:`Site set and settings <site-set>`.
 
+Styles for the theme Camino
+^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+The new site set "Operations: styles for theme Camino"
+(`kanow/operations-camino`) adds a stylesheet for the default templates, which
+fits the TYPO3 default theme Camino. See
+:ref:`Styles for the theme Camino <site-set-camino>`.
+
 Security
 ^^^^^^^^
 

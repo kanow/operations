@@ -29,6 +29,14 @@ lassen sich im Modul :guilabel:`Sites > Settings` ändern. Die alten Konstanten
 funktionieren weiterhin und haben Vorrang vor den Site-Einstellungen. Siehe
 :ref:`Site Set und Einstellungen <site-set>`.
 
+Styles für das Theme Camino
+^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Das neue Site Set „Operations: styles for theme Camino“
+(`kanow/operations-camino`) ergänzt ein Stylesheet für die Standard-Templates,
+das zum TYPO3-Standard-Theme Camino passt. Siehe
+:ref:`Styles für das Theme Camino <site-set-camino>`.
+
 Sicherheit
 ^^^^^^^^^^
 

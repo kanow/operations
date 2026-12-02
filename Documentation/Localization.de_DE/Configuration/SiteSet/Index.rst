@@ -31,6 +31,27 @@ Site“ oder direkt in der Datei :file:`config/sites/<identifier>/config.yaml`:
 Wenn ihr ein Site Package mit eigenem Site Set nutzt, könnt ihr
 `kanow/operations` auch bei den Abhängigkeiten dieses Site Sets eintragen.
 
+.. _site-set-camino:
+
+Styles für das Theme Camino
+---------------------------
+
+Wenn eure Site Camino nutzt, das Standard-Theme von TYPO3 14
+(`typo3/theme-camino`), nehmt stattdessen das Site Set **Operations: styles
+for theme Camino** (`kanow/operations-camino`). Es bindet `kanow/operations`
+ein und ergänzt ein Stylesheet für die Standard-Templates, das die Farben,
+Schriften und Abstände von Camino verwendet. Die Farbschemata von Camino
+gelten damit auch für `operations`.
+
+.. code-block:: yaml
+
+   dependencies:
+     - typo3/theme-camino
+     - kanow/operations-camino
+
+Das Site Set setzt nur `operations.css`. Wenn ihr dort ein eigenes Stylesheet
+eintragt, werden die Camino-Styles nicht eingebunden.
+
 Notwendige Einstellungen
 ========================
 
