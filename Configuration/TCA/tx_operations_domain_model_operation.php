@@ -1,13 +1,12 @@
 <?php
 
+declare(strict_types=1);
+
 use TYPO3\CMS\Core\Configuration\ExtensionConfiguration;
-use TYPO3\CMS\Core\Information\Typo3Version;
-use TYPO3\CMS\Core\Resource\AbstractFile;
+use TYPO3\CMS\Core\Resource\FileType;
 use TYPO3\CMS\Core\Utility\GeneralUtility;
 
-if (!defined('TYPO3')) {
-    die('Access denied.');
-}
+defined('TYPO3') || die();
 
 $extensionConfiguration = GeneralUtility::makeInstance(ExtensionConfiguration::class)->get('operations');
 
@@ -16,7 +15,7 @@ $imageSettingsFalMedia = [
         'allowLanguageSynchronization' => true,
     ],
     'appearance' => [
-        'createNewRelationLinkTitle' => 'LLL:EXT:frontend/Resources/Private/Language/Database.xlf:tt_content.asset_references.addFileReference',
+        'createNewRelationLinkTitle' => 'frontend.ttc:images.addFileReference',
         'showPossibleLocalizationRecords' => true,
         'showAllLocalizationLink' => true,
         'showSynchronizationLink' => true,
@@ -29,22 +28,22 @@ $imageSettingsFalMedia = [
                     --palette--;;imageoverlayPalette,
                     --palette--;;filePalette',
             ],
-            AbstractFile::FILETYPE_TEXT => [
+            FileType::TEXT->value => [
                 'showitem' => '
                                 --palette--;;imageoverlayPalette,
                                 --palette--;;filePalette',
             ],
-            AbstractFile::FILETYPE_IMAGE => [
+            FileType::IMAGE->value => [
                 'showitem' => '
                                 --palette--;;imageoverlayPalette,
                                 --palette--;;filePalette',
             ],
-            AbstractFile::FILETYPE_AUDIO => [
+            FileType::AUDIO->value => [
                 'showitem' => '
                                 --palette--;;audioOverlayPalette,
                                 --palette--;;filePalette',
             ],
-            AbstractFile::FILETYPE_VIDEO => [
+            FileType::VIDEO->value => [
                 'showitem' => '
                                 --palette--;;videoOverlayPalette,
                                 --palette--;;filePalette',
@@ -53,9 +52,6 @@ $imageSettingsFalMedia = [
     ],
 ];
 
-$versionInformation = GeneralUtility::makeInstance(Typo3Version::class);
-$typo3Version = $versionInformation->getMajorVersion();
-
 $imageConfigurationFalMedia = [
     'type' => 'file',
     'appearance' => $imageSettingsFalMedia['appearance'],
@@ -63,18 +59,16 @@ $imageConfigurationFalMedia = [
     'overrideChildTca' => $imageSettingsFalMedia['overrideChildTca'],
     'allowed' => 'common-image-types',
 ];
-$renderTypeDatetime = 'dateTime';
 $tcaForDatetimeFields = [
     'type' => 'datetime',
     'size' => 16,
-    'eval' => 'int',
     'default' => 0,
     'format' => 'datetime',
 ];
 
 return [
     'ctrl' => [
-        'title' => 'LLL:EXT:operations/Resources/Private/Language/locallang_db.xlf:tx_operations_domain_model_operation',
+        'title' => 'operations.db:tx_operations_domain_model_operation',
         'label' => 'title',
         'tstamp' => 'tstamp',
         'crdate' => 'crdate',
@@ -91,14 +85,13 @@ return [
             'starttime' => 'starttime',
             'endtime' => 'endtime',
         ],
-        'searchFields' => 'number,title,location,begin,end,report,longitude,latitude,zoom,media,type,assistance,vehicles,resources,',
         'typeicon_classes' => ['default' => 'ext-operations-operation'],
     ],
     'types' => [
         '0' => [
-            'showitem' => 'sys_language_uid;LLL:EXT:core/Resources/Private/Language/locallang_general.xlf:LGL.language,l10n_parent;LLL:EXT:core/Resources/Private/Language/locallang_general.xlf:LGL.l18n_parent,l10n_diffsource,
-            --palette--;LLL:EXT:operations/Resources/Private/Language/locallang_db.xlf:tca.paletteTitle.meta;paletteMeta,title,path_segment,location,--palette--;LLL:EXT:operations/Resources/Private/Language/locallang_db.xlf:tca.paletteTitle.time;paletteTime,teaser,report,--div--;LLL:EXT:operations/Resources/Private/Language/locallang_db.xlf:tca.divTitle.map,--palette--;LLL:EXT:operations/Resources/Private/Language/locallang_db.xlf:tca.paletteTitle.coordinates;paletteMap,--div--;LLL:EXT:operations/Resources/Private/Language/locallang_db.xlf:tca.divTitle.relations,assistance,vehicles,resources,--div--;LLL:EXT:operations/Resources/Private/Language/locallang_db.xlf:tca.divTitle.media,--palette--;LLL:EXT:operations/Resources/Private/Language/locallang_db.xlf:tca.paletteTitle.media;paletteImg,--div--;LLL:EXT:operations/Resources/Private/Language/locallang_db.xlf:tabs.categories,category,
-            --div--;LLL:EXT:core/Resources/Private/Language/Form/locallang_tabs.xlf:access,
+            'showitem' => 'sys_language_uid,l10n_parent,
+            --palette--;operations.db:tca.paletteTitle.meta;paletteMeta,title,path_segment,location,--palette--;operations.db:tca.paletteTitle.time;paletteTime,teaser,report,--div--;operations.db:tca.divTitle.map,--palette--;operations.db:tca.paletteTitle.coordinates;paletteMap,--div--;operations.db:tca.divTitle.relations,assistance,vehicles,resources,--div--;operations.db:tca.divTitle.media,--palette--;operations.db:tca.paletteTitle.media;paletteImg,--div--;operations.db:tabs.categories,category,
+            --div--;core.form.tabs:access,
             --palette--;;paletteHidden,
             --palette--;;paletteAccess,',
         ],
@@ -107,19 +100,15 @@ return [
         'paletteMap' => [
             'showitem' => 'latitude,--linebreak--,longitude,
 			--linebreak--,zoom',
-            'canNotCollapse' => 'TRUE',
         ],
         'paletteImg' => [
             'showitem' => 'media',
-            'canNotCollapse' => 'TRUE',
         ],
         'paletteTime' => [
             'showitem' => 'begin,end',
-            'canNotCollapse' => 'TRUE',
         ],
         'paletteMeta' => [
             'showitem' => 'number, type, onlyEld',
-            'canNotCollapse' => 'TRUE',
         ],
         'paletteHidden' => [
             'showitem' => '
@@ -127,69 +116,18 @@ return [
             ',
         ],
         'paletteAccess' => [
-            'label' => 'LLL:EXT:frontend/Resources/Private/Language/locallang_ttc.xlf:palette.access',
+            'label' => 'core.form.palettes:access',
             'showitem' => '
-                starttime;LLL:EXT:frontend/Resources/Private/Language/locallang_ttc.xlf:starttime_formlabel,
-                endtime;LLL:EXT:frontend/Resources/Private/Language/locallang_ttc.xlf:endtime_formlabel,
+                starttime;core.db.general:starttime,
+                endtime;core.db.general:endtime,
                 --linebreak--
             ',
         ],
     ],
     'columns' => [
-        'sys_language_uid' => [
-            'exclude' => 1,
-            'label' => 'LLL:EXT:core/Resources/Private/Language/locallang_general.xlf:LGL.language',
-            'config' => ['type' => 'language'],
-        ],
-        'l10n_parent' => [
-            'displayCond' => 'FIELD:sys_language_uid:>:0',
-            'label' => 'LLL:EXT:core/Resources/Private/Language/locallang_general.xlf:LGL.l18n_parent',
-            'config' => [
-                'type' => 'select',
-                'renderType' => 'selectSingle',
-                'items' => $typo3Version < 12 ? [
-                    ['', 0],
-                ] : [
-                    ['label' => '', 'value' => 0],
-                ],
-                'foreign_table' => 'tx_operations_domain_model_operation',
-                'foreign_table_where' => 'AND tx_operations_domain_model_operation.pid=###CURRENT_PID### AND tx_operations_domain_model_operation.sys_language_uid IN (-1,0)',
-                'default' => 0,
-            ],
-        ],
-        'l10n_diffsource' => [
-            'config' => [
-                'type' => 'passthrough',
-            ],
-        ],
-        't3ver_label' => [
-            'label' => 'LLL:EXT:core/Resources/Private/Language/locallang_general.xlf:LGL.versionLabel',
-            'config' => [
-                'type' => 'input',
-                'size' => 30,
-                'max' => 255,
-            ],
-        ],
-        'hidden' => [
-            'exclude' => 1,
-            'label' => 'LLL:EXT:core/Resources/Private/Language/locallang_general.xlf:LGL.hidden',
-            'config' => [
-                'type' => 'check',
-            ],
-        ],
-        'starttime' => [
-            'exclude' => 1,
-            'label' => 'LLL:EXT:core/Resources/Private/Language/locallang_general.xlf:LGL.starttime',
-            'config' => $tcaForDatetimeFields,
-        ],
-        'endtime' => [
-            'exclude' => 1,
-            'label' => 'LLL:EXT:core/Resources/Private/Language/locallang_general.xlf:LGL.endtime',
-            'config' => $tcaForDatetimeFields,
-        ],
         'number' => [
             'exclude' => 1,
-            'label' => 'LLL:EXT:operations/Resources/Private/Language/locallang_db.xlf:tx_operations_domain_model_operation.number',
+            'label' => 'operations.db:tx_operations_domain_model_operation.number',
             'config' => [
                 'type' => 'input',
                 'size' => 10,
@@ -201,7 +139,7 @@ return [
             'exclude' => 1,
             'l10n_mode' => 'exclude',
             'l10n_display' => 'defaultAsReadonly',
-            'label' => 'LLL:EXT:operations/Resources/Private/Language/locallang_db.xlf:tx_operations_domain_model_operation.onlyEld',
+            'label' => 'operations.db:tx_operations_domain_model_operation.onlyEld',
             'config' => [
                 'type' => 'check',
                 'default' => 0,
@@ -209,7 +147,7 @@ return [
         ],
         'title' => [
             'exclude' => 1,
-            'label' => 'LLL:EXT:operations/Resources/Private/Language/locallang_db.xlf:tx_operations_domain_model_operation.title',
+            'label' => 'operations.db:tx_operations_domain_model_operation.title',
             'config' => [
                 'type' => 'input',
                 'size' => 60,
@@ -219,9 +157,10 @@ return [
         ],
         'path_segment' => [
             'exclude' => 1,
-            'label' => 'LLL:EXT:operations/Resources/Private/Language/locallang_db.xlf:tx_operations_domain_model_operation.path_segment',
+            'label' => 'operations.db:tx_operations_domain_model_operation.path_segment',
             'config' => [
                 'type' => 'slug',
+                'searchable' => false,
                 'generatorOptions' => [
                     'fields' => ['title'],
                     'fieldSeparator' => '/',
@@ -233,7 +172,7 @@ return [
         ],
         'location' => [
             'exclude' => 1,
-            'label' => 'LLL:EXT:operations/Resources/Private/Language/locallang_db.xlf:tx_operations_domain_model_operation.location',
+            'label' => 'operations.db:tx_operations_domain_model_operation.location',
             'config' => [
                 'type' => 'text',
                 'cols' => 60,
@@ -246,7 +185,7 @@ return [
         'begin' => [
             'exclude' => 1,
             'l10n_mode' => 'exclude',
-            'label' => 'LLL:EXT:operations/Resources/Private/Language/locallang_db.xlf:tx_operations_domain_model_operation.begin',
+            'label' => 'operations.db:tx_operations_domain_model_operation.begin',
             'config' => array_merge_recursive($tcaForDatetimeFields, [
                 'required' => true,
             ]),
@@ -254,25 +193,26 @@ return [
         'end' => [
             'exclude' => 1,
             'l10n_mode' => 'exclude',
-            'label' => 'LLL:EXT:operations/Resources/Private/Language/locallang_db.xlf:tx_operations_domain_model_operation.end',
+            'label' => 'operations.db:tx_operations_domain_model_operation.end',
             'config' => array_merge_recursive($tcaForDatetimeFields, [
                 'required' => false,
             ]),
         ],
         'teaser' => [
             'exclude' => 1,
-            'label' => 'LLL:EXT:operations/Resources/Private/Language/locallang_db.xlf:tx_operations_domain_model_operation.teaser',
+            'label' => 'operations.db:tx_operations_domain_model_operation.teaser',
             'config' => [
                 'type' => 'text',
                 'cols' => 60,
                 'rows' => 5,
+                'searchable' => false,
                 'eval' => 'trim',
                 'default' => '',
             ],
         ],
         'report' => [
             'exclude' => 1,
-            'label' => 'LLL:EXT:operations/Resources/Private/Language/locallang_db.xlf:tx_operations_domain_model_operation.report',
+            'label' => 'operations.db:tx_operations_domain_model_operation.report',
             'config' => [
                 'type' => 'text',
                 'enableRichtext' => true,
@@ -286,7 +226,7 @@ return [
             'exclude' => 1,
             'l10n_mode' => 'exclude',
             'l10n_display' => 'defaultAsReadonly',
-            'label' => 'LLL:EXT:operations/Resources/Private/Language/locallang_db.xlf:tx_operations_domain_model_operation.longitude',
+            'label' => 'operations.db:tx_operations_domain_model_operation.longitude',
             'config' => [
                 'type' => 'input',
                 'size' => 30,
@@ -298,7 +238,7 @@ return [
             'exclude' => 1,
             'l10n_mode' => 'exclude',
             'l10n_display' => 'defaultAsReadonly',
-            'label' => 'LLL:EXT:operations/Resources/Private/Language/locallang_db.xlf:tx_operations_domain_model_operation.latitude',
+            'label' => 'operations.db:tx_operations_domain_model_operation.latitude',
             'config' => [
                 'type' => 'input',
                 'size' => 30,
@@ -308,7 +248,7 @@ return [
         ],
         'zoom' => [
             'exclude' => 1,
-            'label' => 'LLL:EXT:operations/Resources/Private/Language/locallang_db.xlf:tx_operations_domain_model_operation.zoom',
+            'label' => 'operations.db:tx_operations_domain_model_operation.zoom',
             'config' => [
                 'type' => 'number',
                 'size' => 4,
@@ -317,13 +257,13 @@ return [
         ],
         'media' => [
             'exclude' => 1,
-            'label' => 'LLL:EXT:operations/Resources/Private/Language/locallang_db.xlf:tx_operations_domain_model_operation.media',
+            'label' => 'operations.db:tx_operations_domain_model_operation.media',
             'config' => $imageConfigurationFalMedia,
         ],
         'type' => [
             'exclude' => 1,
             'l10n_mode' => 'exclude',
-            'label' => 'LLL:EXT:operations/Resources/Private/Language/locallang_db.xlf:tx_operations_domain_model_operation.type',
+            'label' => 'operations.db:tx_operations_domain_model_operation.type',
             'config' => [
                 'type' => 'select',
                 'foreign_table' => 'tx_operations_domain_model_type',
@@ -331,14 +271,10 @@ return [
                 'MM' => 'tx_operations_operation_type_mm',
                 'size' => 1,
                 'autoSizeMax' => 40,
-                'minItems' => 0,
                 'maxitems' => 1,
-                'multiple' => 0,
                 'renderType' => 'selectSingle',
-                'items' => $typo3Version < 12 ? [
-                    ['LLL:EXT:operations/Resources/Private/Language/locallang_db.xlf:tx_operations_domain_model_operation.choose', '0'],
-                ] : [
-                    ['label' => 'LLL:EXT:operations/Resources/Private/Language/locallang_db.xlf:tx_operations_domain_model_operation.choose', 'value' => 0],
+                'items' => [
+                    ['label' => 'operations.db:tx_operations_domain_model_operation.choose', 'value' => 0],
                 ],
                 'default' => 0,
             ],
@@ -346,7 +282,7 @@ return [
         'assistance' => [
             'exclude' => 1,
             'l10n_mode' => 'exclude',
-            'label' => 'LLL:EXT:operations/Resources/Private/Language/locallang_db.xlf:tx_operations_domain_model_operation.assistance',
+            'label' => 'operations.db:tx_operations_domain_model_operation.assistance',
             'config' => [
                 'type' => 'select',
                 'foreign_table' => 'tx_operations_domain_model_assistance',
@@ -356,19 +292,18 @@ return [
                 'autoSizeMax' => 40,
                 'minitems' => 0,
                 'maxitems' => 9999,
-                'multiple' => 0,
                 'renderType' => 'selectMultipleSideBySide',
                 'fieldControl' => [
                     'editPopup' => [
                         'disabled' => false,
                         'options' => [
-                            'title' => 'LLL:EXT:core/Resources/Private/Language/locallang_core.xlf:labels.edit',
+                            'title' => 'core.core:labels.edit',
                         ],
                     ],
                     'addRecord' => [
                         'disabled' => false,
                         'options' => [
-                            'title' => 'LLL:EXT:core/Resources/Private/Language/locallang_core.xlf:labels.createNew',
+                            'title' => 'core.core:labels.createNew',
                         ],
                     ],
                 ],
@@ -378,7 +313,7 @@ return [
         'vehicles' => [
             'exclude' => 1,
             'l10n_mode' => 'exclude',
-            'label' => 'LLL:EXT:operations/Resources/Private/Language/locallang_db.xlf:tx_operations_domain_model_operation.vehicles',
+            'label' => 'operations.db:tx_operations_domain_model_operation.vehicles',
             'config' => [
                 'type' => 'select',
                 'foreign_table' => 'tx_operations_domain_model_vehicle',
@@ -388,19 +323,18 @@ return [
                 'autoSizeMax' => 40,
                 'minitems' => 0,
                 'maxitems' => 9999,
-                'multiple' => 0,
                 'renderType' => 'selectMultipleSideBySide',
                 'fieldControl' => [
                     'editPopup' => [
                         'disabled' => false,
                         'options' => [
-                            'title' => 'LLL:EXT:core/Resources/Private/Language/locallang_core.xlf:labels.edit',
+                            'title' => 'core.core:labels.edit',
                         ],
                     ],
                     'addRecord' => [
                         'disabled' => false,
                         'options' => [
-                            'title' => 'LLL:EXT:core/Resources/Private/Language/locallang_core.xlf:labels.createNew',
+                            'title' => 'core.core:labels.createNew',
                         ],
                     ],
                 ],
@@ -410,7 +344,7 @@ return [
         'resources' => [
             'exclude' => 1,
             'l10n_mode' => 'exclude',
-            'label' => 'LLL:EXT:operations/Resources/Private/Language/locallang_db.xlf:tx_operations_domain_model_operation.resources',
+            'label' => 'operations.db:tx_operations_domain_model_operation.resources',
             'config' => [
                 'type' => 'select',
                 'foreign_table' => 'tx_operations_domain_model_resource',
@@ -420,19 +354,18 @@ return [
                 'autoSizeMax' => 40,
                 'minitems' => 0,
                 'maxitems' => 9999,
-                'multiple' => 0,
                 'renderType' => 'selectMultipleSideBySide',
                 'fieldControl' => [
                     'editPopup' => [
                         'disabled' => false,
                         'options' => [
-                            'title' => 'LLL:EXT:core/Resources/Private/Language/locallang_core.xlf:labels.edit',
+                            'title' => 'core.core:labels.edit',
                         ],
                     ],
                     'addRecord' => [
                         'disabled' => false,
                         'options' => [
-                            'title' => 'LLL:EXT:core/Resources/Private/Language/locallang_core.xlf:labels.createNew',
+                            'title' => 'core.core:labels.createNew',
                         ],
                     ],
                 ],
@@ -442,7 +375,7 @@ return [
         'category' => [
             'exclude' => 1,
             'l10n_mode' => 'exclude',
-            'label' => 'LLL:EXT:operations/Resources/Private/Language/locallang_db.xlf:tca.fieldLabel.category',
+            'label' => 'operations.db:tca.fieldLabel.category',
             'config' => [
                 'type' => 'category',
                 'treeConfig' => [
@@ -454,7 +387,6 @@ return [
                 ],
                 'size' => 30,
                 'maxitems' => 9999,
-                'multiple' => 0,
                 'default' => 0,
             ],
         ],

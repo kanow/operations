@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:2.0" version="2.0" srcLang="en">
+  <file id="f1">
+    <unit id="plugin.title">
+      <segment>
+        <source>Operations</source>
+      </segment>
+    </unit>
+    <unit id="plugin.operationlist.title">
+      <segment>
+        <source>Operations list</source>
+      </segment>
+    </unit>
+    <unit id="plugin.operationlist.description">
+      <segment>
+        <source>Show list of firefighter operations</source>
+      </segment>
+    </unit>
+    <unit id="plugin.operationshow.title">
+      <segment>
+        <source>Operations detail</source>
+      </segment>
+    </unit>
+    <unit id="plugin.operationshow.description">
+      <segment>
+        <source>Detail view for a firefighter operation</source>
+      </segment>
+    </unit>
+    <unit id="plugin.operationstatistics.title">
+      <segment>
+        <source>Operations statistics</source>
+      </segment>
+    </unit>
+    <unit id="plugin.operationstatistics.description">
+      <segment>
+        <source>Show statistics for the operations</source>
+      </segment>
+    </unit>
+    <unit id="plugin.vehiclelist.title">
+      <segment>
+        <source>Vehicles list</source>
+      </segment>
+    </unit>
+    <unit id="plugin.vehiclelist.description">
+      <segment>
+        <source>Show list of vehicles</source>
+      </segment>
+    </unit>
+    <unit id="plugin.vehicleshow.title">
+      <segment>
+        <source>Vehicles show</source>
+      </segment>
+    </unit>
+    <unit id="plugin.vehicleshow.description">
+      <segment>
+        <source>Detail view of a vehicle</source>
+      </segment>
+    </unit>
+    <unit id="plugin.resourcelist.title">
+      <segment>
+        <source>Resources list</source>
+      </segment>
+    </unit>
+    <unit id="plugin.resourcelist.description">
+      <segment>
+        <source>Show list of resources</source>
+      </segment>
+    </unit>
+    <unit id="plugin.resourceshow.title">
+      <segment>
+        <source>Resources show</source>
+      </segment>
+    </unit>
+    <unit id="plugin.resourceshow.description">
+      <segment>
+        <source>Detail view of a resource</source>
+      </segment>
+    </unit>
+    <unit id="extconf.slugBehaviour">
+      <segment>
+        <source>Slug behaviour for path_segment fields</source>
+      </segment>
+    </unit>
+  </file>
+</xliff>

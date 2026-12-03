@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Kanow\Operations\Controller;
 
 use Kanow\Operations\Domain\Model\Vehicle;
@@ -35,15 +37,7 @@ use Psr\Http\Message\ResponseInterface;
  */
 class VehicleController extends BaseController
 {
-    /**
-     * @var VehicleRepository
-     */
-    protected VehicleRepository $vehicleRepository;
-
-    public function __construct(\Kanow\Operations\Domain\Repository\VehicleRepository $vehicleRepository)
-    {
-        $this->vehicleRepository = $vehicleRepository;
-    }
+    public function __construct(protected VehicleRepository $vehicleRepository) {}
 
     /**
      * action list
@@ -51,17 +45,18 @@ class VehicleController extends BaseController
     public function listAction(): ResponseInterface
     {
         $vehicles = $this->vehicleRepository->findAll();
+        $this->addCacheTagForTable('tx_operations_domain_model_vehicle');
         $this->view->assign('vehicles', $vehicles);
         return $this->htmlResponse();
     }
 
     /**
      * action show
-     *
-     * @param Vehicle $vehicle
      */
     public function showAction(Vehicle $vehicle): ResponseInterface
     {
+        $this->ensureRecordIsInConfiguredStorage($this->vehicleRepository, $vehicle);
+        $this->addCacheTagForRecord('tx_operations_domain_model_vehicle', $vehicle);
         $this->view->assign('vehicle', $vehicle);
         return $this->htmlResponse();
     }

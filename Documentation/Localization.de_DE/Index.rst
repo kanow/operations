@@ -30,13 +30,13 @@ Operations
    `CC BY-NC-SA 4.0 <https://creativecommons.org/licenses/by-nc-sa/4.0/>`__ (Creative Commons)
    Lizenz.
 
-:Rendered:
+:Gerendert:
 		|today|
 
 Verwaltung von Feuerwehreinsätzen in einer TYPO3 Webseite. Detaillierte Berichte mit Bildern, genutzten Fahrzeugen
 und Hilfsmitteln, Statistiken der Einsätze, Darstellung der Einsätze auf einer Karte.
 
-**Ofizielle Dokumentation**
+**Offizielle Dokumentation**
 
 Dieses Dokument ist Bestandteil der offiziellen `TYPO3 Dokumentation <https://docs.typo3.org/>`_.
 TYPO3 ist ein freies, unter der GNU/GPL Lizenz veröffentlichtes CMS/Framework,

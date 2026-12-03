@@ -38,8 +38,7 @@ Damit bekommt ihr lesbare Url's für die Einzelansichten, sowie die Seiten/Blät
         OperationsPlugin:
           # set `limitToPages:` for route enhancer directly in your site config
           type: Extbase
-          extension: Operations
-          plugin: List
+          namespace: tx_operations_pi1
           routes:
             -
               routePath: '/{localized_page}-{page}'
@@ -105,7 +104,17 @@ für :yaml:`limitToPages` setzen.
         - { resource: "EXT:fire_department/Configuration/Yaml/Routes/Operations.yaml" }
       routeEnhancers:
         OperationsPlugin:
+          namespace: tx_operations_pi1
           limitToPages: [5,7,9]
+
+.. note::
+
+   Alle Inhaltselemente von `operations` nutzen den Parameter-Namespace
+   `tx_operations_pi1`. Deshalb braucht der Route Enhancer
+   :yaml:`namespace: tx_operations_pi1`. Mit :yaml:`extension` und
+   :yaml:`plugin` stattdessen wäre der Namespace falsch und die Routen würden
+   nicht greifen. Wenn die importierte Datei noch :yaml:`plugin: List`
+   enthält, setzt :yaml:`namespace` wie oben gezeigt in eurer Site-Konfiguration.
 
 .. tip::
 

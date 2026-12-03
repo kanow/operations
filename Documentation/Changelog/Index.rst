@@ -12,6 +12,230 @@
 Changelog
 =========
 
+..  TODO: Replace the headline with the final version number before the release.
+
+TYPO3 14 (upcoming release)
+===========================
+
+TYPO3 14 compatibility.
+
+Site settings
+^^^^^^^^^^^^^
+
+The site set "Operations" (`kanow/operations`) now defines site settings, e.g.
+`operations.persistence.storagePid` and `operations.operationSinglePid`. They
+replace the TypoScript constants and can be changed in the module
+:guilabel:`Sites > Settings`. The old constants still work and have priority
+over the site settings. See :ref:`Site set and settings <site-set>`.
+
+Styles for the theme Camino
+^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+The new site set "Operations: styles for theme Camino"
+(`kanow/operations-camino`) adds a stylesheet for the default templates, which
+fits the TYPO3 default theme Camino. See
+:ref:`Styles for the theme Camino <site-set-camino>`.
+
+Security
+^^^^^^^^
+
+The map popups no longer interpret the operation title, teaser and location
+as HTML. Before, markup stored in these fields was executed in the browser of
+every visitor who opened a popup (stored Cross-Site Scripting). The fix is
+also available in the releases 8.2.1, 8.0.6 and 6.0.1. See the
+`security advisories <https://github.com/kanow/operations/security/advisories>`__
+for details.
+
+Breaking Change
+^^^^^^^^^^^^^^^
+
+The extension no longer includes jQuery. The scripts of the map and the
+statistics now use plain JavaScript. The TypoScript constant
+`plugin.tx_operations.jquery` and the site setting `operations.jquery` were
+removed. Before, they loaded jQuery 2.0.3 from the Google CDN by default, a
+version with known vulnerabilities. If your own scripts or templates need
+jQuery, include it yourself, e.g. in your site package.
+
+Chart.js for the statistics was updated from 2.7.0 to 2.9.4 (CVE-2020-7746).
+The file `Resources/Public/Js/Chart.bundle.js` was replaced by
+`Resources/Public/Js/Chart.js`, which does not contain moment.js anymore.
+The bar chart of the statistics does not need it, and the bundled moment.js
+versions have known vulnerabilities. If you use your own `Statistics`
+template, change the path of the chart library to `Js/Chart.js`. If your own
+chart script uses a time axis, include moment.js yourself before Chart.js.
+
+Changed behaviour
+^^^^^^^^^^^^^^^^^
+
+Unknown, hidden or deleted records in the detail views of operations,
+vehicles and resources now lead to the 404 page of the site. Before, the
+plugin showed an error message. This is done by the TypoScript setting
+`plugin.tx_operations.mvc.showPageNotFoundIfTargetNotFoundException = 1`,
+which you can set to `0` to restore the old behaviour.
+
+The TypoScript setting `dontRespectStoragePage` did not work in previous
+versions because of a wrong type comparison. Now it works as intended: with
+`dontRespectStoragePage = 1` the operation list (including search and filter)
+and the statistics ignore the storage page and use operations from **all**
+pages.
+
+If you set this option in your installation, check whether the output is
+still as expected after the update.
+
+.. code-block:: typoscript
+
+   plugin.tx_operations {
+      settings {
+         dontRespectStoragePage = 1
+      }
+   }
+
+The cached list action of the plugin "Operation list" no longer evaluates a
+filter (`tx_operations_pi1[demand]`) or a page number from the request body.
+Before, a filtered list could end up in the page cache and was then shown to
+all visitors. Filtering is done by the search action only, which the filter
+form already uses. Old links to the list action with a filter now show the
+unfiltered list.
+
+The list and detail plugins of operations, vehicles and resources add cache
+tags for their records to the page cache. A changed, hidden or deleted record
+now flushes the cached pages that show it, even if the core feature
+`frontend.cache.autoTagging` is disabled (the default for installations that
+were upgraded from versions before TYPO3 13.3). Records that are hidden or
+shown by their start or end time still need a cache lifetime or a
+`config.cache` configuration.
+
+The detail views of operations, vehicles and resources only show records
+from the configured storage page (record storage page of the plugin,
+TypoScript constant or site setting `operations.persistence.storagePid`,
+including `recursive`). Records from other pages, e.g. from the storage folder
+of another site, now result in the 404 page. For operations, the setting
+`dontRespectStoragePage = 1` disables this check. Without a configured storage
+page, the detail views show records from all pages as before.
+
+If the detail plugin uses a different storage page than the list plugin,
+set the same storage page in both plugins.
+
+Renamed language files
+^^^^^^^^^^^^^^^^^^^^^^
+
+The language files were renamed and all labels are referenced with the
+translation domain syntax of TYPO3 14:
+
+=====================  ================  =======================
+Old file               New file          Translation domain
+=====================  ================  =======================
+`locallang.xlf`        `messages.xlf`    `operations.messages`
+`locallang_db.xlf`     `db.xlf`          `operations.db`
+`locallang_be.xlf`     `backend.xlf`     `operations.backend`
+=====================  ================  =======================
+
+Adjust your own references like
+`LLL:EXT:operations/Resources/Private/Language/locallang.xlf:list.header`
+to `operations.messages:list.header`. Entries in
+`$GLOBALS['TYPO3_CONF_VARS']['LANG']['resourceOverrides']` need the new file
+names. Labels overridden via TypoScript (`_LOCAL_LANG`) do not have to be
+changed, except for the renamed and removed labels below.
+
+Unused labels, for example `backToOperation`, `filter.labelYear` and several
+`tx_operations_domain_model_*` labels in `messages.xlf`, were removed. If your
+own templates use one of them, provide the label in your own language file.
+
+The labels `tx_operations_domain_model_resources.description` and
+`tx_operations_domain_model_resources.media` in `messages.xlf` were renamed to
+`tx_operations_domain_model_resource.description` and
+`tx_operations_domain_model_resource.media`. Adjust your own templates and
+`_LOCAL_LANG` overrides if they use the old keys.
+
+The labels `operationsFound` and `singleOperationFound` were replaced by the
+single label `list.operationsFound`, which uses ICU MessageFormat for the
+plural forms and already contains the number. Adjust your own
+:file:`List/CountResult` partial and `_LOCAL_LANG` overrides:
+
+.. code-block:: html
+
+   <f:translate key="list.operationsFound" arguments="{count: count}" />
+
+.. code-block:: typoscript
+
+   plugin.tx_operations._LOCAL_LANG.de {
+      list.operationsFound = {count, plural, one {# Einsatz gefunden} other {# Einsätze gefunden}}
+   }
+
+Database update
+^^^^^^^^^^^^^^^
+
+Most database columns are now created automatically from TCA. The database
+analyzer changes the columns `media` (operation, vehicle, resource) and
+`image` (type) from `varchar(255)` to `int unsigned`, as for every TCA field of
+type `file`.
+
+This change fails on MySQL/MariaDB in strict mode if one of these columns
+contains an empty string ("Truncated incorrect INTEGER value"), and on
+PostgreSQL in any case, because PostgreSQL cannot convert the column type
+automatically. The command `extension:setup` does not report this error, so
+the columns can stay unchanged unnoticed.
+
+Run the upgrade wizard "Operations: Prepare the file fields for the database
+update" **before** the database update, see :ref:`Update <update>`. It sets the values of these columns
+to the number of file references of the record. On PostgreSQL, it also
+changes the column type. If the database update was already done and failed
+for these columns, run the wizard and then the database update again.
+
+.. code-block:: bash
+
+   vendor/bin/typo3 upgrade:run operations_fileFieldCounter
+   vendor/bin/typo3 extension:setup
+
+8.2.2
+=====
+
+Bugfix release with several security related fixes. All users should update.
+
+In TYPO3 12, all plugins of versions 8.2.0 and 8.2.1 failed with a
+`TypeError` in `BaseController::initializeView()`. They work again.
+
+The cached list action of the plugin "Operation list" no longer evaluates a
+filter (`tx_operations_pi1[demand]`) or a page number from the request body.
+Before, a filtered list could end up in the page cache and was then shown to
+all visitors. Filtering is done by the search action only, which the filter
+form already uses. Old links to the list action with a filter now show the
+unfiltered list.
+
+The list and detail plugins of operations, vehicles and resources add cache
+tags for their records to the page cache. A changed, hidden or deleted record
+now flushes the cached pages that show it. In TYPO3 12 there is no automatic
+tagging at all, in TYPO3 13 the core feature `frontend.cache.autoTagging` is
+disabled in installations that were upgraded from versions before TYPO3 13.3.
+Records that are hidden or shown by their start or end time still need a cache
+lifetime or a `config.cache` configuration.
+
+The detail views of operations, vehicles and resources only show records
+from the configured storage page (record storage page of the plugin or
+TypoScript constant `plugin.tx_operations.persistence.storagePid`, including
+`recursive`). Records from other pages, e.g. from the storage folder of
+another site, now result in the 404 page. For operations, the setting
+`dontRespectStoragePage = 1` disables this check. Without a configured storage
+page, the detail views show records from all pages as before.
+
+If the detail plugin uses a different storage page than the list plugin,
+set the same storage page in both plugins.
+
+The default of the TypoScript constant `plugin.tx_operations.jquery` changed
+from jQuery 2.0.3 to jQuery 3.7.1 (from the Google CDN), because the old
+version has known vulnerabilities. The JavaScript of the extension works with
+both versions. If you set your own jQuery version, nothing changes.
+
+8.2.1
+=====
+
+Security release: the map popups no longer interpret the operation title,
+teaser and location as HTML. Before, markup stored in these fields was
+executed in the browser of every visitor who opened a popup (stored
+Cross-Site Scripting). All users should update. See the
+`security advisories <https://github.com/kanow/operations/security/advisories>`__
+for details.
+
 8.2.0
 =====
 
