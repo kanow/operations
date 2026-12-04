@@ -3,8 +3,588 @@
   <file source-language="en" datatype="plaintext" original="messages" date="2013-11-11T21:36:44Z" product-name="operations" target-language="de">
     <header/>
     <body>
+      <trans-unit id="tx_operations_domain_model_operation" approved="yes">
+        <source>Operation</source>
+        <target state="final">Einsatz</target>
+      </trans-unit>
+      <trans-unit id="tx_operations_domain_model_operation.number" approved="yes">
+        <source>Number</source>
+        <target state="final">Nummer</target>
+      </trans-unit>
+      <trans-unit id="tx_operations_domain_model_operation.onlyEld" approved="yes">
+        <source>Only Coordination</source>
+        <target state="final">Nur Einsatzleitdienst</target>
+      </trans-unit>
+      <trans-unit id="tx_operations_domain_model_operation.title" approved="yes">
+        <source>Title</source>
+        <target state="final">Titel</target>
+      </trans-unit>
+      <trans-unit id="tx_operations_domain_model_operation.path_segment" approved="yes">
+        <source>URL Segment</source>
+        <target state="final">URL Segment</target>
+      </trans-unit>
+      <trans-unit id="tx_operations_domain_model_operation.location" approved="yes">
+        <source>Location</source>
+        <target state="final">Ort</target>
+      </trans-unit>
+      <trans-unit id="tx_operations_domain_model_operation.begin" approved="yes">
+        <source>Begin</source>
+        <target state="final">Einsatzbeginn</target>
+      </trans-unit>
+      <trans-unit id="tx_operations_domain_model_operation.end" approved="yes">
+        <source>End</source>
+        <target state="final">Einsatzende</target>
+      </trans-unit>
+      <trans-unit id="tx_operations_domain_model_operation.teaser" approved="yes">
+        <source>Teaser</source>
+        <target state="final">Kurzbeschreibung</target>
+      </trans-unit>
+      <trans-unit id="tx_operations_domain_model_operation.report" approved="yes">
+        <source>Report</source>
+        <target state="final">Einsatzbericht</target>
+      </trans-unit>
+      <trans-unit id="tx_operations_domain_model_operation.longitude" approved="yes">
+        <source>Longitude</source>
+        <target state="final">Längengrad</target>
+      </trans-unit>
+      <trans-unit id="tx_operations_domain_model_operation.latitude" approved="yes">
+        <source>Latitude</source>
+        <target state="final">Breitengrad</target>
+      </trans-unit>
+      <trans-unit id="tx_operations_domain_model_operation.zoom" approved="yes">
+        <source>Zoom</source>
+        <target state="final">Zoom</target>
+      </trans-unit>
+      <trans-unit id="tx_operations_domain_model_operation.media" approved="yes">
+        <source>Media</source>
+        <target state="final">Medien / Bilder</target>
+      </trans-unit>
+      <trans-unit id="tx_operations_domain_model_operation.type" approved="yes">
+        <source>Type</source>
+        <target state="final">Typ</target>
+      </trans-unit>
+      <trans-unit id="tx_operations_domain_model_operation.assistance" approved="yes">
+        <source>Assistance</source>
+        <target state="final">Unterstützung/Hilfe</target>
+      </trans-unit>
+      <trans-unit id="tx_operations_domain_model_operation.vehicles" approved="yes">
+        <source>Vehicles</source>
+        <target state="final">Fahrzeuge</target>
+      </trans-unit>
+      <trans-unit id="tx_operations_domain_model_operation.resources" approved="yes">
+        <source>Resources</source>
+        <target state="final">Hilfsmittel</target>
+      </trans-unit>
+      <trans-unit id="tx_operations_domain_model_operation.choose" approved="yes">
+        <source>Please choose...</source>
+        <target state="final">Bitte wählen...</target>
+      </trans-unit>
+      <trans-unit id="tx_operations_domain_model_assistance" approved="yes">
+        <source>Assistance</source>
+        <target state="final">Unterstützung/Hilfe</target>
+      </trans-unit>
+      <trans-unit id="tx_operations_domain_model_assistance.title" approved="yes">
+        <source>Title</source>
+        <target state="final">Titel</target>
+      </trans-unit>
+      <trans-unit id="tx_operations_domain_model_assistance.description" approved="yes">
+        <source>Description</source>
+        <target state="final">Beschreibung</target>
+      </trans-unit>
+      <trans-unit id="tx_operations_domain_model_assistance.link" approved="yes">
+        <source>Link</source>
+        <target state="final">Link</target>
+      </trans-unit>
+      <trans-unit id="tx_operations_domain_model_vehicle" approved="yes">
+        <source>Vehicle</source>
+        <target state="final">Fahrzeug</target>
+      </trans-unit>
+      <trans-unit id="tx_operations_domain_model_vehicle.title" approved="yes">
+        <source>Title</source>
+        <target state="final">Titel</target>
+      </trans-unit>
+      <trans-unit id="tx_operations_domain_model_vehicle.short" approved="yes">
+        <source>Short</source>
+        <target state="final">Kurzbezeichnung</target>
+      </trans-unit>
+      <trans-unit id="tx_operations_domain_model_vehicle.description" approved="yes">
+        <source>Description</source>
+        <target state="final">Beschreibung</target>
+      </trans-unit>
+      <trans-unit id="tx_operations_domain_model_vehicle.media" approved="yes">
+        <source>Media</source>
+        <target state="final">Medien / Bilder</target>
+      </trans-unit>
+      <trans-unit id="tx_operations_domain_model_vehicle.link" approved="yes">
+        <source>Link</source>
+        <target state="final">Link</target>
+      </trans-unit>
+      <trans-unit id="tx_operations_domain_model_resource" approved="yes">
+        <source>Resource</source>
+        <target state="final">Hilfsmittel</target>
+      </trans-unit>
+      <trans-unit id="tx_operations_domain_model_resource.title" approved="yes">
+        <source>Title</source>
+        <target state="final">Titel</target>
+      </trans-unit>
+      <trans-unit id="tx_operations_domain_model_resource.short" approved="yes">
+        <source>Short</source>
+        <target state="final">Kurzbezeichnung</target>
+      </trans-unit>
+      <trans-unit id="tx_operations_domain_model_resource.description" approved="yes">
+        <source>Description</source>
+        <target state="final">Beschreibung</target>
+      </trans-unit>
+      <trans-unit id="tx_operations_domain_model_resource.media" approved="yes">
+        <source>Media</source>
+        <target state="final">Medien / Bilder</target>
+      </trans-unit>
+      <trans-unit id="tx_operations_domain_model_resource.link" approved="yes">
+        <source>Link</source>
+        <target state="final">Link</target>
+      </trans-unit>
+      <trans-unit id="tx_operations_domain_model_type" approved="yes">
+        <source>Type</source>
+        <target state="final">Typ</target>
+      </trans-unit>
+      <trans-unit id="tx_operations_domain_model_type.title" approved="yes">
+        <source>Title</source>
+        <target state="final">Titel</target>
+      </trans-unit>
+      <trans-unit id="tx_operations_domain_model_type.color" approved="yes">
+        <source>Color (Css values)</source>
+        <target state="final">Farbe (Css Angaben)</target>
+      </trans-unit>
+      <trans-unit id="tx_operations_domain_model_type.image" approved="yes">
+        <source>Media</source>
+        <target state="final">Medien / Bilder</target>
+      </trans-unit>
+      <trans-unit id="flexform.sheet.settings" approved="yes">
+        <source>Options</source>
+        <target state="final">Einstellungen</target>
+      </trans-unit>
+      <trans-unit id="flexform.sheet.media" approved="yes">
+        <source>Media options</source>
+        <target state="final">Medieneinstellungen</target>
+      </trans-unit>
+      <trans-unit id="flexform.sheet.template" approved="yes">
+        <source>Template options</source>
+        <target state="final">Template-Einstellungen</target>
+      </trans-unit>
+      <trans-unit id="flexform.showMediaInList" approved="yes">
+        <source>Thumbnail in list view</source>
+        <target state="final">Vorschaubild in der Listenansicht</target>
+      </trans-unit>
+      <trans-unit id="flexform.showMediaInList.description" approved="yes">
+        <source>Show the first media of an item as thumbnail in the list.</source>
+        <target state="final">Zeige das erste Bild als Vorschaubild in der Liste.</target>
+      </trans-unit>
+      <trans-unit id="flexform.listMediaWidth" approved="yes">
+        <source>Width of media elements</source>
+        <target state="final">Breite der Medienelemente</target>
+      </trans-unit>
+      <trans-unit id="flexform.listMediaHeight" approved="yes">
+        <source>Height of media elements</source>
+        <target state="final">Höhe der Medienelemente</target>
+      </trans-unit>
+      <trans-unit id="flexform.singleMediaWidth" approved="yes">
+        <source>Width of media elements</source>
+        <target state="final">Breite der Medienelemente</target>
+      </trans-unit>
+      <trans-unit id="flexform.singleMediaHeight" approved="yes">
+        <source>Height of media elements</source>
+        <target state="final">Höhe der Medienelemente</target>
+      </trans-unit>
+      <trans-unit id="flexform.controller" approved="yes">
+        <source>Show:</source>
+        <target state="final">Anzeigen von:</target>
+      </trans-unit>
+      <trans-unit id="flexform.operations" approved="yes">
+        <source>Operations</source>
+        <target state="final">Einsätze</target>
+      </trans-unit>
+      <trans-unit id="flexform.operationsListAndSearchAction" approved="yes">
+        <source>Operations - List view</source>
+        <target state="final">Einsätze - Listenansicht</target>
+      </trans-unit>
+      <trans-unit id="flexform.operationsShowAction" approved="yes">
+        <source>Operations - Detail view</source>
+        <target state="final">Einsätze - Einzelansicht</target>
+      </trans-unit>
+      <trans-unit id="flexform.vehicles" approved="yes">
+        <source>Vehicles</source>
+        <target state="final">Fahrzeuge</target>
+      </trans-unit>
+      <trans-unit id="flexform.vehiclesListAction" approved="yes">
+        <source>Vehicles - List view</source>
+        <target state="final">Fahrzeuge - Listenansicht</target>
+      </trans-unit>
+      <trans-unit id="flexform.vehiclesShowAction" approved="yes">
+        <source>Vehicles - Single view</source>
+        <target state="final">Fahrzeuge - Einzelansicht</target>
+      </trans-unit>
+      <trans-unit id="flexform.operationsStatsAction" approved="yes">
+        <source>Operations - Statistics</source>
+        <target state="final">Einsätze - Statistiken</target>
+      </trans-unit>
+      <trans-unit id="flexform.resources" approved="yes">
+        <source>Resources</source>
+        <target state="final">Hilfsmittel</target>
+      </trans-unit>
+      <trans-unit id="flexform.resourcesListAction" approved="yes">
+        <source>Resources - List view</source>
+        <target state="final">Hilfsmittel - Listenansicht</target>
+      </trans-unit>
+      <trans-unit id="flexform.resourcesShowAction" approved="yes">
+        <source>Resources - Single view</source>
+        <target state="final">Hilfsmittel - Einzelansicht</target>
+      </trans-unit>
+      <trans-unit id="flexform.itemsPerPage" approved="yes">
+        <source>Items per page</source>
+        <target state="final">Datensätze pro Seite</target>
+      </trans-unit>
+      <trans-unit id="flexform.itemsPerPage.description" approved="yes">
+        <source>How many items per page are showing with activated pagination.</source>
+        <target state="final">Wie viele Elemente pro Seite sollen angezeigt werden.</target>
+      </trans-unit>
+      <trans-unit id="flexform.showPaginator" approved="yes">
+        <source>Show pagination</source>
+        <target state="final">Auf mehrere Seiten aufteilen</target>
+      </trans-unit>
+      <trans-unit id="flexform.hidePagination" approved="yes">
+        <source>Hide pagination</source>
+        <target state="final">Alle Ergebnisse auf einer Seite anzeigen</target>
+      </trans-unit>
+      <trans-unit id="flexform.hidePagination.description" approved="yes">
+        <source>Hide the pagination and show the result in one list. If there are a lot of data, page load can take an extremely long time on first call or uncached pages.</source>
+        <target state="final">Zeige das Ergebnis ohne Paginierung in einer Liste an. Wenn es viele Daten gibt, kann das Laden der Seite beim ersten Anruf oder bei ungecachten Seiten extrem lange dauern.</target>
+      </trans-unit>
+      <trans-unit id="flexform.teaserMaxChars" approved="yes">
+        <source>Max chars of teaser text in list view</source>
+        <target state="final">Maximale Zeichenanzahl Teasertext in der Listenansicht</target>
+      </trans-unit>
+      <trans-unit id="flexform.teaserMaxChars.description" approved="yes">
+        <source>Max length of teaser text in list view. If set, text will be cropped automatically.</source>
+        <target state="final">Max. Länge des Teaser-Textes in der Listenansicht. Wenn gesetzt, wird der Text automatisch gekürzt.</target>
+      </trans-unit>
+      <trans-unit id="flexform.limit" approved="yes">
+        <source>Max result items</source>
+        <target state="final">Maximale Anzahl Datensätze</target>
+      </trans-unit>
+      <trans-unit id="flexform.limit.description" approved="yes">
+        <source>Max result items for the list. Default setting in constants is 200.</source>
+        <target state="final">Maximale Anzahl von Ergebnissen für die Liste. Standardeinstellung in den Konstanten ist 200.</target>
+      </trans-unit>
+      <trans-unit id="flexform.hideFilter" approved="yes">
+        <source>Hide filter for result</source>
+        <target state="final">Filter für Ergebnisliste ausblenden</target>
+      </trans-unit>
+      <trans-unit id="flexform.hideFilter.description" approved="yes">
+        <source>Don't show a form for filtering the list view.</source>
+        <target state="final">Kein Formular zum Filtern der Listenansicht anzeigen.</target>
+      </trans-unit>
+      <trans-unit id="flexform.showMap" approved="yes">
+        <source>Show a map</source>
+        <target state="final">Karte anzeigen</target>
+      </trans-unit>
+      <trans-unit id="flexform.showMap.description" approved="yes">
+        <source>Show the result list as items on a map instead of the normal list.</source>
+        <target state="final">Zeigt die Liste der Elemente auf einer Karte statt der normalen Liste an.</target>
+      </trans-unit>
+      <trans-unit id="flexform.templateLayout" approved="yes">
+        <source>Template Layout</source>
+        <target state="final">Template-Layout</target>
+      </trans-unit>
+      <trans-unit id="flexform.templateLayout.description" approved="yes">
+        <source>Use different layout variants in Fluid templates. Define own variants in Page TS-Config before use.</source>
+        <target state="final">Verwenden Sie verschiedene Layoutvarianten in Fluid-Templates.  Definieren Sie eigene Varianten in Page TS-Config vor der Verwendung.</target>
+      </trans-unit>
+      <trans-unit id="flexform.statistics.lastYears" approved="yes">
+        <source>Last years for statistics</source>
+        <target state="final">Letzte Jahre für Statistiken</target>
+      </trans-unit>
+      <trans-unit id="flexform.statistics.lastYears.description" approved="yes">
+        <source>Define the number of last years back for statistics to show.</source>
+        <target state="final">Definieren Sie die Anzahl der letzten Jahre für die anzuzeigenden Statistiken.</target>
+      </trans-unit>
+      <trans-unit id="flexform.categoryConjunction.label" approved="yes">
+        <source>Category Mode</source>
+        <target state="final">Kategorie Modus</target>
+      </trans-unit>
+      <trans-unit id="flexform.categoryConjunction.description" approved="yes">
+        <source>Set category mode for selected categories.</source>
+        <target state="final">Kategorie-Modus für ausgewählte Kategorien festlegen.</target>
+      </trans-unit>
+      <trans-unit id="flexform.categoryConjunction.all" approved="yes">
+        <source>Don't care, show all</source>
+        <target state="final">Zeige Alle Datensätze (egal)</target>
+      </trans-unit>
+      <trans-unit id="flexform.categoryConjunction.or" approved="yes">
+        <source>Show items with selected categories - Mode: OR</source>
+        <target state="final">Zeige Datensätze ausgewählter Kategorien - ODER Verknüpfung</target>
+      </trans-unit>
+      <trans-unit id="flexform.categoryConjunction.and" approved="yes">
+        <source>Show items with selected categories - Mode: AND</source>
+        <target state="final">Zeige Datensätze ausgewählter Kategorien - UND Verknüpfung</target>
+      </trans-unit>
+      <trans-unit id="flexform.categoryConjunction.notor" approved="yes">
+        <source>Do NOT show items with selected categories - Mode: NOT OR</source>
+        <target state="final">Zeige NICHT Datensätze ausgewählter Kategorien - NICHT ODER Verknüpfung</target>
+      </trans-unit>
+      <trans-unit id="flexform.categoryConjunction.notand" approved="yes">
+        <source>Do NOT show items with selected categories - Mode: NOT AND</source>
+        <target state="final">Zeige NICHT Datensätze ausgewählter Kategorien - UND Verknüpfung</target>
+      </trans-unit>
+      <trans-unit id="flexform.category.label" approved="yes">
+        <source>Categories</source>
+        <target state="final">Kategorien</target>
+      </trans-unit>
+      <trans-unit id="flexform.category.description" approved="yes">
+        <source>Select one or more categories to constrain the result.</source>
+        <target state="final">Wählen Sie eine oder mehrere Kategorien, um das Ergebnis einzuschränken.</target>
+      </trans-unit>
+      <trans-unit id="tca.paletteTitle.time" approved="yes">
+        <source>Operation times</source>
+        <target state="final">Zeiten</target>
+      </trans-unit>
+      <trans-unit id="tca.paletteTitle.coordinates" approved="yes">
+        <source>Coordinates</source>
+        <target state="final">Koordinaten</target>
+      </trans-unit>
+      <trans-unit id="tca.paletteTitle.media" approved="yes">
+        <source>Operation media</source>
+        <target state="final">Einsatzmedien/bilder</target>
+      </trans-unit>
+      <trans-unit id="tca.paletteTitleResources.media" approved="yes">
+        <source>Resource media</source>
+        <target state="final">Hilfsmittel Bilder</target>
+      </trans-unit>
+      <trans-unit id="tca.paletteTitleVehicles.media" approved="yes">
+        <source>Vehicle media</source>
+        <target state="final">Fahrzeugbilder</target>
+      </trans-unit>
+      <trans-unit id="tca.paletteTitle.meta" approved="yes">
+        <source>Meta data</source>
+        <target state="final">Metadaten</target>
+      </trans-unit>
+      <trans-unit id="tca.divTitle.relations" approved="yes">
+        <source>Relations</source>
+        <target state="final">Beziehungen (Auswahl)</target>
+      </trans-unit>
+      <trans-unit id="tca.divTitle.map" approved="yes">
+        <source>Map data</source>
+        <target state="final">Kartendaten</target>
+      </trans-unit>
+      <trans-unit id="tca.divTitle.media" approved="yes">
+        <source>Media</source>
+        <target state="final">Medien / Bilder</target>
+      </trans-unit>
+      <trans-unit id="tca.fieldLabel.category" approved="yes">
+        <source>Category</source>
+        <target state="final">Kategorie</target>
+      </trans-unit>
+      <trans-unit id="tabs.categories" approved="yes">
+        <source>Categories</source>
+        <target state="final">Kategorien</target>
+      </trans-unit>
+      <trans-unit id="tsc.subcategoryLabel.template" approved="yes">
+        <source>Resources (Template files, CSS, JS)</source>
+        <target state="final">Dateien (Templatedateien, CSS, JS)</target>
+      </trans-unit>
+      <trans-unit id="tsc.subcategoryLabel.media" approved="yes">
+        <source>Settings for media</source>
+        <target state="final">Medieneinstellungen</target>
+      </trans-unit>
+      <trans-unit id="tsc.subcategoryLabel.pids" approved="yes">
+        <source>Pids for views and storage</source>
+        <target state="final">Pids / Seiten ID's für Views und Sysfolder für Datensätze</target>
+      </trans-unit>
+      <trans-unit id="tsc.subcategoryLabel.paginate" approved="yes">
+        <source>Settings for paginate</source>
+        <target state="final">Einstellungen für den Pagebrowser</target>
+      </trans-unit>
+      <trans-unit id="tsc.subcategoryLabel.list" approved="yes">
+        <source>Settings for list view</source>
+        <target state="final">Einstellungen für Listenansicht</target>
+      </trans-unit>
+      <trans-unit id="tsc.subcategoryLabel.map" approved="yes">
+        <source>Settings for map</source>
+        <target state="final">Karteneinstellungen</target>
+      </trans-unit>
+      <trans-unit id="tsc.templateRootPath" approved="yes">
+        <source>Templates:Path to template root (FE)</source>
+        <target state="final">Templates:Pfad zum Templateordner</target>
+      </trans-unit>
+      <trans-unit id="tsc.partialRootPath" approved="yes">
+        <source>Partials:Path to template partials (FE)</source>
+        <target state="final">Partials:Pfad zum Partialsordner</target>
+      </trans-unit>
+      <trans-unit id="tsc.layoutRootPath" approved="yes">
+        <source>Layouts:Path to template layouts (FE)</source>
+        <target state="final">Layouts:Pfad zum Layoutordner</target>
+      </trans-unit>
+      <trans-unit id="tsc.css" approved="yes">
+        <source>Default CSS:Default CSS file, change path to use your own CSS (FE)</source>
+        <target state="final">Standard CSS:Pfad zur Standard CSS-Datei der Extension, für eigenes CSS den Pfad ändern oder löschen.</target>
+      </trans-unit>
+      <trans-unit id="tsc.flexsliderCss" approved="yes">
+        <source>Flexslider CSS:Default CSS from flexslider, change path to use your own CSS</source>
+        <target state="final">Flexslider CSS:Standard CSS vom Flexslider, für eigenes CSS den Pfad ändern oder löschen.</target>
+      </trans-unit>
+      <trans-unit id="tsc.magnificCss" approved="yes">
+        <source>MagnificPopup CSS:Default CSS from magnific popup, change path to use your own CSS</source>
+        <target state="final">MagnificPopup CSS:Standard CSS vom MagnificPopup, für eigenes CSS den Pfad ändern oder löschen.</target>
+      </trans-unit>
+      <trans-unit id="tsc.jquery" approved="yes">
+        <source>jQuery default:Default path to jquery library. Change or delete path to use your own library.</source>
+        <target state="final">jQuery Standard:Pfad zur jQuery Bibliothek. Pfad ändern oder löschen um eiegen zu verwenden.</target>
+      </trans-unit>
+      <trans-unit id="tsc.flexsliderJs" approved="yes">
+        <source>Flexslider JS:Default path to flexslider JS. Change path to use your own flexslider code.</source>
+        <target state="final">Flexslider JS:Standard Pfad zum flexslider JS. Pfad ändern oder löschen um eigenen Flexslider-Code zu verwenden.</target>
+      </trans-unit>
+      <trans-unit id="tsc.magnificJs" approved="yes">
+        <source>MagnificPopup JS:Default path to magnific popup JS. Change path to use your own magnific popup code.</source>
+        <target state="final">MagnificPopup JS:Standard Pfad zum MagnificPopup JS. Pfad ändern oder löschen um eigenen MagnificPopup-Code zu verwenden.</target>
+      </trans-unit>
+      <trans-unit id="tsc.sliderJs" approved="yes">
+        <source>Run slider JS:Default JS code from tx_operations to run the slider.</source>
+        <target state="final">Slider aufrufen:Standard JS-Code um den Slider aufzurufen. Ändern oder löschen um eigene JS Datei zu verwenden.</target>
+      </trans-unit>
+      <trans-unit id="tsc.lightboxJs" approved="yes">
+        <source>Run lightbox JS:Default JS code to run the lightbox.</source>
+        <target state="final">Lightbox JS aufrufen:Standard JS-Code um die Lightbox aufzurufen. Ändern oder löschen um eigene JS Datei zu verwenden.</target>
+      </trans-unit>
+      <trans-unit id="tsc.storagePid" approved="yes">
+        <source>Storage Pid:Default storage PID for all data of operations</source>
+        <target state="final">Seite mit Einsatzdaten:Sysfolder/Ordner in welchem die Einsatzdaten liegen (inkl. Fahrzeuge, Hilfsmittel etc.).</target>
+      </trans-unit>
+      <trans-unit id="tsc.recursive" approved="yes">
+        <source>Recursive storage:Recursive for storage PID. Used for all data of operations</source>
+        <target state="final">Rekursiv für Sys-Ordner: Rekursive Einstellung für den Sys-Ordner in welchem alle Einsatzdaten liegen.</target>
+      </trans-unit>
+      <trans-unit id="tsc.operationSinglePid" approved="yes">
+        <source>Operation single page:Page with operation plugin single view</source>
+        <target state="final">Seite Einzelansicht Einsätze:Seite mit dem Operations Plugin und ausgewählter Einzelansicht für Einsätze.</target>
+      </trans-unit>
+      <trans-unit id="tsc.vehicleSinglePid" approved="yes">
+        <source>Vehicle single page:Page with operation plugin and using vehicle single view</source>
+        <target state="final">Seite Einzelansicht Fahrzeuge:Seite mit dem Operations Plugin und ausgewählter Einzelansicht für Fahrzeuge.</target>
+      </trans-unit>
+      <trans-unit id="tsc.resourceSinglePid" approved="yes">
+        <source>Resource single page:Page with operation plugin and using resource single view</source>
+        <target state="final">Seite Einzelansicht Hilfsmittel:Seite mit dem Operations Plugin und ausgewählter Einzelansicht für Hilfsmittel.</target>
+      </trans-unit>
+      <trans-unit id="tsc.hidePagination" approved="yes">
+        <source>Hide pagination:Hide the pagination in list view of operations</source>
+        <target state="final">Pagebrowser ausblenden:Alle Ergebnisse auf einer Seite anzeigen.</target>
+      </trans-unit>
+      <trans-unit id="tsc.hideFilter" approved="yes">
+        <source>Hide filter:Hide search form (filter) in list view of operations</source>
+        <target state="final">Filter ausblenden:Suchformular/Filterformular in der Listansicht nicht anzeigen.</target>
+      </trans-unit>
+      <trans-unit id="tsc.lastYears" approved="yes">
+        <source>Last years:How many years back are showing in filter for years</source>
+        <target state="final">Jahre zurück:Wieviel zurückliegende Jahre sollen im Filter für Jahre angezeigt werden </target>
+      </trans-unit>
+      <trans-unit id="tsc.listMediaWidth" approved="yes">
+        <source>Max media width list:Max media width in list view of operations (add "c" for cropping)</source>
+        <target state="final">Max. Medienbreite Liste:Maximale Medienbreite in der Listenansicht der Einsätze (ein 'c' anhängen für Zuschneiden)</target>
+      </trans-unit>
+      <trans-unit id="tsc.listMediaHeight" approved="yes">
+        <source>Max media height list:Max media width in list view of operations</source>
+        <target state="final">Max. Medienhöhe Liste:Maximale Medienhöhe in der Listenansicht der Einsätze</target>
+      </trans-unit>
+      <trans-unit id="tsc.singleMediaWidth" approved="yes">
+        <source>Max media width list:Max media width in single view, also for vehicles and resources (add "c" for cropping)</source>
+        <target state="final">Max. Medienbreite Liste:Maximale Medienbreite in der Einzelansicht der Einsätze (ein 'c' anhängen für Zuschneiden)</target>
+      </trans-unit>
+      <trans-unit id="tsc.singleMediaHeight" approved="yes">
+        <source>Max media height list:Max media width in single view, also for vehicles and resources</source>
+        <target state="final">Max. Medienhöhe Liste:Maximale Medienhöhe in der Einzelansicht der Einsätze</target>
+      </trans-unit>
+      <trans-unit id="tsc.increaseImage" approved="yes">
+        <source>Lightbox for images:Render images in single view with a wrapped link to increase image (e.g. with lightbox plugin)</source>
+        <target state="final">Lightbox für Bilder:Bilder in der Einzelansicht mit einem Link versehen um ein Vergrößern zu ermöglichen (z.Bsp. in einer Lightbox)</target>
+      </trans-unit>
+      <trans-unit id="tsc.showMediaInList" approved="yes">
+        <source>First media in list:Show first media in listview</source>
+        <target state="final">Medien in Liste:Erstes Medienelement aus Datensatz in der Listenansicht zeigen</target>
+      </trans-unit>
+      <trans-unit id="tsc.listMediaWidthVehicle" approved="yes">
+        <source>Media width vehicles:Media width in list view of vehicles</source>
+        <target state="final">Medienbreite Fahrzeuge:Medienbreite in der Listenansicht der Fahrzeuge</target>
+      </trans-unit>
+      <trans-unit id="tsc.listMediaHeightVehicle" approved="yes">
+        <source>Media height vehicles:Media height in list view of vehicles</source>
+        <target state="final">Medienhöhe Fahrzeuge:Medienhöhe in der Listenansicht der Fahrzeuge</target>
+      </trans-unit>
+      <trans-unit id="tsc.listMediaWidthResource" approved="yes">
+        <source>Media width resources:Media width in list view of resources</source>
+        <target state="final">Breite Medien in Hilfsmittel:Breite für Medien in Listenansicht der Hilfsmittel</target>
+      </trans-unit>
+      <trans-unit id="tsc.listMediaHeightResource" approved="yes">
+        <source>Media height resources:Media height in list view of resources</source>
+        <target state="final">Höhe Medien in Hilfsmittel:Höhe für Medien in Listenansicht der Hilfsmittel</target>
+      </trans-unit>
+      <trans-unit id="tsc.listVehiclesDefaultImagePath" approved="yes">
+        <source>Fallback image for vehicles list view:Image that will be shown in the list of vehicles, if no media is available.</source>
+        <target state="final">Standard-Bild in Fahrzeugliste anzeigen:Standard-Bild wird in der Liste der Fahrzeuge angezeigt, wenn kein Bild verfügbar ist.</target>
+      </trans-unit>
+      <trans-unit id="tsc.listResourcesDefaultImagePath" approved="yes">
+        <source>Fallback image for resources list view:Image that will be shown in the list of resources, if no media is available.</source>
+        <target state="final">Standard-Bild in Hilfsmittelliste anzeigen:Standard-Bild wird in der Liste der Hilfsmittel angezeigt, wenn kein Bild verfügbar ist.</target>
+      </trans-unit>
+      <trans-unit id="tsc.itemsPerPage" approved="yes">
+        <source>Items per page:Items per page in listview</source>
+        <target state="final">Datensätze pro Seite:Datensätze pro Seite in der Listenansicht</target>
+      </trans-unit>
+      <trans-unit id="tsc.limit" approved="yes">
+        <source>Limit:Limit the result in list view</source>
+        <target state="final">Max. Anzahl an Datensätzen:Maximale Anzahl der Ergebnisse in der Listenansicht</target>
+      </trans-unit>
       <trans-unit id="tsc.rootCategory">
         <target>Root Kategorie:Uid der Start-Kategorie für den Kategoriebaum in der Operations Extensions. Diese Kategorien werden in den Fluid Templates für die Kategoriendarstellung genutzt.</target>
+      </trans-unit>
+      <trans-unit id="tsc.insertAbove" approved="yes">
+        <source>Pagination above:Show pagination above the list</source>
+        <target state="final">Pagebrowser oberhalb:Pagebrowser/Blätternavigation oberhalb der Listenansicht anzeigen</target>
+      </trans-unit>
+      <trans-unit id="tsc.insertBelow" approved="yes">
+        <source>Pagination below:Show pagination below the list</source>
+        <target state="final">Pagebrowser unterhalb:Pagebrowser/Blätternavigation unterhalb der Listenansicht anzeigen</target>
+      </trans-unit>
+      <trans-unit id="tsc.lessPages" approved="yes">
+        <source>lessPages</source>
+        <target state="final">weniger Seiten</target>
+      </trans-unit>
+      <trans-unit id="tsc.maxNumberOfLinks" approved="yes">
+        <source>maxNumberOfLinks</source>
+        <target state="final">Max. Anzahl Links:Maximal angezeigte Seiten im Pagebrowser/Blätternavigation plus erste und letzte</target>
+      </trans-unit>
+      <trans-unit id="tsc.prevNextHeaderTags" approved="yes">
+        <source>Show prev/next:Show prev/next in pagination</source>
+        <target state="final">Zeige vor/zurück Buttons im Pagebrowser/Blätternavigation</target>
+      </trans-unit>
+      <trans-unit id="tsc.apikey" approved="yes">
+        <source>GoogleMaps Apikey:Use your own googlemaps apikey</source>
+        <target state="final">GoogleMaps Apikey:Eigenen Apikey für GoogleMaps verwenden.</target>
+      </trans-unit>
+      <trans-unit id="tsc.defaultZoomSingle" approved="yes">
+        <source>Default zoom single:Default zoom for map in single view if no zoom is set</source>
+        <target state="final">Standard Zoom Einzelansicht:Standard Zoom für die Karte in der Einzelansicht falls kein Zoom in den Einsatzdaten gesetzt wurde</target>
+      </trans-unit>
+      <trans-unit id="tsc.overrideCenterLatList" approved="yes">
+        <source>Override latitude list-map: Override automatic latitude for centering the map in list view</source>
+        <target state="final">Überschreibe Breitengrad Liste-Karte:Überschreibe automatischen Breitengrad für die Zentrierung der Karte in der Listenansicht</target>
+      </trans-unit>
+      <trans-unit id="tsc.overrideCenterLongList" approved="yes">
+        <source>Override longitude list-map:Override automatic longitude for centering the map in list view</source>
+        <target state="final">Überschreibe Längengrad Liste-Karte:Überschreibe automatischen Längengrad für die Zentrierung der Karte in der Listenansicht</target>
+      </trans-unit>
+      <trans-unit id="tsc.overrideZoomList" approved="yes">
+        <source>Override zoom list-map:Override automatic zoom of the map in list view</source>
+        <target state="final">Überschreibe Zoom Liste-Karte:Überschreibe automatischen Zoom der Karte in der Listenansicht</target>
       </trans-unit>
     </body>
   </file>
