@@ -3,27 +3,78 @@
   <file source-language="en" datatype="plaintext" original="messages" date="2016-04-17T20:23:49Z" product-name="operations" target-language="it">
     <header/>
     <body>
-
-			
-			
-			
-			
-			
-			
-			
-			
-			
-			
-			
-			
-			
-			
-			
-			
-			
-
-			
-
-		</body>
+      <trans-unit id="plugin.title" approved="yes">
+        <source>Operations</source>
+        <target state="final">Operazioni</target>
+      </trans-unit>
+      <trans-unit id="plugin.operationlist.title" approved="yes">
+        <source>Operations list</source>
+        <target state="final">Elenco delle operazioni</target>
+      </trans-unit>
+      <trans-unit id="plugin.operationlist.description" approved="yes">
+        <source>Show list of firefighter operations</source>
+        <target state="final">Mostra operazioni vigili del fuoco</target>
+      </trans-unit>
+      <trans-unit id="plugin.operationshow.title" approved="yes">
+        <source>Operations detail</source>
+        <target state="final">Dettagli operazione</target>
+      </trans-unit>
+      <trans-unit id="plugin.operationshow.description" approved="yes">
+        <source>Detail view for a firefighter operation</source>
+        <target state="final">Vista dettagliata per un'operazione di pompiere</target>
+      </trans-unit>
+      <trans-unit id="plugin.operationsearch.title" approved="yes">
+        <source>Operations search</source>
+        <target state="final">Ricerca operazioni</target>
+      </trans-unit>
+      <trans-unit id="plugin.operationsearch.description" approved="yes">
+        <source>Search firefighter operations</source>
+        <target state="final">Mostra operazioni vigili del fuoco</target>
+      </trans-unit>
+      <trans-unit id="plugin.operationstatistics.title" approved="yes">
+        <source>Operations statistics</source>
+        <target state="final">Statistiche sulle operazioni</target>
+      </trans-unit>
+      <trans-unit id="plugin.operationstatistics.description" approved="yes">
+        <source>Show statistics for the operations</source>
+        <target state="final">Mostra statistiche per le operazioni</target>
+      </trans-unit>
+      <trans-unit id="plugin.vehiclelist.title" approved="yes">
+        <source>Vehicles list</source>
+        <target state="final">Lista veicoli</target>
+      </trans-unit>
+      <trans-unit id="plugin.vehiclelist.description" approved="yes">
+        <source>Show list of vehicles</source>
+        <target state="final">Mostra elenco di veicoli</target>
+      </trans-unit>
+      <trans-unit id="plugin.vehicleshow.title" approved="yes">
+        <source>Vehicles show</source>
+        <target state="final">Veicoli mostrati</target>
+      </trans-unit>
+      <trans-unit id="plugin.vehicleshow.description" approved="yes">
+        <source>Detail view of a vehicle</source>
+        <target state="final">Vista dettagliata di un veicolo</target>
+      </trans-unit>
+      <trans-unit id="plugin.resourcelist.title" approved="yes">
+        <source>Resources list</source>
+        <target state="final">Elenco di utensili</target>
+      </trans-unit>
+      <trans-unit id="plugin.resourcelist.description" approved="yes">
+        <source>Show list of resources</source>
+        <target state="final">Mostra elenco di utensili</target>
+      </trans-unit>
+      <trans-unit id="plugin.resourceshow.title" approved="yes">
+        <source>Resources show</source>
+        <target state="final">Mostra utensile</target>
+      </trans-unit>
+      <trans-unit id="plugin.resourceshow.description" approved="yes">
+        <source>Detail view of a resource</source>
+        <target state="final">Vista dettagliata di un utensile</target>
+      </trans-unit>
+      <trans-unit id="extconf.slugBehaviour" approved="yes">
+        <source>Slug behaviour for path_segment fields</source>
+        <target state="final">Comportamento slug per i campi path_segment</target>
+      </trans-unit>
+    </body>
   </file>
 </xliff>
