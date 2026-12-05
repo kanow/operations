@@ -30,7 +30,7 @@ Operations
    `CC BY-NC-SA 4.0 <https://creativecommons.org/licenses/by-nc-sa/4.0/>`__ (Creative Commons)
    license
 
-:Gerendert:
+:Rendered:
 		|today|
 
 

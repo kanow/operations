@@ -36,8 +36,7 @@ Here is an example RouteEnhancer configuration that I'm using in my develop envi
         OperationsPlugin:
           # set "limitToPages" for route enhancer directly in your site config
           type: Extbase
-          extension: Operations
-          plugin: List
+          namespace: tx_operations_pi1
           routes:
             -
               routePath: '/{localized_page}-{page}'
@@ -102,7 +101,17 @@ Use an :yaml:`@import` statement in your site config and set :yaml:`limitToPages
         - { resource: "EXT:fire_department/Configuration/Yaml/Routes/Operations.yaml" }
       routeEnhancers:
         OperationsPlugin:
+          namespace: tx_operations_pi1
           limitToPages: [5,7,9]
+
+.. note::
+
+   All content elements of `operations` use the parameter namespace
+   `tx_operations_pi1`. Therefore the route enhancer needs
+   :yaml:`namespace: tx_operations_pi1`. With :yaml:`extension` and
+   :yaml:`plugin` instead, the namespace would be wrong and the routes would not
+   be used. If the imported file still contains :yaml:`plugin: List`, set
+   :yaml:`namespace` in your site config as shown above.
 
 .. tip::
 

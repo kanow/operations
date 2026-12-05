@@ -1,0 +1,7 @@
+"tx_operations_domain_model_operation"
+,"uid","pid","title","media"
+,1,2,"No media",0
+,2,2,"Two files",2
+"tx_operations_domain_model_type"
+,"uid","pid","title","image"
+,1,2,"No image",0
