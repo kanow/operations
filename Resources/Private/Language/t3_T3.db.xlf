@@ -1,0 +1,719 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:2.0" version="2.0" srcLang="en" trgLang="t3">
+  <file id="f1">
+    <unit id="tx_operations_domain_model_operation">
+      <segment state="initial">
+        <source>Operation</source>
+        <target>crwdns421409:0crwdne421409:0</target>
+      </segment>
+    </unit>
+    <unit id="tx_operations_domain_model_operation.number">
+      <segment state="initial">
+        <source>Number</source>
+        <target>crwdns421411:0crwdne421411:0</target>
+      </segment>
+    </unit>
+    <unit id="tx_operations_domain_model_operation.onlyEld">
+      <segment state="initial">
+        <source>Only Coordination</source>
+        <target>crwdns421413:0crwdne421413:0</target>
+      </segment>
+    </unit>
+    <unit id="tx_operations_domain_model_operation.title">
+      <segment state="initial">
+        <source>Title</source>
+        <target>crwdns421415:0crwdne421415:0</target>
+      </segment>
+    </unit>
+    <unit id="tx_operations_domain_model_operation.path_segment">
+      <segment state="initial">
+        <source>URL Segment</source>
+        <target>crwdns421417:0crwdne421417:0</target>
+      </segment>
+    </unit>
+    <unit id="tx_operations_domain_model_operation.location">
+      <segment state="initial">
+        <source>Location</source>
+        <target>crwdns421419:0crwdne421419:0</target>
+      </segment>
+    </unit>
+    <unit id="tx_operations_domain_model_operation.begin">
+      <segment state="initial">
+        <source>Begin</source>
+        <target>crwdns421421:0crwdne421421:0</target>
+      </segment>
+    </unit>
+    <unit id="tx_operations_domain_model_operation.end">
+      <segment state="initial">
+        <source>End</source>
+        <target>crwdns421423:0crwdne421423:0</target>
+      </segment>
+    </unit>
+    <unit id="tx_operations_domain_model_operation.teaser">
+      <segment state="initial">
+        <source>Teaser</source>
+        <target>crwdns421425:0crwdne421425:0</target>
+      </segment>
+    </unit>
+    <unit id="tx_operations_domain_model_operation.report">
+      <segment state="initial">
+        <source>Report</source>
+        <target>crwdns421427:0crwdne421427:0</target>
+      </segment>
+    </unit>
+    <unit id="tx_operations_domain_model_operation.longitude">
+      <segment state="initial">
+        <source>Longitude</source>
+        <target>crwdns421429:0crwdne421429:0</target>
+      </segment>
+    </unit>
+    <unit id="tx_operations_domain_model_operation.latitude">
+      <segment state="initial">
+        <source>Latitude</source>
+        <target>crwdns421431:0crwdne421431:0</target>
+      </segment>
+    </unit>
+    <unit id="tx_operations_domain_model_operation.zoom">
+      <segment state="initial">
+        <source>Zoom</source>
+        <target>crwdns421433:0crwdne421433:0</target>
+      </segment>
+    </unit>
+    <unit id="tx_operations_domain_model_operation.media">
+      <segment state="initial">
+        <source>Media</source>
+        <target>crwdns421435:0crwdne421435:0</target>
+      </segment>
+    </unit>
+    <unit id="tx_operations_domain_model_operation.type">
+      <segment state="initial">
+        <source>Type</source>
+        <target>crwdns421437:0crwdne421437:0</target>
+      </segment>
+    </unit>
+    <unit id="tx_operations_domain_model_operation.assistance">
+      <segment state="initial">
+        <source>Assistance</source>
+        <target>crwdns421439:0crwdne421439:0</target>
+      </segment>
+    </unit>
+    <unit id="tx_operations_domain_model_operation.vehicles">
+      <segment state="initial">
+        <source>Vehicles</source>
+        <target>crwdns421441:0crwdne421441:0</target>
+      </segment>
+    </unit>
+    <unit id="tx_operations_domain_model_operation.resources">
+      <segment state="initial">
+        <source>Resources</source>
+        <target>crwdns421443:0crwdne421443:0</target>
+      </segment>
+    </unit>
+    <unit id="tx_operations_domain_model_operation.choose">
+      <segment state="initial">
+        <source>Please choose...</source>
+        <target>crwdns421445:0crwdne421445:0</target>
+      </segment>
+    </unit>
+    <unit id="tx_operations_domain_model_assistance">
+      <segment state="initial">
+        <source>Assistance</source>
+        <target>crwdns421447:0crwdne421447:0</target>
+      </segment>
+    </unit>
+    <unit id="tx_operations_domain_model_assistance.title">
+      <segment state="initial">
+        <source>Title</source>
+        <target>crwdns421449:0crwdne421449:0</target>
+      </segment>
+    </unit>
+    <unit id="tx_operations_domain_model_assistance.description">
+      <segment state="initial">
+        <source>Description</source>
+        <target>crwdns421451:0crwdne421451:0</target>
+      </segment>
+    </unit>
+    <unit id="tx_operations_domain_model_assistance.link">
+      <segment state="initial">
+        <source>Link</source>
+        <target>crwdns421453:0crwdne421453:0</target>
+      </segment>
+    </unit>
+    <unit id="tx_operations_domain_model_vehicle">
+      <segment state="initial">
+        <source>Vehicle</source>
+        <target>crwdns421455:0crwdne421455:0</target>
+      </segment>
+    </unit>
+    <unit id="tx_operations_domain_model_vehicle.title">
+      <segment state="initial">
+        <source>Title</source>
+        <target>crwdns421457:0crwdne421457:0</target>
+      </segment>
+    </unit>
+    <unit id="tx_operations_domain_model_vehicle.short">
+      <segment state="initial">
+        <source>Short</source>
+        <target>crwdns421459:0crwdne421459:0</target>
+      </segment>
+    </unit>
+    <unit id="tx_operations_domain_model_vehicle.description">
+      <segment state="initial">
+        <source>Description</source>
+        <target>crwdns421461:0crwdne421461:0</target>
+      </segment>
+    </unit>
+    <unit id="tx_operations_domain_model_vehicle.media">
+      <segment state="initial">
+        <source>Media</source>
+        <target>crwdns421463:0crwdne421463:0</target>
+      </segment>
+    </unit>
+    <unit id="tx_operations_domain_model_vehicle.link">
+      <segment state="initial">
+        <source>Link</source>
+        <target>crwdns421465:0crwdne421465:0</target>
+      </segment>
+    </unit>
+    <unit id="tx_operations_domain_model_resource">
+      <segment state="initial">
+        <source>Resource</source>
+        <target>crwdns421467:0crwdne421467:0</target>
+      </segment>
+    </unit>
+    <unit id="tx_operations_domain_model_resource.title">
+      <segment state="initial">
+        <source>Title</source>
+        <target>crwdns421469:0crwdne421469:0</target>
+      </segment>
+    </unit>
+    <unit id="tx_operations_domain_model_resource.short">
+      <segment state="initial">
+        <source>Short</source>
+        <target>crwdns421471:0crwdne421471:0</target>
+      </segment>
+    </unit>
+    <unit id="tx_operations_domain_model_resource.description">
+      <segment state="initial">
+        <source>Description</source>
+        <target>crwdns421473:0crwdne421473:0</target>
+      </segment>
+    </unit>
+    <unit id="tx_operations_domain_model_resource.media">
+      <segment state="initial">
+        <source>Media</source>
+        <target>crwdns421475:0crwdne421475:0</target>
+      </segment>
+    </unit>
+    <unit id="tx_operations_domain_model_resource.link">
+      <segment state="initial">
+        <source>Link</source>
+        <target>crwdns421477:0crwdne421477:0</target>
+      </segment>
+    </unit>
+    <unit id="tx_operations_domain_model_type">
+      <segment state="initial">
+        <source>Type</source>
+        <target>crwdns421479:0crwdne421479:0</target>
+      </segment>
+    </unit>
+    <unit id="tx_operations_domain_model_type.title">
+      <segment state="initial">
+        <source>Title</source>
+        <target>crwdns421481:0crwdne421481:0</target>
+      </segment>
+    </unit>
+    <unit id="tx_operations_domain_model_type.color">
+      <segment state="initial">
+        <source>Color (Css values)</source>
+        <target>crwdns421483:0crwdne421483:0</target>
+      </segment>
+    </unit>
+    <unit id="tx_operations_domain_model_type.image">
+      <segment state="initial">
+        <source>Media</source>
+        <target>crwdns421485:0crwdne421485:0</target>
+      </segment>
+    </unit>
+    <unit id="flexform.sheet.settings">
+      <segment state="initial">
+        <source>Options</source>
+        <target>crwdns421487:0crwdne421487:0</target>
+      </segment>
+    </unit>
+    <unit id="flexform.sheet.media">
+      <segment state="initial">
+        <source>Media options</source>
+        <target>crwdns421489:0crwdne421489:0</target>
+      </segment>
+    </unit>
+    <unit id="flexform.sheet.template">
+      <segment state="initial">
+        <source>Template options</source>
+        <target>crwdns421491:0crwdne421491:0</target>
+      </segment>
+    </unit>
+    <unit id="flexform.showMediaInList">
+      <segment state="initial">
+        <source>Thumbnail in list view</source>
+        <target>crwdns421493:0crwdne421493:0</target>
+      </segment>
+    </unit>
+    <unit id="flexform.showMediaInList.description">
+      <segment state="initial">
+        <source>Show the first media of an item as thumbnail in the list.</source>
+        <target>crwdns421495:0crwdne421495:0</target>
+      </segment>
+    </unit>
+    <unit id="flexform.listMediaWidth">
+      <segment state="initial">
+        <source>Width of media elements</source>
+        <target>crwdns421497:0crwdne421497:0</target>
+      </segment>
+    </unit>
+    <unit id="flexform.listMediaHeight">
+      <segment state="initial">
+        <source>Height of media elements</source>
+        <target>crwdns421499:0crwdne421499:0</target>
+      </segment>
+    </unit>
+    <unit id="flexform.singleMediaWidth">
+      <segment state="initial">
+        <source>Width of media elements</source>
+        <target>crwdns421501:0crwdne421501:0</target>
+      </segment>
+    </unit>
+    <unit id="flexform.singleMediaHeight">
+      <segment state="initial">
+        <source>Height of media elements</source>
+        <target>crwdns421503:0crwdne421503:0</target>
+      </segment>
+    </unit>
+    <unit id="flexform.itemsPerPage">
+      <segment state="initial">
+        <source>Items per page</source>
+        <target>crwdns421505:0crwdne421505:0</target>
+      </segment>
+    </unit>
+    <unit id="flexform.itemsPerPage.description">
+      <segment state="initial">
+        <source>How many items per page are showing with activated pagination.</source>
+        <target>crwdns421507:0crwdne421507:0</target>
+      </segment>
+    </unit>
+    <unit id="flexform.hidePagination">
+      <segment state="initial">
+        <source>Hide pagination</source>
+        <target>crwdns421509:0crwdne421509:0</target>
+      </segment>
+    </unit>
+    <unit id="flexform.hidePagination.description">
+      <segment state="initial">
+        <source>Hide the pagination and show the result in one list. If there are a lot of data, page load can take an extremely long time on first call or uncached pages.</source>
+        <target>crwdns421511:0crwdne421511:0</target>
+      </segment>
+    </unit>
+    <unit id="flexform.teaserMaxChars">
+      <segment state="initial">
+        <source>Max chars of teaser text in list view</source>
+        <target>crwdns421513:0crwdne421513:0</target>
+      </segment>
+    </unit>
+    <unit id="flexform.teaserMaxChars.description">
+      <segment state="initial">
+        <source>Max length of teaser text in list view. If set, text will be cropped automatically.</source>
+        <target>crwdns421515:0crwdne421515:0</target>
+      </segment>
+    </unit>
+    <unit id="flexform.limit">
+      <segment state="initial">
+        <source>Max result items</source>
+        <target>crwdns421517:0crwdne421517:0</target>
+      </segment>
+    </unit>
+    <unit id="flexform.limit.description">
+      <segment state="initial">
+        <source>Max result items for the list. Default setting in constants is 200.</source>
+        <target>crwdns421519:0crwdne421519:0</target>
+      </segment>
+    </unit>
+    <unit id="flexform.hideFilter">
+      <segment state="initial">
+        <source>Hide filter for result</source>
+        <target>crwdns421521:0crwdne421521:0</target>
+      </segment>
+    </unit>
+    <unit id="flexform.hideFilter.description">
+      <segment state="initial">
+        <source>Don't show a form for filtering the list view.</source>
+        <target>crwdns421523:0crwdne421523:0</target>
+      </segment>
+    </unit>
+    <unit id="flexform.showMap">
+      <segment state="initial">
+        <source>Show a map</source>
+        <target>crwdns421525:0crwdne421525:0</target>
+      </segment>
+    </unit>
+    <unit id="flexform.showMap.description">
+      <segment state="initial">
+        <source>Show the result list as items on a map instead of the normal list.</source>
+        <target>crwdns421527:0crwdne421527:0</target>
+      </segment>
+    </unit>
+    <unit id="flexform.templateLayout">
+      <segment state="initial">
+        <source>Template Layout</source>
+        <target>crwdns421529:0crwdne421529:0</target>
+      </segment>
+    </unit>
+    <unit id="flexform.templateLayout.description">
+      <segment state="initial">
+        <source>Use different layout variants in Fluid templates. Define own variants in Page TS-Config before use.</source>
+        <target>crwdns421531:0crwdne421531:0</target>
+      </segment>
+    </unit>
+    <unit id="flexform.statistics.lastYears">
+      <segment state="initial">
+        <source>Last years for statistics</source>
+        <target>crwdns421533:0crwdne421533:0</target>
+      </segment>
+    </unit>
+    <unit id="flexform.statistics.lastYears.description">
+      <segment state="initial">
+        <source>Define the number of last years back for statistics to show.</source>
+        <target>crwdns421535:0crwdne421535:0</target>
+      </segment>
+    </unit>
+    <unit id="flexform.categoryConjunction.label">
+      <segment state="initial">
+        <source>Category Mode</source>
+        <target>crwdns421537:0crwdne421537:0</target>
+      </segment>
+    </unit>
+    <unit id="flexform.categoryConjunction.description">
+      <segment state="initial">
+        <source>Set category mode for selected categories.</source>
+        <target>crwdns421539:0crwdne421539:0</target>
+      </segment>
+    </unit>
+    <unit id="flexform.categoryConjunction.all">
+      <segment state="initial">
+        <source>Don't care, show all</source>
+        <target>crwdns421541:0crwdne421541:0</target>
+      </segment>
+    </unit>
+    <unit id="flexform.categoryConjunction.or">
+      <segment state="initial">
+        <source>Show items with selected categories - Mode: OR</source>
+        <target>crwdns421543:0crwdne421543:0</target>
+      </segment>
+    </unit>
+    <unit id="flexform.categoryConjunction.and">
+      <segment state="initial">
+        <source>Show items with selected categories - Mode: AND</source>
+        <target>crwdns421545:0crwdne421545:0</target>
+      </segment>
+    </unit>
+    <unit id="flexform.categoryConjunction.notor">
+      <segment state="initial">
+        <source>Do NOT show items with selected categories - Mode: NOT OR</source>
+        <target>crwdns421547:0crwdne421547:0</target>
+      </segment>
+    </unit>
+    <unit id="flexform.categoryConjunction.notand">
+      <segment state="initial">
+        <source>Do NOT show items with selected categories - Mode: NOT AND</source>
+        <target>crwdns421549:0crwdne421549:0</target>
+      </segment>
+    </unit>
+    <unit id="flexform.category.label">
+      <segment state="initial">
+        <source>Categories</source>
+        <target>crwdns421551:0crwdne421551:0</target>
+      </segment>
+    </unit>
+    <unit id="flexform.category.description">
+      <segment state="initial">
+        <source>Select one or more categories to constrain the result.</source>
+        <target>crwdns421553:0crwdne421553:0</target>
+      </segment>
+    </unit>
+    <unit id="tca.paletteTitle.time">
+      <segment state="initial">
+        <source>Operation times</source>
+        <target>crwdns421555:0crwdne421555:0</target>
+      </segment>
+    </unit>
+    <unit id="tca.paletteTitle.coordinates">
+      <segment state="initial">
+        <source>Coordinates</source>
+        <target>crwdns421557:0crwdne421557:0</target>
+      </segment>
+    </unit>
+    <unit id="tca.paletteTitle.media">
+      <segment state="initial">
+        <source>Operation media</source>
+        <target>crwdns421559:0crwdne421559:0</target>
+      </segment>
+    </unit>
+    <unit id="tca.paletteTitleResources.media">
+      <segment state="initial">
+        <source>Resource media</source>
+        <target>crwdns421561:0crwdne421561:0</target>
+      </segment>
+    </unit>
+    <unit id="tca.paletteTitleVehicles.media">
+      <segment state="initial">
+        <source>Vehicle media</source>
+        <target>crwdns421563:0crwdne421563:0</target>
+      </segment>
+    </unit>
+    <unit id="tca.paletteTitle.meta">
+      <segment state="initial">
+        <source>Meta data</source>
+        <target>crwdns421565:0crwdne421565:0</target>
+      </segment>
+    </unit>
+    <unit id="tca.divTitle.relations">
+      <segment state="initial">
+        <source>Relations</source>
+        <target>crwdns421567:0crwdne421567:0</target>
+      </segment>
+    </unit>
+    <unit id="tca.divTitle.map">
+      <segment state="initial">
+        <source>Map data</source>
+        <target>crwdns421569:0crwdne421569:0</target>
+      </segment>
+    </unit>
+    <unit id="tca.divTitle.media">
+      <segment state="initial">
+        <source>Media</source>
+        <target>crwdns421571:0crwdne421571:0</target>
+      </segment>
+    </unit>
+    <unit id="tca.fieldLabel.category">
+      <segment state="initial">
+        <source>Category</source>
+        <target>crwdns421573:0crwdne421573:0</target>
+      </segment>
+    </unit>
+    <unit id="tabs.categories">
+      <segment state="initial">
+        <source>Categories</source>
+        <target>crwdns421575:0crwdne421575:0</target>
+      </segment>
+    </unit>
+    <unit id="tsc.subcategoryLabel.template">
+      <segment state="initial">
+        <source>Resources (Template files, CSS, JS)</source>
+        <target>crwdns421577:0crwdne421577:0</target>
+      </segment>
+    </unit>
+    <unit id="tsc.subcategoryLabel.media">
+      <segment state="initial">
+        <source>Settings for media</source>
+        <target>crwdns421579:0crwdne421579:0</target>
+      </segment>
+    </unit>
+    <unit id="tsc.subcategoryLabel.pids">
+      <segment state="initial">
+        <source>Pids for views and storage</source>
+        <target>crwdns421581:0crwdne421581:0</target>
+      </segment>
+    </unit>
+    <unit id="tsc.subcategoryLabel.paginate">
+      <segment state="initial">
+        <source>Settings for paginate</source>
+        <target>crwdns421583:0crwdne421583:0</target>
+      </segment>
+    </unit>
+    <unit id="tsc.subcategoryLabel.list">
+      <segment state="initial">
+        <source>Settings for list view</source>
+        <target>crwdns421585:0crwdne421585:0</target>
+      </segment>
+    </unit>
+    <unit id="tsc.templateRootPath">
+      <segment state="initial">
+        <source>Templates:Path to template root (FE)</source>
+        <target>crwdns421587:0crwdne421587:0</target>
+      </segment>
+    </unit>
+    <unit id="tsc.partialRootPath">
+      <segment state="initial">
+        <source>Partials:Path to template partials (FE)</source>
+        <target>crwdns421589:0crwdne421589:0</target>
+      </segment>
+    </unit>
+    <unit id="tsc.layoutRootPath">
+      <segment state="initial">
+        <source>Layouts:Path to template layouts (FE)</source>
+        <target>crwdns421591:0crwdne421591:0</target>
+      </segment>
+    </unit>
+    <unit id="tsc.css">
+      <segment state="initial">
+        <source>Default CSS:Default CSS file, change path to use your own CSS (FE)</source>
+        <target>crwdns421593:0crwdne421593:0</target>
+      </segment>
+    </unit>
+    <unit id="tsc.storagePid">
+      <segment state="initial">
+        <source>Storage Pid:Default storage PID for all data of operations</source>
+        <target>crwdns421595:0crwdne421595:0</target>
+      </segment>
+    </unit>
+    <unit id="tsc.recursive">
+      <segment state="initial">
+        <source>Recursive storage:Recursive for storage PID. Used for all data of operations</source>
+        <target>crwdns421597:0crwdne421597:0</target>
+      </segment>
+    </unit>
+    <unit id="tsc.operationSinglePid">
+      <segment state="initial">
+        <source>Operation single page:Page with operation plugin single view</source>
+        <target>crwdns421599:0crwdne421599:0</target>
+      </segment>
+    </unit>
+    <unit id="tsc.vehicleSinglePid">
+      <segment state="initial">
+        <source>Vehicle single page:Page with operation plugin and using vehicle single view</source>
+        <target>crwdns421601:0crwdne421601:0</target>
+      </segment>
+    </unit>
+    <unit id="tsc.resourceSinglePid">
+      <segment state="initial">
+        <source>Resource single page:Page with operation plugin and using resource single view</source>
+        <target>crwdns421603:0crwdne421603:0</target>
+      </segment>
+    </unit>
+    <unit id="tsc.hidePagination">
+      <segment state="initial">
+        <source>Hide pagination:Hide the pagination in list view of operations</source>
+        <target>crwdns421605:0crwdne421605:0</target>
+      </segment>
+    </unit>
+    <unit id="tsc.hideFilter">
+      <segment state="initial">
+        <source>Hide filter:Hide search form (filter) in list view of operations</source>
+        <target>crwdns421607:0crwdne421607:0</target>
+      </segment>
+    </unit>
+    <unit id="tsc.lastYears">
+      <segment state="initial">
+        <source>Last years:How many years back are showing in filter for years</source>
+        <target>crwdns421609:0crwdne421609:0</target>
+      </segment>
+    </unit>
+    <unit id="tsc.listMediaWidth">
+      <segment state="initial">
+        <source>Max media width list:Max media width in list view of operations (add "c" for cropping)</source>
+        <target>crwdns421611:0crwdne421611:0</target>
+      </segment>
+    </unit>
+    <unit id="tsc.listMediaHeight">
+      <segment state="initial">
+        <source>Max media height list:Max media width in list view of operations</source>
+        <target>crwdns421613:0crwdne421613:0</target>
+      </segment>
+    </unit>
+    <unit id="tsc.singleMediaWidth">
+      <segment state="initial">
+        <source>Max media width list:Max media width in single view, also for vehicles and resources (add "c" for cropping)</source>
+        <target>crwdns421615:0crwdne421615:0</target>
+      </segment>
+    </unit>
+    <unit id="tsc.singleMediaHeight">
+      <segment state="initial">
+        <source>Max media height list:Max media width in single view, also for vehicles and resources</source>
+        <target>crwdns421617:0crwdne421617:0</target>
+      </segment>
+    </unit>
+    <unit id="tsc.increaseImage">
+      <segment state="initial">
+        <source>Lightbox for images:Render images in single view with a wrapped link to increase image (e.g. with lightbox plugin)</source>
+        <target>crwdns421619:0crwdne421619:0</target>
+      </segment>
+    </unit>
+    <unit id="tsc.showMediaInList">
+      <segment state="initial">
+        <source>First media in list:Show first media in listview</source>
+        <target>crwdns421621:0crwdne421621:0</target>
+      </segment>
+    </unit>
+    <unit id="tsc.listMediaWidthVehicle">
+      <segment state="initial">
+        <source>Media width vehicles:Media width in list view of vehicles</source>
+        <target>crwdns421623:0crwdne421623:0</target>
+      </segment>
+    </unit>
+    <unit id="tsc.listMediaHeightVehicle">
+      <segment state="initial">
+        <source>Media height vehicles:Media height in list view of vehicles</source>
+        <target>crwdns421625:0crwdne421625:0</target>
+      </segment>
+    </unit>
+    <unit id="tsc.listMediaWidthResource">
+      <segment state="initial">
+        <source>Media width resources:Media width in list view of resources</source>
+        <target>crwdns421627:0crwdne421627:0</target>
+      </segment>
+    </unit>
+    <unit id="tsc.listMediaHeightResource">
+      <segment state="initial">
+        <source>Media height resources:Media height in list view of resources</source>
+        <target>crwdns421629:0crwdne421629:0</target>
+      </segment>
+    </unit>
+    <unit id="tsc.listVehiclesDefaultImagePath">
+      <segment state="initial">
+        <source>Fallback image for vehicles list view:Image that will be shown in the list of vehicles, if no media is available.</source>
+        <target>crwdns421631:0crwdne421631:0</target>
+      </segment>
+    </unit>
+    <unit id="tsc.listResourcesDefaultImagePath">
+      <segment state="initial">
+        <source>Fallback image for resources list view:Image that will be shown in the list of resources, if no media is available.</source>
+        <target>crwdns421633:0crwdne421633:0</target>
+      </segment>
+    </unit>
+    <unit id="tsc.itemsPerPage">
+      <segment state="initial">
+        <source>Items per page:Items per page in listview</source>
+        <target>crwdns421635:0crwdne421635:0</target>
+      </segment>
+    </unit>
+    <unit id="tsc.limit">
+      <segment state="initial">
+        <source>Limit:Limit the result in list view</source>
+        <target>crwdns421637:0crwdne421637:0</target>
+      </segment>
+    </unit>
+    <unit id="tsc.rootCategory">
+      <segment state="initial">
+        <source>Root category:Uid of the root category for the category tree of the operations extension. These categories are used for the category output in the Fluid templates.</source>
+        <target>crwdns421639:0crwdne421639:0</target>
+      </segment>
+    </unit>
+    <unit id="tsc.insertAbove">
+      <segment state="initial">
+        <source>Pagination above:Show pagination above the list</source>
+        <target>crwdns421641:0crwdne421641:0</target>
+      </segment>
+    </unit>
+    <unit id="tsc.insertBelow">
+      <segment state="initial">
+        <source>Pagination below:Show pagination below the list</source>
+        <target>crwdns421643:0crwdne421643:0</target>
+      </segment>
+    </unit>
+    <unit id="tsc.maxNumberOfLinks">
+      <segment state="initial">
+        <source>maxNumberOfLinks</source>
+        <target>crwdns421645:0crwdne421645:0</target>
+      </segment>
+    </unit>
+  </file>
+</xliff>
