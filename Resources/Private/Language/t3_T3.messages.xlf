@@ -1,0 +1,251 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:2.0" version="2.0" srcLang="en" trgLang="t3">
+  <file id="f1">
+    <unit id="list.header">
+      <segment state="initial">
+        <source>List of operations</source>
+        <target>crwdns421647:0crwdne421647:0</target>
+      </segment>
+    </unit>
+    <unit id="list.mapHeader">
+      <segment state="initial">
+        <source>Map of operations</source>
+        <target>crwdns421649:0crwdne421649:0</target>
+      </segment>
+    </unit>
+    <unit id="statistics.header">
+      <segment state="initial">
+        <source>Statistics of operations</source>
+        <target>crwdns421651:0crwdne421651:0</target>
+      </segment>
+    </unit>
+    <unit id="statistics.dataTable.header">
+      <segment state="initial">
+        <source>Table with data</source>
+        <target>crwdns421653:0crwdne421653:0</target>
+      </segment>
+    </unit>
+    <unit id="statistics.sum.header">
+      <segment state="initial">
+        <source>Sum</source>
+        <target>crwdns421655:0crwdne421655:0</target>
+      </segment>
+    </unit>
+    <unit id="statistics.chart.header">
+      <segment state="initial">
+        <source>Chart</source>
+        <target>crwdns421657:0crwdne421657:0</target>
+      </segment>
+    </unit>
+    <unit id="backToList">
+      <segment state="initial">
+        <source>back to list</source>
+        <target>crwdns421659:0crwdne421659:0</target>
+      </segment>
+    </unit>
+    <unit id="tx_operations_domain_model_operation.number">
+      <segment state="initial">
+        <source>Operation number</source>
+        <target>crwdns421661:0crwdne421661:0</target>
+      </segment>
+    </unit>
+    <unit id="tx_operations_domain_model_operation.location">
+      <segment state="initial">
+        <source>Location of operation</source>
+        <target>crwdns421663:0crwdne421663:0</target>
+      </segment>
+    </unit>
+    <unit id="tx_operations_domain_model_operation.media">
+      <segment state="initial">
+        <source>Media of operation</source>
+        <target>crwdns421665:0crwdne421665:0</target>
+      </segment>
+    </unit>
+    <unit id="tx_operations_domain_model_operation.type">
+      <segment state="initial">
+        <source>Type of operation</source>
+        <target>crwdns421667:0crwdne421667:0</target>
+      </segment>
+    </unit>
+    <unit id="tx_operations_domain_model_operation.assistance">
+      <segment state="initial">
+        <source>Assistance to this operation</source>
+        <target>crwdns421669:0crwdne421669:0</target>
+      </segment>
+    </unit>
+    <unit id="tx_operations_domain_model_operation.vehicles">
+      <segment state="initial">
+        <source>Vehicles used on this operation</source>
+        <target>crwdns421671:0crwdne421671:0</target>
+      </segment>
+    </unit>
+    <unit id="tx_operations_domain_model_operation.resources">
+      <segment state="initial">
+        <source>Resources</source>
+        <target>crwdns421673:0crwdne421673:0</target>
+      </segment>
+    </unit>
+    <unit id="tx_operations_domain_model_vehicle.description">
+      <segment state="initial">
+        <source>Description of vehicle</source>
+        <target>crwdns421675:0crwdne421675:0</target>
+      </segment>
+    </unit>
+    <unit id="tx_operations_domain_model_resource.description">
+      <segment state="initial">
+        <source>Description of resource</source>
+        <target>crwdns421677:0crwdne421677:0</target>
+      </segment>
+    </unit>
+    <unit id="tx_operations_domain_model_resource.media">
+      <segment state="initial">
+        <source>Media of resource</source>
+        <target>crwdns421679:0crwdne421679:0</target>
+      </segment>
+    </unit>
+    <unit id="emptyResult">
+      <segment state="initial">
+        <source>No results</source>
+        <target>crwdns421681:0crwdne421681:0</target>
+      </segment>
+    </unit>
+    <unit id="noReport">
+      <segment state="initial">
+        <source>Sorry, there is no report here</source>
+        <target>crwdns421683:0crwdne421683:0</target>
+      </segment>
+    </unit>
+    <unit id="filter">
+      <segment state="initial">
+        <source>Filter the results</source>
+        <target>crwdns421685:0crwdne421685:0</target>
+      </segment>
+    </unit>
+    <unit id="filter.selectYear.first">
+      <segment state="initial">
+        <source>Choose year..</source>
+        <target>crwdns421687:0crwdne421687:0</target>
+      </segment>
+    </unit>
+    <unit id="filter.selectType.first">
+      <segment state="initial">
+        <source>Choose Type...</source>
+        <target>crwdns421689:0crwdne421689:0</target>
+      </segment>
+    </unit>
+    <unit id="filter.selectCategory.first">
+      <segment state="initial">
+        <source>Choose Category...</source>
+        <target>crwdns421691:0crwdne421691:0</target>
+      </segment>
+    </unit>
+    <unit id="filter.searchstring.placeholder">
+      <segment state="initial">
+        <source>searching for...</source>
+        <target>crwdns421693:0crwdne421693:0</target>
+      </segment>
+    </unit>
+    <unit id="filter.submit">
+      <segment state="initial">
+        <source>Send</source>
+        <target>crwdns421695:0crwdne421695:0</target>
+      </segment>
+    </unit>
+    <unit id="filter.reset">
+      <segment state="initial">
+        <source>Reset filter</source>
+        <target>crwdns421697:0crwdne421697:0</target>
+      </segment>
+    </unit>
+    <unit id="list.operationsFound">
+      <segment state="initial">
+        <source>{count, plural, one {# operation found} other {# operations found}}</source>
+        <target>crwdns421699:0count={count}crwdne421699:0</target>
+      </segment>
+    </unit>
+    <unit id="back">
+      <segment state="initial">
+        <source>back</source>
+        <target>crwdns421701:0crwdne421701:0</target>
+      </segment>
+    </unit>
+    <unit id="map.noscript">
+      <segment state="initial">
+        <source>Please activate javascript to show map</source>
+        <target>crwdns421703:0crwdne421703:0</target>
+      </segment>
+    </unit>
+    <unit id="noData">
+      <segment state="initial">
+        <source>No data available</source>
+        <target>crwdns421705:0crwdne421705:0</target>
+      </segment>
+    </unit>
+    <unit id="list.vehicles.defaultImage.title">
+      <segment state="initial">
+        <source>Default image (vehicles) if no image available.</source>
+        <target>crwdns421707:0crwdne421707:0</target>
+      </segment>
+    </unit>
+    <unit id="list.resources.defaultImage.title">
+      <segment state="initial">
+        <source>Default image (resources) if no image available.</source>
+        <target>crwdns421709:0crwdne421709:0</target>
+      </segment>
+    </unit>
+    <unit id="meta.operation-time">
+      <segment state="initial">
+        <source>Operating time</source>
+        <target>crwdns421711:0crwdne421711:0</target>
+      </segment>
+    </unit>
+    <unit id="meta.operation-begin">
+      <segment state="initial">
+        <source>Begin</source>
+        <target>crwdns421713:0crwdne421713:0</target>
+      </segment>
+    </unit>
+    <unit id="meta.operation-end">
+      <segment state="initial">
+        <source>End</source>
+        <target>crwdns421715:0crwdne421715:0</target>
+      </segment>
+    </unit>
+    <unit id="meta.categories">
+      <segment state="initial">
+        <source>Categories</source>
+        <target>crwdns421717:0crwdne421717:0</target>
+      </segment>
+    </unit>
+    <unit id="pagination.visibleOperations">
+      <segment state="initial">
+        <source>Visible Operations</source>
+        <target>crwdns421719:0crwdne421719:0</target>
+      </segment>
+    </unit>
+    <unit id="pagination.first">
+      <segment state="initial">
+        <source>First</source>
+        <target>crwdns421721:0crwdne421721:0</target>
+      </segment>
+    </unit>
+    <unit id="pagination.previous">
+      <segment state="initial">
+        <source>Previous</source>
+        <target>crwdns421723:0crwdne421723:0</target>
+      </segment>
+    </unit>
+    <unit id="pagination.next">
+      <segment state="initial">
+        <source>Next</source>
+        <target>crwdns421725:0crwdne421725:0</target>
+      </segment>
+    </unit>
+    <unit id="pagination.last">
+      <segment state="initial">
+        <source>Last</source>
+        <target>crwdns421727:0crwdne421727:0</target>
+      </segment>
+    </unit>
+  </file>
+</xliff>
