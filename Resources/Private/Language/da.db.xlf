@@ -1,0 +1,713 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:2.0" version="2.0" srcLang="en" trgLang="da">
+  <file id="f1">
+    <unit id="tx_operations_domain_model_operation">
+      <segment state="final">
+        <source>Operation</source>
+        <target>Operation</target>
+      </segment>
+    </unit>
+    <unit id="tx_operations_domain_model_operation.number">
+      <segment state="final">
+        <source>Number</source>
+        <target>Antal</target>
+      </segment>
+    </unit>
+    <unit id="tx_operations_domain_model_operation.onlyEld">
+      <segment state="final">
+        <source>Only Coordination</source>
+        <target>Kun Koordinater</target>
+      </segment>
+    </unit>
+    <unit id="tx_operations_domain_model_operation.title">
+      <segment state="final">
+        <source>Title</source>
+        <target>Titel</target>
+      </segment>
+    </unit>
+    <unit id="tx_operations_domain_model_operation.path_segment">
+      <segment state="final">
+        <source>URL Segment</source>
+        <target>URL-segment</target>
+      </segment>
+    </unit>
+    <unit id="tx_operations_domain_model_operation.location">
+      <segment state="final">
+        <source>Location</source>
+        <target>Placering</target>
+      </segment>
+    </unit>
+    <unit id="tx_operations_domain_model_operation.begin">
+      <segment state="final">
+        <source>Begin</source>
+        <target>Begynd</target>
+      </segment>
+    </unit>
+    <unit id="tx_operations_domain_model_operation.end">
+      <segment state="final">
+        <source>End</source>
+        <target>Slut</target>
+      </segment>
+    </unit>
+    <unit id="tx_operations_domain_model_operation.teaser">
+      <segment state="final">
+        <source>Teaser</source>
+        <target>Manchet</target>
+      </segment>
+    </unit>
+    <unit id="tx_operations_domain_model_operation.report">
+      <segment state="final">
+        <source>Report</source>
+        <target>Rapport</target>
+      </segment>
+    </unit>
+    <unit id="tx_operations_domain_model_operation.longitude">
+      <segment state="final">
+        <source>Longitude</source>
+        <target>Længdegrad</target>
+      </segment>
+    </unit>
+    <unit id="tx_operations_domain_model_operation.latitude">
+      <segment state="final">
+        <source>Latitude</source>
+        <target>Breddegrad</target>
+      </segment>
+    </unit>
+    <unit id="tx_operations_domain_model_operation.zoom">
+      <segment state="final">
+        <source>Zoom</source>
+        <target>Zoom</target>
+      </segment>
+    </unit>
+    <unit id="tx_operations_domain_model_operation.media">
+      <segment state="final">
+        <source>Media</source>
+        <target>Medie</target>
+      </segment>
+    </unit>
+    <unit id="tx_operations_domain_model_operation.type">
+      <segment state="final">
+        <source>Type</source>
+        <target>Type</target>
+      </segment>
+    </unit>
+    <unit id="tx_operations_domain_model_operation.assistance">
+      <segment state="final">
+        <source>Assistance</source>
+        <target>Assistance</target>
+      </segment>
+    </unit>
+    <unit id="tx_operations_domain_model_operation.vehicles">
+      <segment state="final">
+        <source>Vehicles</source>
+        <target>Køretøjer</target>
+      </segment>
+    </unit>
+    <unit id="tx_operations_domain_model_operation.resources">
+      <segment state="final">
+        <source>Resources</source>
+        <target>Ressourcer</target>
+      </segment>
+    </unit>
+    <unit id="tx_operations_domain_model_operation.choose">
+      <segment state="final">
+        <source>Please choose...</source>
+        <target>Vælg venligst...</target>
+      </segment>
+    </unit>
+    <unit id="tx_operations_domain_model_assistance">
+      <segment state="final">
+        <source>Assistance</source>
+        <target>Assistance</target>
+      </segment>
+    </unit>
+    <unit id="tx_operations_domain_model_assistance.title">
+      <segment state="final">
+        <source>Title</source>
+        <target>Titel</target>
+      </segment>
+    </unit>
+    <unit id="tx_operations_domain_model_assistance.description">
+      <segment state="final">
+        <source>Description</source>
+        <target>Beskrivelse</target>
+      </segment>
+    </unit>
+    <unit id="tx_operations_domain_model_assistance.link">
+      <segment state="final">
+        <source>Link</source>
+        <target>Link</target>
+      </segment>
+    </unit>
+    <unit id="tx_operations_domain_model_vehicle">
+      <segment state="final">
+        <source>Vehicle</source>
+        <target>Køretøj</target>
+      </segment>
+    </unit>
+    <unit id="tx_operations_domain_model_vehicle.title">
+      <segment state="final">
+        <source>Title</source>
+        <target>Titel</target>
+      </segment>
+    </unit>
+    <unit id="tx_operations_domain_model_vehicle.short">
+      <segment state="final">
+        <source>Short</source>
+        <target>Kort</target>
+      </segment>
+    </unit>
+    <unit id="tx_operations_domain_model_vehicle.description">
+      <segment state="final">
+        <source>Description</source>
+        <target>Beskrivelse</target>
+      </segment>
+    </unit>
+    <unit id="tx_operations_domain_model_vehicle.media">
+      <segment state="final">
+        <source>Media</source>
+        <target>Medie</target>
+      </segment>
+    </unit>
+    <unit id="tx_operations_domain_model_vehicle.link">
+      <segment state="final">
+        <source>Link</source>
+        <target>Link</target>
+      </segment>
+    </unit>
+    <unit id="tx_operations_domain_model_resource">
+      <segment state="final">
+        <source>Resource</source>
+        <target>Element</target>
+      </segment>
+    </unit>
+    <unit id="tx_operations_domain_model_resource.title">
+      <segment state="final">
+        <source>Title</source>
+        <target>Titel</target>
+      </segment>
+    </unit>
+    <unit id="tx_operations_domain_model_resource.short">
+      <segment state="final">
+        <source>Short</source>
+        <target>Kort</target>
+      </segment>
+    </unit>
+    <unit id="tx_operations_domain_model_resource.description">
+      <segment state="final">
+        <source>Description</source>
+        <target>Beskrivelse</target>
+      </segment>
+    </unit>
+    <unit id="tx_operations_domain_model_resource.media">
+      <segment state="final">
+        <source>Media</source>
+        <target>Medie</target>
+      </segment>
+    </unit>
+    <unit id="tx_operations_domain_model_resource.link">
+      <segment state="final">
+        <source>Link</source>
+        <target>Link</target>
+      </segment>
+    </unit>
+    <unit id="tx_operations_domain_model_type">
+      <segment state="final">
+        <source>Type</source>
+        <target>Type</target>
+      </segment>
+    </unit>
+    <unit id="tx_operations_domain_model_type.title">
+      <segment state="final">
+        <source>Title</source>
+        <target>Titel</target>
+      </segment>
+    </unit>
+    <unit id="tx_operations_domain_model_type.color">
+      <segment state="final">
+        <source>Color (Css values)</source>
+        <target>Farve (Css værdier)</target>
+      </segment>
+    </unit>
+    <unit id="tx_operations_domain_model_type.image">
+      <segment state="final">
+        <source>Media</source>
+        <target>Medie</target>
+      </segment>
+    </unit>
+    <unit id="flexform.sheet.settings">
+      <segment state="final">
+        <source>Options</source>
+        <target>Indstillinger</target>
+      </segment>
+    </unit>
+    <unit id="flexform.sheet.media">
+      <segment state="final">
+        <source>Media options</source>
+        <target>Medie indstillinger</target>
+      </segment>
+    </unit>
+    <unit id="flexform.sheet.template">
+      <segment state="final">
+        <source>Template options</source>
+        <target>Skabelon indstillinger</target>
+      </segment>
+    </unit>
+    <unit id="flexform.showMediaInList">
+      <segment state="final">
+        <source>Thumbnail in list view</source>
+        <target>Miniature i listevisning</target>
+      </segment>
+    </unit>
+    <unit id="flexform.showMediaInList.description">
+      <segment state="final">
+        <source>Show the first media of an item as thumbnail in the list.</source>
+        <target>Vis det første medie for et element som miniature i listen.</target>
+      </segment>
+    </unit>
+    <unit id="flexform.listMediaWidth">
+      <segment state="final">
+        <source>Width of media elements</source>
+        <target>Medie bredde i listevisning</target>
+      </segment>
+    </unit>
+    <unit id="flexform.listMediaHeight">
+      <segment state="final">
+        <source>Height of media elements</source>
+        <target>Mediehøjde i listevisning</target>
+      </segment>
+    </unit>
+    <unit id="flexform.singleMediaWidth">
+      <segment state="final">
+        <source>Width of media elements</source>
+        <target>Mediebredde i enkelt visning</target>
+      </segment>
+    </unit>
+    <unit id="flexform.singleMediaHeight">
+      <segment state="final">
+        <source>Height of media elements</source>
+        <target>Mediehøjde i enkelt visning</target>
+      </segment>
+    </unit>
+    <unit id="flexform.itemsPerPage">
+      <segment state="final">
+        <source>Items per page</source>
+        <target>Elementer pr. side</target>
+      </segment>
+    </unit>
+    <unit id="flexform.itemsPerPage.description">
+      <segment state="final">
+        <source>How many items per page are showing with activated pagination.</source>
+        <target>Hvor mange elementer pr. side der vises med aktiveret paginering.</target>
+      </segment>
+    </unit>
+    <unit id="flexform.hidePagination">
+      <segment state="final">
+        <source>Hide pagination</source>
+        <target>Skjul sideinddeling</target>
+      </segment>
+    </unit>
+    <unit id="flexform.hidePagination.description">
+      <segment state="final">
+        <source>Hide the pagination and show the result in one list. If there are a lot of data, page load can take an extremely long time on first call or uncached pages.</source>
+        <target>Skjul paginering og vis resultatet i en liste. Hvis der er en masse data, kan sideindlæsningen tage meget lang tid på første opslag eller uncached sider.</target>
+      </segment>
+    </unit>
+    <unit id="flexform.teaserMaxChars">
+      <segment state="final">
+        <source>Max chars of teaser text in list view</source>
+        <target>Maks. tegn på teaser tekst i listevisning</target>
+      </segment>
+    </unit>
+    <unit id="flexform.teaserMaxChars.description">
+      <segment state="final">
+        <source>Max length of teaser text in list view. If set, text will be cropped automatically.</source>
+        <target>Maksimal længde af teasertekst i listevisningen. Hvis angivet, vil tekst blive beskåret automatisk.</target>
+      </segment>
+    </unit>
+    <unit id="flexform.limit">
+      <segment state="final">
+        <source>Max result items</source>
+        <target>Maks. resultatelementer</target>
+      </segment>
+    </unit>
+    <unit id="flexform.limit.description">
+      <segment state="final">
+        <source>Max result items for the list. Default setting in constants is 200.</source>
+        <target>Maks resultat af elementer for listen. Standard indstilling i konstanter er 200.</target>
+      </segment>
+    </unit>
+    <unit id="flexform.hideFilter">
+      <segment state="final">
+        <source>Hide filter for result</source>
+        <target>Skjul filter for resultat</target>
+      </segment>
+    </unit>
+    <unit id="flexform.hideFilter.description">
+      <segment state="final">
+        <source>Don't show a form for filtering the list view.</source>
+        <target>Vis ikke en formular til filtrering af listevisningen.</target>
+      </segment>
+    </unit>
+    <unit id="flexform.showMap">
+      <segment state="final">
+        <source>Show a map</source>
+        <target>Vis liste over operationer på et kort</target>
+      </segment>
+    </unit>
+    <unit id="flexform.showMap.description">
+      <segment state="final">
+        <source>Show the result list as items on a map instead of the normal list.</source>
+        <target>Vis resultatlisten som punkter på et kort i stedet for den normale liste.</target>
+      </segment>
+    </unit>
+    <unit id="flexform.templateLayout">
+      <segment state="final">
+        <source>Template Layout</source>
+        <target>Vælg skabelon-layout (sæt elementer i side TS Config før brug)</target>
+      </segment>
+    </unit>
+    <unit id="flexform.templateLayout.description">
+      <segment state="final">
+        <source>Use different layout variants in Fluid templates. Define own variants in Page TS-Config before use.</source>
+        <target>Brug forskellige layoutvarianter i Fluid skabeloner. Definér egne varianter i Side TS-Config før brug.</target>
+      </segment>
+    </unit>
+    <unit id="flexform.statistics.lastYears">
+      <segment state="final">
+        <source>Last years for statistics</source>
+        <target>Definér sidste år for statistikker der skal vises</target>
+      </segment>
+    </unit>
+    <unit id="flexform.statistics.lastYears.description">
+      <segment state="final">
+        <source>Define the number of last years back for statistics to show.</source>
+        <target>Definér antallet af de sidste år tilbage for statistikker, der skal vises.</target>
+      </segment>
+    </unit>
+    <unit id="flexform.categoryConjunction.label">
+      <segment state="final">
+        <source>Category Mode</source>
+        <target>Kategoritilstand</target>
+      </segment>
+    </unit>
+    <unit id="flexform.categoryConjunction.description">
+      <segment state="final">
+        <source>Set category mode for selected categories.</source>
+        <target>Angiv kategoritilstand for valgte kategorier.</target>
+      </segment>
+    </unit>
+    <unit id="flexform.categoryConjunction.all">
+      <segment state="final">
+        <source>Don't care, show all</source>
+        <target>Ligegyldigt, vis alle</target>
+      </segment>
+    </unit>
+    <unit id="flexform.categoryConjunction.or">
+      <segment state="final">
+        <source>Show items with selected categories - Mode: OR</source>
+        <target>Vis elementer med valgte kategorier - Tilstand: ELLER</target>
+      </segment>
+    </unit>
+    <unit id="flexform.categoryConjunction.and">
+      <segment state="final">
+        <source>Show items with selected categories - Mode: AND</source>
+        <target>Vis elementer med valgte kategorier - Tilstand: OG</target>
+      </segment>
+    </unit>
+    <unit id="flexform.categoryConjunction.notor">
+      <segment state="final">
+        <source>Do NOT show items with selected categories - Mode: NOT OR</source>
+        <target>Vis IKKE elementer med valgte kategorier - Tilstand: IKKE ELLER</target>
+      </segment>
+    </unit>
+    <unit id="flexform.categoryConjunction.notand">
+      <segment state="final">
+        <source>Do NOT show items with selected categories - Mode: NOT AND</source>
+        <target>Vis IKKE elementer med valgte kategorier - Tilstand: IKKE OG</target>
+      </segment>
+    </unit>
+    <unit id="flexform.category.label">
+      <segment state="final">
+        <source>Categories</source>
+        <target>Kategorier</target>
+      </segment>
+    </unit>
+    <unit id="flexform.category.description">
+      <segment state="final">
+        <source>Select one or more categories to constrain the result.</source>
+        <target>Vælg en eller flere kategorier for at begrænse resultatet.</target>
+      </segment>
+    </unit>
+    <unit id="tca.paletteTitle.time">
+      <segment state="final">
+        <source>Operation times</source>
+        <target>Operationstider</target>
+      </segment>
+    </unit>
+    <unit id="tca.paletteTitle.coordinates">
+      <segment state="final">
+        <source>Coordinates</source>
+        <target>Koordinater</target>
+      </segment>
+    </unit>
+    <unit id="tca.paletteTitle.media">
+      <segment state="final">
+        <source>Operation media</source>
+        <target>Operations medier</target>
+      </segment>
+    </unit>
+    <unit id="tca.paletteTitleResources.media">
+      <segment state="final">
+        <source>Resource media</source>
+        <target>Ressource medier</target>
+      </segment>
+    </unit>
+    <unit id="tca.paletteTitleVehicles.media">
+      <segment state="final">
+        <source>Vehicle media</source>
+        <target>Køretøjets medier</target>
+      </segment>
+    </unit>
+    <unit id="tca.paletteTitle.meta">
+      <segment state="final">
+        <source>Meta data</source>
+        <target>Metadata</target>
+      </segment>
+    </unit>
+    <unit id="tca.divTitle.relations">
+      <segment state="final">
+        <source>Relations</source>
+        <target>Relationer</target>
+      </segment>
+    </unit>
+    <unit id="tca.divTitle.map">
+      <segment state="final">
+        <source>Map data</source>
+        <target>Kortdata</target>
+      </segment>
+    </unit>
+    <unit id="tca.divTitle.media">
+      <segment state="final">
+        <source>Media</source>
+        <target>Medie</target>
+      </segment>
+    </unit>
+    <unit id="tca.fieldLabel.category">
+      <segment state="final">
+        <source>Category</source>
+        <target>Kategori</target>
+      </segment>
+    </unit>
+    <unit id="tabs.categories">
+      <segment state="final">
+        <source>Categories</source>
+        <target>Kategorier</target>
+      </segment>
+    </unit>
+    <unit id="tsc.subcategoryLabel.template">
+      <segment state="final">
+        <source>Resources (Template files, CSS, JS)</source>
+        <target>Ressourcer (skabelonfiler, CSS, JS)</target>
+      </segment>
+    </unit>
+    <unit id="tsc.subcategoryLabel.media">
+      <segment state="final">
+        <source>Settings for media</source>
+        <target>Indstillinger for medier</target>
+      </segment>
+    </unit>
+    <unit id="tsc.subcategoryLabel.pids">
+      <segment state="final">
+        <source>Pids for views and storage</source>
+        <target>Pid'er til visninger og opbevaring</target>
+      </segment>
+    </unit>
+    <unit id="tsc.subcategoryLabel.paginate">
+      <segment state="final">
+        <source>Settings for paginate</source>
+        <target>Indstillinger for sideinddeling</target>
+      </segment>
+    </unit>
+    <unit id="tsc.subcategoryLabel.list">
+      <segment state="final">
+        <source>Settings for list view</source>
+        <target>Indstillinger for listevisning</target>
+      </segment>
+    </unit>
+    <unit id="tsc.templateRootPath">
+      <segment state="final">
+        <source>Templates:Path to template root (FE)</source>
+        <target>Skabeloner: Sti til skabelonrod (FE)</target>
+      </segment>
+    </unit>
+    <unit id="tsc.partialRootPath">
+      <segment state="final">
+        <source>Partials:Path to template partials (FE)</source>
+        <target>Partials:Sti til skabelon partials (FE)</target>
+      </segment>
+    </unit>
+    <unit id="tsc.layoutRootPath">
+      <segment state="final">
+        <source>Layouts:Path to template layouts (FE)</source>
+        <target>Layouts:Sti til skabelon layouts (FE)</target>
+      </segment>
+    </unit>
+    <unit id="tsc.css">
+      <segment state="final">
+        <source>Default CSS:Default CSS file, change path to use your own CSS (FE)</source>
+        <target>Standard CSS:Standard CSS-fil, skift sti til at bruge din egen CSS (FE)</target>
+      </segment>
+    </unit>
+    <unit id="tsc.storagePid">
+      <segment state="final">
+        <source>Storage Pid:Default storage PID for all data of operations</source>
+        <target>Opbevaring Pid:Standard lagerplads PID for alle data for operationer</target>
+      </segment>
+    </unit>
+    <unit id="tsc.recursive">
+      <segment state="final">
+        <source>Recursive storage:Recursive for storage PID. Used for all data of operations</source>
+        <target>Rekursivt lagring:Rekursiv til lagring PID. Bruges til alle data for operationer</target>
+      </segment>
+    </unit>
+    <unit id="tsc.operationSinglePid">
+      <segment state="final">
+        <source>Operation single page:Page with operation plugin single view</source>
+        <target>Operation enkelt side:Side med operation plugin enkelt visning</target>
+      </segment>
+    </unit>
+    <unit id="tsc.vehicleSinglePid">
+      <segment state="final">
+        <source>Vehicle single page:Page with operation plugin and using vehicle single view</source>
+        <target>Køretøj enkelt side:Side med drift plugin og ved hjælp af køretøj enkelt visning</target>
+      </segment>
+    </unit>
+    <unit id="tsc.resourceSinglePid">
+      <segment state="final">
+        <source>Resource single page:Page with operation plugin and using resource single view</source>
+        <target>Ressource enkelt side:Side med operation plugin og bruger ressource enkelt visning</target>
+      </segment>
+    </unit>
+    <unit id="tsc.hidePagination">
+      <segment state="final">
+        <source>Hide pagination:Hide the pagination in list view of operations</source>
+        <target>Skjul paginering:Skjul paginering i listevisning af operationer</target>
+      </segment>
+    </unit>
+    <unit id="tsc.hideFilter">
+      <segment state="final">
+        <source>Hide filter:Hide search form (filter) in list view of operations</source>
+        <target>Skjul filter:Skjul søgeformular (filter) i listevisning af operationer</target>
+      </segment>
+    </unit>
+    <unit id="tsc.lastYears">
+      <segment state="final">
+        <source>Last years:How many years back are showing in filter for years</source>
+        <target>Sidste år:Hvor mange år tilbage vises i filter i årevis</target>
+      </segment>
+    </unit>
+    <unit id="tsc.listMediaWidth">
+      <segment state="final">
+        <source>Max media width list:Max media width in list view of operations (add "c" for cropping)</source>
+        <target>Max mediebredde liste:Max mediebredde i listevisning af operationer (tilføj "c" for beskæring)</target>
+      </segment>
+    </unit>
+    <unit id="tsc.listMediaHeight">
+      <segment state="final">
+        <source>Max media height list:Max media width in list view of operations</source>
+        <target>Max medie højde liste:Max medie bredde i listevisning af operationer</target>
+      </segment>
+    </unit>
+    <unit id="tsc.singleMediaWidth">
+      <segment state="final">
+        <source>Max media width list:Max media width in single view, also for vehicles and resources (add "c" for cropping)</source>
+        <target>Max mediebredde liste:Max mediebredde i enkeltvisning, også for køretøjer og ressourcer (tilføj "c" for beskæring)</target>
+      </segment>
+    </unit>
+    <unit id="tsc.singleMediaHeight">
+      <segment state="final">
+        <source>Max media height list:Max media width in single view, also for vehicles and resources</source>
+        <target>Max mediehøjde liste:Max mediebredde i enkeltvisning, også for køretøjer og ressourcer</target>
+      </segment>
+    </unit>
+    <unit id="tsc.increaseImage">
+      <segment state="final">
+        <source>Lightbox for images:Render images in single view with a wrapped link to increase image (e.g. with lightbox plugin)</source>
+        <target>Lightbox til billeder:Render billeder i enkelt visning med et indpakket link for at øge billedet (fx med lightbox plugin)</target>
+      </segment>
+    </unit>
+    <unit id="tsc.showMediaInList">
+      <segment state="final">
+        <source>First media in list:Show first media in listview</source>
+        <target>Første medie i liste:Vis første medie i listevisning</target>
+      </segment>
+    </unit>
+    <unit id="tsc.listMediaWidthVehicle">
+      <segment state="final">
+        <source>Media width vehicles:Media width in list view of vehicles</source>
+        <target>Køretøjer af mediebredde:Mediebredde i listevisning af køretøjer</target>
+      </segment>
+    </unit>
+    <unit id="tsc.listMediaHeightVehicle">
+      <segment state="final">
+        <source>Media height vehicles:Media height in list view of vehicles</source>
+        <target>Mediehøjde køretøjer:Mediehøjde i listevisning af køretøjer</target>
+      </segment>
+    </unit>
+    <unit id="tsc.listMediaWidthResource">
+      <segment state="final">
+        <source>Media width resources:Media width in list view of resources</source>
+        <target>Mediebredderessourcer:Mediebredde i listevisning af ressourcer</target>
+      </segment>
+    </unit>
+    <unit id="tsc.listMediaHeightResource">
+      <segment state="final">
+        <source>Media height resources:Media height in list view of resources</source>
+        <target>Mediehøjde ressourcer:Mediehøjde i listevisning af ressourcer</target>
+      </segment>
+    </unit>
+    <unit id="tsc.listVehiclesDefaultImagePath">
+      <segment state="final">
+        <source>Fallback image for vehicles list view:Image that will be shown in the list of vehicles, if no media is available.</source>
+        <target>Fallback billede for køretøjer liste visning:Billede, der vil blive vist på listen over køretøjer, hvis ingen medier er tilgængelige.</target>
+      </segment>
+    </unit>
+    <unit id="tsc.listResourcesDefaultImagePath">
+      <segment state="final">
+        <source>Fallback image for resources list view:Image that will be shown in the list of resources, if no media is available.</source>
+        <target>Fallback image for resources list view:Billede, der vil blive vist på listen over ressourcer, hvis der ikke er nogen medier tilgængelige.</target>
+      </segment>
+    </unit>
+    <unit id="tsc.itemsPerPage">
+      <segment state="final">
+        <source>Items per page:Items per page in listview</source>
+        <target>Elementer pr. side:Elementer pr. side i listevisning</target>
+      </segment>
+    </unit>
+    <unit id="tsc.limit">
+      <segment state="final">
+        <source>Limit:Limit the result in list view</source>
+        <target>Begræns: Begræns resultatet i listevisning</target>
+      </segment>
+    </unit>
+    <unit id="tsc.insertAbove">
+      <segment state="final">
+        <source>Pagination above:Show pagination above the list</source>
+        <target>Sideinddeling ovenfor:Vis sideinddeling over listen</target>
+      </segment>
+    </unit>
+    <unit id="tsc.insertBelow">
+      <segment state="final">
+        <source>Pagination below:Show pagination below the list</source>
+        <target>Sideinddeling nedenfor:Vis sideinddeling under listen</target>
+      </segment>
+    </unit>
+    <unit id="tsc.maxNumberOfLinks">
+      <segment state="final">
+        <source>maxNumberOfLinks</source>
+        <target>maksAntalAfLinks</target>
+      </segment>
+    </unit>
+  </file>
+</xliff>
