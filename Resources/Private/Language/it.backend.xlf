@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:2.0" version="2.0" srcLang="en" trgLang="it">
+  <file id="f1">
+    <unit id="plugin.title">
+      <segment state="final">
+        <source>Operations</source>
+        <target>Operazioni</target>
+      </segment>
+    </unit>
+    <unit id="plugin.operationlist.title">
+      <segment state="final">
+        <source>Operations list</source>
+        <target>Elenco delle operazioni</target>
+      </segment>
+    </unit>
+    <unit id="plugin.operationlist.description">
+      <segment state="final">
+        <source>Show list of firefighter operations</source>
+        <target>Mostra operazioni vigili del fuoco</target>
+      </segment>
+    </unit>
+    <unit id="plugin.operationshow.title">
+      <segment state="final">
+        <source>Operations detail</source>
+        <target>Dettagli operazione</target>
+      </segment>
+    </unit>
+    <unit id="plugin.operationshow.description">
+      <segment state="final">
+        <source>Detail view for a firefighter operation</source>
+        <target>Vista dettagliata per un'operazione di pompiere</target>
+      </segment>
+    </unit>
+    <unit id="plugin.operationstatistics.title">
+      <segment state="final">
+        <source>Operations statistics</source>
+        <target>Statistiche sulle operazioni</target>
+      </segment>
+    </unit>
+    <unit id="plugin.operationstatistics.description">
+      <segment state="final">
+        <source>Show statistics for the operations</source>
+        <target>Mostra statistiche per le operazioni</target>
+      </segment>
+    </unit>
+    <unit id="plugin.vehiclelist.title">
+      <segment state="final">
+        <source>Vehicles list</source>
+        <target>Lista veicoli</target>
+      </segment>
+    </unit>
+    <unit id="plugin.vehiclelist.description">
+      <segment state="final">
+        <source>Show list of vehicles</source>
+        <target>Mostra elenco di veicoli</target>
+      </segment>
+    </unit>
+    <unit id="plugin.vehicleshow.title">
+      <segment state="final">
+        <source>Vehicles show</source>
+        <target>Veicoli mostrati</target>
+      </segment>
+    </unit>
+    <unit id="plugin.vehicleshow.description">
+      <segment state="final">
+        <source>Detail view of a vehicle</source>
+        <target>Vista dettagliata di un veicolo</target>
+      </segment>
+    </unit>
+    <unit id="plugin.resourcelist.title">
+      <segment state="final">
+        <source>Resources list</source>
+        <target>Elenco di utensili</target>
+      </segment>
+    </unit>
+    <unit id="plugin.resourcelist.description">
+      <segment state="final">
+        <source>Show list of resources</source>
+        <target>Mostra elenco di utensili</target>
+      </segment>
+    </unit>
+    <unit id="plugin.resourceshow.title">
+      <segment state="final">
+        <source>Resources show</source>
+        <target>Mostra utensile</target>
+      </segment>
+    </unit>
+    <unit id="plugin.resourceshow.description">
+      <segment state="final">
+        <source>Detail view of a resource</source>
+        <target>Vista dettagliata di un utensile</target>
+      </segment>
+    </unit>
+    <unit id="extconf.slugBehaviour">
+      <segment state="final">
+        <source>Slug behaviour for path_segment fields</source>
+        <target>Comportamento slug per i campi path_segment</target>
+      </segment>
+    </unit>
+  </file>
+</xliff>
