@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<xliff version="1.0">
+  <file source-language="en" datatype="plaintext" original="messages" date="2016-04-17T20:23:49Z" product-name="operations" target-language="t3">
+    <header/>
+    <body>
+      <trans-unit id="plugin.title">
+        <source>Operations</source>
+        <target>crwdns422313:0crwdne422313:0</target>
+      </trans-unit>
+      <trans-unit id="plugin.operationlist.title">
+        <source>Operations list</source>
+        <target>crwdns422315:0crwdne422315:0</target>
+      </trans-unit>
+      <trans-unit id="plugin.operationlist.description">
+        <source>Show list of firefighter operations</source>
+        <target>crwdns422317:0crwdne422317:0</target>
+      </trans-unit>
+      <trans-unit id="plugin.operationshow.title">
+        <source>Operations detail</source>
+        <target>crwdns422319:0crwdne422319:0</target>
+      </trans-unit>
+      <trans-unit id="plugin.operationshow.description">
+        <source>Detail view for a firefighter operation</source>
+        <target>crwdns422321:0crwdne422321:0</target>
+      </trans-unit>
+      <trans-unit id="plugin.operationsearch.title">
+        <source>Operations search</source>
+        <target>crwdns422323:0crwdne422323:0</target>
+      </trans-unit>
+      <trans-unit id="plugin.operationsearch.description">
+        <source>Search firefighter operations</source>
+        <target>crwdns422325:0crwdne422325:0</target>
+      </trans-unit>
+      <trans-unit id="plugin.operationstatistics.title">
+        <source>Operations statistics</source>
+        <target>crwdns422327:0crwdne422327:0</target>
+      </trans-unit>
+      <trans-unit id="plugin.operationstatistics.description">
+        <source>Show statistics for the operations</source>
+        <target>crwdns422329:0crwdne422329:0</target>
+      </trans-unit>
+      <trans-unit id="plugin.vehiclelist.title">
+        <source>Vehicles list</source>
+        <target>crwdns422331:0crwdne422331:0</target>
+      </trans-unit>
+      <trans-unit id="plugin.vehiclelist.description">
+        <source>Show list of vehicles</source>
+        <target>crwdns422333:0crwdne422333:0</target>
+      </trans-unit>
+      <trans-unit id="plugin.vehicleshow.title">
+        <source>Vehicles show</source>
+        <target>crwdns422335:0crwdne422335:0</target>
+      </trans-unit>
+      <trans-unit id="plugin.vehicleshow.description">
+        <source>Detail view of a vehicle</source>
+        <target>crwdns422337:0crwdne422337:0</target>
+      </trans-unit>
+      <trans-unit id="plugin.resourcelist.title">
+        <source>Resources list</source>
+        <target>crwdns422339:0crwdne422339:0</target>
+      </trans-unit>
+      <trans-unit id="plugin.resourcelist.description">
+        <source>Show list of resources</source>
+        <target>crwdns422341:0crwdne422341:0</target>
+      </trans-unit>
+      <trans-unit id="plugin.resourceshow.title">
+        <source>Resources show</source>
+        <target>crwdns422343:0crwdne422343:0</target>
+      </trans-unit>
+      <trans-unit id="plugin.resourceshow.description">
+        <source>Detail view of a resource</source>
+        <target>crwdns422345:0crwdne422345:0</target>
+      </trans-unit>
+      <trans-unit id="extconf.slugBehaviour">
+        <source>Slug behaviour for path_segment fields</source>
+        <target>crwdns422347:0crwdne422347:0</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>
