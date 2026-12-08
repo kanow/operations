@@ -1,0 +1,713 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:2.0" version="2.0" srcLang="en" trgLang="it">
+  <file id="f1">
+    <unit id="tx_operations_domain_model_operation">
+      <segment state="final">
+        <source>Operation</source>
+        <target>Operazione</target>
+      </segment>
+    </unit>
+    <unit id="tx_operations_domain_model_operation.number">
+      <segment state="final">
+        <source>Number</source>
+        <target>Numero</target>
+      </segment>
+    </unit>
+    <unit id="tx_operations_domain_model_operation.onlyEld">
+      <segment state="final">
+        <source>Only Coordination</source>
+        <target>Solo Coordinamento</target>
+      </segment>
+    </unit>
+    <unit id="tx_operations_domain_model_operation.title">
+      <segment state="final">
+        <source>Title</source>
+        <target>Titolo</target>
+      </segment>
+    </unit>
+    <unit id="tx_operations_domain_model_operation.path_segment">
+      <segment state="final">
+        <source>URL Segment</source>
+        <target>Segmento URL</target>
+      </segment>
+    </unit>
+    <unit id="tx_operations_domain_model_operation.location">
+      <segment state="final">
+        <source>Location</source>
+        <target>Posizione</target>
+      </segment>
+    </unit>
+    <unit id="tx_operations_domain_model_operation.begin">
+      <segment state="final">
+        <source>Begin</source>
+        <target>Inizio dell’operazione</target>
+      </segment>
+    </unit>
+    <unit id="tx_operations_domain_model_operation.end">
+      <segment state="final">
+        <source>End</source>
+        <target>Fine dell’operazione</target>
+      </segment>
+    </unit>
+    <unit id="tx_operations_domain_model_operation.teaser">
+      <segment state="final">
+        <source>Teaser</source>
+        <target>Introduzione</target>
+      </segment>
+    </unit>
+    <unit id="tx_operations_domain_model_operation.report">
+      <segment state="final">
+        <source>Report</source>
+        <target>Rapporto</target>
+      </segment>
+    </unit>
+    <unit id="tx_operations_domain_model_operation.longitude">
+      <segment state="final">
+        <source>Longitude</source>
+        <target>Longitudine</target>
+      </segment>
+    </unit>
+    <unit id="tx_operations_domain_model_operation.latitude">
+      <segment state="final">
+        <source>Latitude</source>
+        <target>Latitudine</target>
+      </segment>
+    </unit>
+    <unit id="tx_operations_domain_model_operation.zoom">
+      <segment state="final">
+        <source>Zoom</source>
+        <target>Zoom</target>
+      </segment>
+    </unit>
+    <unit id="tx_operations_domain_model_operation.media">
+      <segment state="final">
+        <source>Media</source>
+        <target>Media</target>
+      </segment>
+    </unit>
+    <unit id="tx_operations_domain_model_operation.type">
+      <segment state="final">
+        <source>Type</source>
+        <target>Tipo</target>
+      </segment>
+    </unit>
+    <unit id="tx_operations_domain_model_operation.assistance">
+      <segment state="final">
+        <source>Assistance</source>
+        <target>Assistenza</target>
+      </segment>
+    </unit>
+    <unit id="tx_operations_domain_model_operation.vehicles">
+      <segment state="final">
+        <source>Vehicles</source>
+        <target>Veicoli</target>
+      </segment>
+    </unit>
+    <unit id="tx_operations_domain_model_operation.resources">
+      <segment state="final">
+        <source>Resources</source>
+        <target>Utensili</target>
+      </segment>
+    </unit>
+    <unit id="tx_operations_domain_model_operation.choose">
+      <segment state="final">
+        <source>Please choose...</source>
+        <target>Scegli per favore...</target>
+      </segment>
+    </unit>
+    <unit id="tx_operations_domain_model_assistance">
+      <segment state="final">
+        <source>Assistance</source>
+        <target>Assistenza</target>
+      </segment>
+    </unit>
+    <unit id="tx_operations_domain_model_assistance.title">
+      <segment state="final">
+        <source>Title</source>
+        <target>Titolo</target>
+      </segment>
+    </unit>
+    <unit id="tx_operations_domain_model_assistance.description">
+      <segment state="final">
+        <source>Description</source>
+        <target>Descrizione</target>
+      </segment>
+    </unit>
+    <unit id="tx_operations_domain_model_assistance.link">
+      <segment state="final">
+        <source>Link</source>
+        <target>Link ipertestuale</target>
+      </segment>
+    </unit>
+    <unit id="tx_operations_domain_model_vehicle">
+      <segment state="final">
+        <source>Vehicle</source>
+        <target>Veicolo</target>
+      </segment>
+    </unit>
+    <unit id="tx_operations_domain_model_vehicle.title">
+      <segment state="final">
+        <source>Title</source>
+        <target>Titolo</target>
+      </segment>
+    </unit>
+    <unit id="tx_operations_domain_model_vehicle.short">
+      <segment state="final">
+        <source>Short</source>
+        <target>Breve</target>
+      </segment>
+    </unit>
+    <unit id="tx_operations_domain_model_vehicle.description">
+      <segment state="final">
+        <source>Description</source>
+        <target>Descrizione</target>
+      </segment>
+    </unit>
+    <unit id="tx_operations_domain_model_vehicle.media">
+      <segment state="final">
+        <source>Media</source>
+        <target>Media</target>
+      </segment>
+    </unit>
+    <unit id="tx_operations_domain_model_vehicle.link">
+      <segment state="final">
+        <source>Link</source>
+        <target>Link ipertestuale</target>
+      </segment>
+    </unit>
+    <unit id="tx_operations_domain_model_resource">
+      <segment state="final">
+        <source>Resource</source>
+        <target>Utensile</target>
+      </segment>
+    </unit>
+    <unit id="tx_operations_domain_model_resource.title">
+      <segment state="final">
+        <source>Title</source>
+        <target>Titolo</target>
+      </segment>
+    </unit>
+    <unit id="tx_operations_domain_model_resource.short">
+      <segment state="final">
+        <source>Short</source>
+        <target>Breve</target>
+      </segment>
+    </unit>
+    <unit id="tx_operations_domain_model_resource.description">
+      <segment state="final">
+        <source>Description</source>
+        <target>Descrizione</target>
+      </segment>
+    </unit>
+    <unit id="tx_operations_domain_model_resource.media">
+      <segment state="final">
+        <source>Media</source>
+        <target>Media</target>
+      </segment>
+    </unit>
+    <unit id="tx_operations_domain_model_resource.link">
+      <segment state="final">
+        <source>Link</source>
+        <target>Link ipertestuale</target>
+      </segment>
+    </unit>
+    <unit id="tx_operations_domain_model_type">
+      <segment state="final">
+        <source>Type</source>
+        <target>Tipo</target>
+      </segment>
+    </unit>
+    <unit id="tx_operations_domain_model_type.title">
+      <segment state="final">
+        <source>Title</source>
+        <target>Titolo</target>
+      </segment>
+    </unit>
+    <unit id="tx_operations_domain_model_type.color">
+      <segment state="final">
+        <source>Color (Css values)</source>
+        <target>Colore (valori CSS)</target>
+      </segment>
+    </unit>
+    <unit id="tx_operations_domain_model_type.image">
+      <segment state="final">
+        <source>Media</source>
+        <target>Media</target>
+      </segment>
+    </unit>
+    <unit id="flexform.sheet.settings">
+      <segment state="final">
+        <source>Options</source>
+        <target>Opzioni</target>
+      </segment>
+    </unit>
+    <unit id="flexform.sheet.media">
+      <segment state="final">
+        <source>Media options</source>
+        <target>Opzioni multimediali</target>
+      </segment>
+    </unit>
+    <unit id="flexform.sheet.template">
+      <segment state="final">
+        <source>Template options</source>
+        <target>Opzioni Template</target>
+      </segment>
+    </unit>
+    <unit id="flexform.showMediaInList">
+      <segment state="final">
+        <source>Thumbnail in list view</source>
+        <target>Miniatura nella vista a elenco</target>
+      </segment>
+    </unit>
+    <unit id="flexform.showMediaInList.description">
+      <segment state="final">
+        <source>Show the first media of an item as thumbnail in the list.</source>
+        <target>Mostra i primi media di un elemento come miniatura nell'elenco.</target>
+      </segment>
+    </unit>
+    <unit id="flexform.listMediaWidth">
+      <segment state="final">
+        <source>Width of media elements</source>
+        <target>Larghezza per i contenuti multimediali</target>
+      </segment>
+    </unit>
+    <unit id="flexform.listMediaHeight">
+      <segment state="final">
+        <source>Height of media elements</source>
+        <target>Altezza per i contenuti multimediali</target>
+      </segment>
+    </unit>
+    <unit id="flexform.singleMediaWidth">
+      <segment state="final">
+        <source>Width of media elements</source>
+        <target>Larghezza per i contenuti multimediali</target>
+      </segment>
+    </unit>
+    <unit id="flexform.singleMediaHeight">
+      <segment state="final">
+        <source>Height of media elements</source>
+        <target>Altezza per i contenuti multimediali</target>
+      </segment>
+    </unit>
+    <unit id="flexform.itemsPerPage">
+      <segment state="final">
+        <source>Items per page</source>
+        <target>Elementi per pagina</target>
+      </segment>
+    </unit>
+    <unit id="flexform.itemsPerPage.description">
+      <segment state="final">
+        <source>How many items per page are showing with activated pagination.</source>
+        <target>Quanti elementi per pagina vengono visualizzati con la paginazione attivata.</target>
+      </segment>
+    </unit>
+    <unit id="flexform.hidePagination">
+      <segment state="final">
+        <source>Hide pagination</source>
+        <target>Nascondi la paginazione</target>
+      </segment>
+    </unit>
+    <unit id="flexform.hidePagination.description">
+      <segment state="final">
+        <source>Hide the pagination and show the result in one list. If there are a lot of data, page load can take an extremely long time on first call or uncached pages.</source>
+        <target>Nascondi la paginazione e mostra il risultato in una lista. Se ci sono un sacco di dati, il caricamento della pagina può richiedere un tempo estremamente lungo sulla prima chiamata o pagine non memorizzate.</target>
+      </segment>
+    </unit>
+    <unit id="flexform.teaserMaxChars">
+      <segment state="final">
+        <source>Max chars of teaser text in list view</source>
+        <target>Max caratteri del testo teaser nella vista elenco</target>
+      </segment>
+    </unit>
+    <unit id="flexform.teaserMaxChars.description">
+      <segment state="final">
+        <source>Max length of teaser text in list view. If set, text will be cropped automatically.</source>
+        <target>Lunghezza massima del testo del teaser nella vista elenco. Se impostata, il testo verrà ritagliato automaticamente.</target>
+      </segment>
+    </unit>
+    <unit id="flexform.limit">
+      <segment state="final">
+        <source>Max result items</source>
+        <target>Risultati elementi massimi</target>
+      </segment>
+    </unit>
+    <unit id="flexform.limit.description">
+      <segment state="final">
+        <source>Max result items for the list. Default setting in constants is 200.</source>
+        <target>Risultati massimi per la lista. L'impostazione predefinita in costanti è di 200.</target>
+      </segment>
+    </unit>
+    <unit id="flexform.hideFilter">
+      <segment state="final">
+        <source>Hide filter for result</source>
+        <target>Nascondi filtro per risultato</target>
+      </segment>
+    </unit>
+    <unit id="flexform.hideFilter.description">
+      <segment state="final">
+        <source>Don't show a form for filtering the list view.</source>
+        <target>Non mostrare un modulo per filtrare la vista elenco.</target>
+      </segment>
+    </unit>
+    <unit id="flexform.showMap">
+      <segment state="final">
+        <source>Show a map</source>
+        <target>Mostra sulla mappa</target>
+      </segment>
+    </unit>
+    <unit id="flexform.showMap.description">
+      <segment state="final">
+        <source>Show the result list as items on a map instead of the normal list.</source>
+        <target>Mostra la lista dei risultati come elementi su una mappa invece della lista normale.</target>
+      </segment>
+    </unit>
+    <unit id="flexform.templateLayout">
+      <segment state="final">
+        <source>Template Layout</source>
+        <target>Impostazione Template</target>
+      </segment>
+    </unit>
+    <unit id="flexform.templateLayout.description">
+      <segment state="final">
+        <source>Use different layout variants in Fluid templates. Define own variants in Page TS-Config before use.</source>
+        <target>Usa diverse varianti di layout nei modelli Fluid. Definisci le proprie varianti in Page TS-Config prima dell'uso.</target>
+      </segment>
+    </unit>
+    <unit id="flexform.statistics.lastYears">
+      <segment state="final">
+        <source>Last years for statistics</source>
+        <target>Ultimi anni per le statistiche</target>
+      </segment>
+    </unit>
+    <unit id="flexform.statistics.lastYears.description">
+      <segment state="final">
+        <source>Define the number of last years back for statistics to show.</source>
+        <target>Definire il numero degli ultimi anni indietro per le statistiche da mostrare.</target>
+      </segment>
+    </unit>
+    <unit id="flexform.categoryConjunction.label">
+      <segment state="final">
+        <source>Category Mode</source>
+        <target>Modalità categoria</target>
+      </segment>
+    </unit>
+    <unit id="flexform.categoryConjunction.description">
+      <segment state="final">
+        <source>Set category mode for selected categories.</source>
+        <target>Imposta la modalità categoria per le categorie selezionate.</target>
+      </segment>
+    </unit>
+    <unit id="flexform.categoryConjunction.all">
+      <segment state="final">
+        <source>Don't care, show all</source>
+        <target>Non importa, mostra tutto</target>
+      </segment>
+    </unit>
+    <unit id="flexform.categoryConjunction.or">
+      <segment state="final">
+        <source>Show items with selected categories - Mode: OR</source>
+        <target>Mostra elementi con almeno una delle categorie selezionate (o)</target>
+      </segment>
+    </unit>
+    <unit id="flexform.categoryConjunction.and">
+      <segment state="final">
+        <source>Show items with selected categories - Mode: AND</source>
+        <target>Mostra elementi con almeno una delle categorie selezionate (e)</target>
+      </segment>
+    </unit>
+    <unit id="flexform.categoryConjunction.notor">
+      <segment state="final">
+        <source>Do NOT show items with selected categories - Mode: NOT OR</source>
+        <target>Non mostrare gli elementi con le categorie selezionate (non o)</target>
+      </segment>
+    </unit>
+    <unit id="flexform.categoryConjunction.notand">
+      <segment state="final">
+        <source>Do NOT show items with selected categories - Mode: NOT AND</source>
+        <target>Non mostrare gli elementi con le categorie selezionate (non e)</target>
+      </segment>
+    </unit>
+    <unit id="flexform.category.label">
+      <segment state="final">
+        <source>Categories</source>
+        <target>Categorie</target>
+      </segment>
+    </unit>
+    <unit id="flexform.category.description">
+      <segment state="final">
+        <source>Select one or more categories to constrain the result.</source>
+        <target>Seleziona una o più categorie per vincolare il risultato.</target>
+      </segment>
+    </unit>
+    <unit id="tca.paletteTitle.time">
+      <segment state="final">
+        <source>Operation times</source>
+        <target>Tempo di esecuzione</target>
+      </segment>
+    </unit>
+    <unit id="tca.paletteTitle.coordinates">
+      <segment state="final">
+        <source>Coordinates</source>
+        <target>Coordinate</target>
+      </segment>
+    </unit>
+    <unit id="tca.paletteTitle.media">
+      <segment state="final">
+        <source>Operation media</source>
+        <target>Operazione multimediali</target>
+      </segment>
+    </unit>
+    <unit id="tca.paletteTitleResources.media">
+      <segment state="final">
+        <source>Resource media</source>
+        <target>Utensile multimediali</target>
+      </segment>
+    </unit>
+    <unit id="tca.paletteTitleVehicles.media">
+      <segment state="final">
+        <source>Vehicle media</source>
+        <target>Veicolo multimediali</target>
+      </segment>
+    </unit>
+    <unit id="tca.paletteTitle.meta">
+      <segment state="final">
+        <source>Meta data</source>
+        <target>Metadati</target>
+      </segment>
+    </unit>
+    <unit id="tca.divTitle.relations">
+      <segment state="final">
+        <source>Relations</source>
+        <target>Relazioni</target>
+      </segment>
+    </unit>
+    <unit id="tca.divTitle.map">
+      <segment state="final">
+        <source>Map data</source>
+        <target>Dati mappa</target>
+      </segment>
+    </unit>
+    <unit id="tca.divTitle.media">
+      <segment state="final">
+        <source>Media</source>
+        <target>Media</target>
+      </segment>
+    </unit>
+    <unit id="tca.fieldLabel.category">
+      <segment state="final">
+        <source>Category</source>
+        <target>Categoria</target>
+      </segment>
+    </unit>
+    <unit id="tabs.categories">
+      <segment state="final">
+        <source>Categories</source>
+        <target>Categorie</target>
+      </segment>
+    </unit>
+    <unit id="tsc.subcategoryLabel.template">
+      <segment state="final">
+        <source>Resources (Template files, CSS, JS)</source>
+        <target>Risorse (file template, CSS, JS)</target>
+      </segment>
+    </unit>
+    <unit id="tsc.subcategoryLabel.media">
+      <segment state="final">
+        <source>Settings for media</source>
+        <target>Impostazioni per i media</target>
+      </segment>
+    </unit>
+    <unit id="tsc.subcategoryLabel.pids">
+      <segment state="final">
+        <source>Pids for views and storage</source>
+        <target>Pids per visualizzazioni e archiviazione</target>
+      </segment>
+    </unit>
+    <unit id="tsc.subcategoryLabel.paginate">
+      <segment state="final">
+        <source>Settings for paginate</source>
+        <target>Impostazioni di paginazione</target>
+      </segment>
+    </unit>
+    <unit id="tsc.subcategoryLabel.list">
+      <segment state="final">
+        <source>Settings for list view</source>
+        <target>Impostazioni per la visto elenco</target>
+      </segment>
+    </unit>
+    <unit id="tsc.templateRootPath">
+      <segment state="final">
+        <source>Templates:Path to template root (FE)</source>
+        <target>Templates: Percorso alla radice del template (FE)</target>
+      </segment>
+    </unit>
+    <unit id="tsc.partialRootPath">
+      <segment state="final">
+        <source>Partials:Path to template partials (FE)</source>
+        <target>Partials: Percorso alla radice del parziali (FE)</target>
+      </segment>
+    </unit>
+    <unit id="tsc.layoutRootPath">
+      <segment state="final">
+        <source>Layouts:Path to template layouts (FE)</source>
+        <target>Layout: Percorso alla radice del layout (FE)</target>
+      </segment>
+    </unit>
+    <unit id="tsc.css">
+      <segment state="final">
+        <source>Default CSS:Default CSS file, change path to use your own CSS (FE)</source>
+        <target>Predefinita CSS:File CSS predefinito, cambia il percorso per utilizzare il tuo CSS (FE)</target>
+      </segment>
+    </unit>
+    <unit id="tsc.storagePid">
+      <segment state="final">
+        <source>Storage Pid:Default storage PID for all data of operations</source>
+        <target>Pid di archiviazione: PID di archiviazione predefinito per tutti i dati delle operazioni</target>
+      </segment>
+    </unit>
+    <unit id="tsc.recursive">
+      <segment state="final">
+        <source>Recursive storage:Recursive for storage PID. Used for all data of operations</source>
+        <target>Archiviazione ricorsiva:Ricorsivo per PID di archiviazione. Utilizzato per tutti i dati delle operazioni</target>
+      </segment>
+    </unit>
+    <unit id="tsc.operationSinglePid">
+      <segment state="final">
+        <source>Operation single page:Page with operation plugin single view</source>
+        <target>Operazione singola pagina:Pagina con singola vista plugin operazione</target>
+      </segment>
+    </unit>
+    <unit id="tsc.vehicleSinglePid">
+      <segment state="final">
+        <source>Vehicle single page:Page with operation plugin and using vehicle single view</source>
+        <target>Pagina singola del veicolo:Pagina con plugin operazione e con vista singola del veicolo</target>
+      </segment>
+    </unit>
+    <unit id="tsc.resourceSinglePid">
+      <segment state="final">
+        <source>Resource single page:Page with operation plugin and using resource single view</source>
+        <target>Pagina singola delle utensile:Pagina con il plugin delle operazioni e utilizzando la vista singola delle utensile</target>
+      </segment>
+    </unit>
+    <unit id="tsc.hidePagination">
+      <segment state="final">
+        <source>Hide pagination:Hide the pagination in list view of operations</source>
+        <target>Nascondi paginazione:Nasconde la paginazione nella vista a elenco delle operazioni</target>
+      </segment>
+    </unit>
+    <unit id="tsc.hideFilter">
+      <segment state="final">
+        <source>Hide filter:Hide search form (filter) in list view of operations</source>
+        <target>Nascondi filtro:Nascondi il modulo di ricerca (filtro) nella vista elenco delle operazioni</target>
+      </segment>
+    </unit>
+    <unit id="tsc.lastYears">
+      <segment state="final">
+        <source>Last years:How many years back are showing in filter for years</source>
+        <target>Gli anni scorsi:Quanti anni fa stanno mostrando in filtro per anni</target>
+      </segment>
+    </unit>
+    <unit id="tsc.listMediaWidth">
+      <segment state="final">
+        <source>Max media width list:Max media width in list view of operations (add "c" for cropping)</source>
+        <target>Massima larghezza media list:Massima larghezza media vista elenco per operazioni</target>
+      </segment>
+    </unit>
+    <unit id="tsc.listMediaHeight">
+      <segment state="final">
+        <source>Max media height list:Max media width in list view of operations</source>
+        <target>Massima altezza media list:Massima altezza media viso elenco delle operazioni</target>
+      </segment>
+    </unit>
+    <unit id="tsc.singleMediaWidth">
+      <segment state="final">
+        <source>Max media width list:Max media width in single view, also for vehicles and resources (add "c" for cropping)</source>
+        <target>Massima larghezza media singola:Massima larghezza media singola vista, per operazione, veicolo i utensili</target>
+      </segment>
+    </unit>
+    <unit id="tsc.singleMediaHeight">
+      <segment state="final">
+        <source>Max media height list:Max media width in single view, also for vehicles and resources</source>
+        <target>Massima altezza media singola:Massima altezza media singola vista, per operazione, veicolo i utensili</target>
+      </segment>
+    </unit>
+    <unit id="tsc.increaseImage">
+      <segment state="final">
+        <source>Lightbox for images:Render images in single view with a wrapped link to increase image (e.g. with lightbox plugin)</source>
+        <target>Lightbox per le immagini:Render le immagini in una singola vista con un link a capo per aumentare l'immagine (ad esempio con il plugin lightbox)</target>
+      </segment>
+    </unit>
+    <unit id="tsc.showMediaInList">
+      <segment state="final">
+        <source>First media in list:Show first media in listview</source>
+        <target>Primo media nella lista:Mostra i primi media nella lista</target>
+      </segment>
+    </unit>
+    <unit id="tsc.listMediaWidthVehicle">
+      <segment state="final">
+        <source>Media width vehicles:Media width in list view of vehicles</source>
+        <target>Larghezza media veicoli:Larghezza media nella visualizzazione elenco dei veicoli</target>
+      </segment>
+    </unit>
+    <unit id="tsc.listMediaHeightVehicle">
+      <segment state="final">
+        <source>Media height vehicles:Media height in list view of vehicles</source>
+        <target>Altezza media veicoli:Altezza media nella visualizzazione elenco dei veicoli</target>
+      </segment>
+    </unit>
+    <unit id="tsc.listMediaWidthResource">
+      <segment state="final">
+        <source>Media width resources:Media width in list view of resources</source>
+        <target>Larghezza media utensili:Larghezza media nella visualizzazione elenco delle utensili</target>
+      </segment>
+    </unit>
+    <unit id="tsc.listMediaHeightResource">
+      <segment state="final">
+        <source>Media height resources:Media height in list view of resources</source>
+        <target>Altezza media utensili:Altezza media nella visualizzazione elenco dei utensili</target>
+      </segment>
+    </unit>
+    <unit id="tsc.listVehiclesDefaultImagePath">
+      <segment state="final">
+        <source>Fallback image for vehicles list view:Image that will be shown in the list of vehicles, if no media is available.</source>
+        <target>Immagine di ripiego per la vista elenco veicoli:Immagine che verrà mostrata nella lista dei veicoli, se non è disponibile alcun supporto.</target>
+      </segment>
+    </unit>
+    <unit id="tsc.listResourcesDefaultImagePath">
+      <segment state="final">
+        <source>Fallback image for resources list view:Image that will be shown in the list of resources, if no media is available.</source>
+        <target>Immagine di ripiego per la vista elenco utensili:Immagine che verrà mostrata nell'elenco delle utensili, se non è disponibile alcun supporto.</target>
+      </segment>
+    </unit>
+    <unit id="tsc.itemsPerPage">
+      <segment state="final">
+        <source>Items per page:Items per page in listview</source>
+        <target>Elementi per pagina:Elementi per pagina nella vista elenco</target>
+      </segment>
+    </unit>
+    <unit id="tsc.limit">
+      <segment state="final">
+        <source>Limit:Limit the result in list view</source>
+        <target>Limita:Limita il risultato nella vista elenco</target>
+      </segment>
+    </unit>
+    <unit id="tsc.insertAbove">
+      <segment state="final">
+        <source>Pagination above:Show pagination above the list</source>
+        <target>Paginazione sopra:Mostra paginazione sopra la lista</target>
+      </segment>
+    </unit>
+    <unit id="tsc.insertBelow">
+      <segment state="final">
+        <source>Pagination below:Show pagination below the list</source>
+        <target>Paginazione sotto:Mostra paginazione sotto l'elenco</target>
+      </segment>
+    </unit>
+    <unit id="tsc.maxNumberOfLinks">
+      <segment state="final">
+        <source>maxNumberOfLinks</source>
+        <target>massimi quantità del link</target>
+      </segment>
+    </unit>
+  </file>
+</xliff>
