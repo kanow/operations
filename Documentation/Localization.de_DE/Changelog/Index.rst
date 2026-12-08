@@ -137,6 +137,13 @@ Alte Datei             Neue Datei        Übersetzungsdomäne
 `locallang_be.xlf`     `backend.xlf`     `operations.backend`
 =====================  ================  =======================
 
+Die alten Dateien `locallang.xlf`, `locallang_db.xlf` und `locallang_be.xlf`
+sind weiterhin im alten Format enthalten. TYPO3 14 verwendet sie nicht. Sie
+erhalten nur die Übersetzungen für operations 8.x: Der Übersetzungsserver von
+TYPO3 liefert ein Sprachpaket pro Extension für alle Versionen, und TYPO3 13
+und älter können die neuen XLIFF-2.0-Dateien nicht lesen. Die alten Dateien
+werden entfernt, sobald operations 8.x nicht mehr unterstützt wird.
+
 Eigene Verweise wie
 `LLL:EXT:operations/Resources/Private/Language/locallang.xlf:list.header`
 müssen auf `operations.messages:list.header` angepasst werden. Einträge in

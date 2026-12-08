@@ -113,7 +113,10 @@ final class CheckIntegrityXliff
         return $finder
             ->files()
             ->in(__DIR__ . '/../../' . self::pathToXliffFiles . '/')
-            ->name('*.xlf');
+            ->name('*.xlf')
+            // The old locallang*.xlf files stay unchanged for the language packs of operations 8.x
+            // (TYPO3 12/13). TYPO3 14 uses messages.xlf, db.xlf and backend.xlf instead.
+            ->notName('locallang*.xlf');
     }
 
     private function checkValidLabels(string $labelFile): array
@@ -288,17 +291,8 @@ final class CheckIntegrityXliff
             // XLIFF 2.0 has no deprecation syntax check yet.
         }
 
-        // Currently, "locallang.xlf" and "messages.xlf" inside
-        // the same directory are not working, as only one gets parsed.
-        $labelFileName = basename($labelFile);
-        $labelDirName = dirname($labelFile);
-        if ($labelFileName === 'messages.xlf') {
-            if (file_exists($labelDirName . '/locallang.xlf') && file_exists($labelDirName . '/messages.xlf')) {
-                $result['error'] = 'Cannot have message.xlf AND locallang.xlf files in ' . $labelDirName;
-                $result['errorcode'] = 'file.locallang+messages';
-                return $result;
-            }
-        }
+        // No check for "locallang.xlf" next to "messages.xlf": TYPO3 14 uses only messages.xlf then,
+        // which is intended here. The old locallang.xlf only serves the language packs of operations 8.x.
 
         return $result;
     }

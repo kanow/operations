@@ -182,7 +182,9 @@ final readonly class XliffNormalizer
         return $finder
             ->files()
             ->in($rootDir)
-            ->name('*.xlf');
+            ->name('*.xlf')
+            // The old locallang*.xlf files stay unchanged for the language packs of operations 8.x.
+            ->notName('locallang*.xlf');
     }
 
     /**

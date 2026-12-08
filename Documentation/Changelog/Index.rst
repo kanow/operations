@@ -130,6 +130,13 @@ Old file               New file          Translation domain
 `locallang_be.xlf`     `backend.xlf`     `operations.backend`
 =====================  ================  =======================
 
+The old files `locallang.xlf`, `locallang_db.xlf` and `locallang_be.xlf` are
+still included in their old format. TYPO3 14 does not use them. They only keep
+the translations for operations 8.x: the TYPO3 translation server ships one
+language pack per extension for all versions, and TYPO3 13 and older cannot
+read the new XLIFF 2.0 files. The old files will be removed once operations 8.x
+is no longer supported.
+
 Adjust your own references like
 `LLL:EXT:operations/Resources/Private/Language/locallang.xlf:list.header`
 to `operations.messages:list.header`. Entries in
