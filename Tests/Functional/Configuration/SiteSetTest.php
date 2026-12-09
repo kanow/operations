@@ -94,6 +94,18 @@ final class SiteSetTest extends FunctionalTestCase
     }
 
     #[Test]
+    public function allSettingsDefinitionsHaveALabelAndADescription(): void
+    {
+        $definitionsWithoutTexts = array_filter(
+            $this->getSettingsDefinitionsByKey(),
+            static fn(SettingDefinition $definition): bool => $definition->label === ''
+                || ($definition->description ?? '') === ''
+        );
+
+        self::assertSame([], array_keys($definitionsWithoutTexts));
+    }
+
+    #[Test]
     public function allSettingsDefinitionsUseDefinedCategories(): void
     {
         $categoryKeys = array_map(

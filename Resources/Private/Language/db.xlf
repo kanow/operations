@@ -448,152 +448,302 @@
     </unit>
     <unit id="tsc.templateRootPath">
       <segment>
-        <source>Templates:Path to template root (FE)</source>
+        <source>Template path</source>
+      </segment>
+    </unit>
+    <unit id="tsc.templateRootPath.description">
+      <segment>
+        <source>Path to your own Fluid templates. The templates of the extension are used for all files that are not found there.</source>
       </segment>
     </unit>
     <unit id="tsc.partialRootPath">
       <segment>
-        <source>Partials:Path to template partials (FE)</source>
+        <source>Partial path</source>
+      </segment>
+    </unit>
+    <unit id="tsc.partialRootPath.description">
+      <segment>
+        <source>Path to your own Fluid partials.</source>
       </segment>
     </unit>
     <unit id="tsc.layoutRootPath">
       <segment>
-        <source>Layouts:Path to template layouts (FE)</source>
+        <source>Layout path</source>
+      </segment>
+    </unit>
+    <unit id="tsc.layoutRootPath.description">
+      <segment>
+        <source>Path to your own Fluid layouts.</source>
       </segment>
     </unit>
     <unit id="tsc.css">
       <segment>
-        <source>Default CSS:Default CSS file, change path to use your own CSS (FE)</source>
+        <source>CSS file</source>
+      </segment>
+    </unit>
+    <unit id="tsc.css.description">
+      <segment>
+        <source>CSS file for the frontend output. Leave it empty to include no CSS of the extension.</source>
       </segment>
     </unit>
     <unit id="tsc.storagePid">
       <segment>
-        <source>Storage Pid:Default storage PID for all data of operations</source>
+        <source>Storage folder</source>
+      </segment>
+    </unit>
+    <unit id="tsc.storagePid.description">
+      <segment>
+        <source>Folder with the data of operations, vehicles, resources and more.</source>
       </segment>
     </unit>
     <unit id="tsc.recursive">
       <segment>
-        <source>Recursive storage:Recursive for storage PID. Used for all data of operations</source>
+        <source>Recursion level</source>
+      </segment>
+    </unit>
+    <unit id="tsc.recursive.description">
+      <segment>
+        <source>Levels of subfolders of the storage folder that are included.</source>
       </segment>
     </unit>
     <unit id="tsc.operationSinglePid">
       <segment>
-        <source>Operation single page:Page with operation plugin single view</source>
+        <source>Single view of operations</source>
+      </segment>
+    </unit>
+    <unit id="tsc.operationSinglePid.description">
+      <segment>
+        <source>Page with the plugin for the single view of operations.</source>
       </segment>
     </unit>
     <unit id="tsc.vehicleSinglePid">
       <segment>
-        <source>Vehicle single page:Page with operation plugin and using vehicle single view</source>
+        <source>Single view of vehicles</source>
+      </segment>
+    </unit>
+    <unit id="tsc.vehicleSinglePid.description">
+      <segment>
+        <source>Page with the plugin for the single view of vehicles.</source>
       </segment>
     </unit>
     <unit id="tsc.resourceSinglePid">
       <segment>
-        <source>Resource single page:Page with operation plugin and using resource single view</source>
+        <source>Single view of resources</source>
+      </segment>
+    </unit>
+    <unit id="tsc.resourceSinglePid.description">
+      <segment>
+        <source>Page with the plugin for the single view of resources.</source>
       </segment>
     </unit>
     <unit id="tsc.hidePagination">
       <segment>
-        <source>Hide pagination:Hide the pagination in list view of operations</source>
+        <source>Hide pagination</source>
+      </segment>
+    </unit>
+    <unit id="tsc.hidePagination.description">
+      <segment>
+        <source>Hide the pagination in the list view of operations.</source>
       </segment>
     </unit>
     <unit id="tsc.hideFilter">
       <segment>
-        <source>Hide filter:Hide search form (filter) in list view of operations</source>
+        <source>Hide filter</source>
+      </segment>
+    </unit>
+    <unit id="tsc.hideFilter.description">
+      <segment>
+        <source>Hide the filter form in the list view of operations.</source>
       </segment>
     </unit>
     <unit id="tsc.lastYears">
       <segment>
-        <source>Last years:How many years back are showing in filter for years</source>
+        <source>Number of years</source>
+      </segment>
+    </unit>
+    <unit id="tsc.lastYears.description">
+      <segment>
+        <source>Number of years in the year filter and in the statistics.</source>
       </segment>
     </unit>
     <unit id="tsc.listMediaWidth">
       <segment>
-        <source>Max media width list:Max media width in list view of operations (add "c" for cropping)</source>
+        <source>Image width in the list</source>
+      </segment>
+    </unit>
+    <unit id="tsc.listMediaWidth.description">
+      <segment>
+        <source>Image width in the list view of operations. Add "c" for cropping.</source>
       </segment>
     </unit>
     <unit id="tsc.listMediaHeight">
       <segment>
-        <source>Max media height list:Max media width in list view of operations</source>
+        <source>Image height in the list</source>
+      </segment>
+    </unit>
+    <unit id="tsc.listMediaHeight.description">
+      <segment>
+        <source>Image height in the list view of operations. Add "c" for cropping.</source>
       </segment>
     </unit>
     <unit id="tsc.singleMediaWidth">
       <segment>
-        <source>Max media width list:Max media width in single view, also for vehicles and resources (add "c" for cropping)</source>
+        <source>Image width in the single view</source>
+      </segment>
+    </unit>
+    <unit id="tsc.singleMediaWidth.description">
+      <segment>
+        <source>Image width in the single views of operations, vehicles and resources. Add "c" for cropping.</source>
       </segment>
     </unit>
     <unit id="tsc.singleMediaHeight">
       <segment>
-        <source>Max media height list:Max media width in single view, also for vehicles and resources</source>
+        <source>Image height in the single view</source>
+      </segment>
+    </unit>
+    <unit id="tsc.singleMediaHeight.description">
+      <segment>
+        <source>Image height in the single views of operations, vehicles and resources. Add "c" for cropping.</source>
       </segment>
     </unit>
     <unit id="tsc.increaseImage">
       <segment>
-        <source>Lightbox for images:Render images in single view with a wrapped link to increase image (e.g. with lightbox plugin)</source>
+        <source>Link to the large image</source>
+      </segment>
+    </unit>
+    <unit id="tsc.increaseImage.description">
+      <segment>
+        <source>Link the images in the single view to the large image, e.g. for a lightbox.</source>
       </segment>
     </unit>
     <unit id="tsc.showMediaInList">
       <segment>
-        <source>First media in list:Show first media in listview</source>
+        <source>Image in the list</source>
+      </segment>
+    </unit>
+    <unit id="tsc.showMediaInList.description">
+      <segment>
+        <source>Show the first image of an operation in the list view.</source>
       </segment>
     </unit>
     <unit id="tsc.listMediaWidthVehicle">
       <segment>
-        <source>Media width vehicles:Media width in list view of vehicles</source>
+        <source>Image width of vehicles</source>
+      </segment>
+    </unit>
+    <unit id="tsc.listMediaWidthVehicle.description">
+      <segment>
+        <source>Image width in the list view of vehicles.</source>
       </segment>
     </unit>
     <unit id="tsc.listMediaHeightVehicle">
       <segment>
-        <source>Media height vehicles:Media height in list view of vehicles</source>
+        <source>Image height of vehicles</source>
+      </segment>
+    </unit>
+    <unit id="tsc.listMediaHeightVehicle.description">
+      <segment>
+        <source>Image height in the list view of vehicles.</source>
       </segment>
     </unit>
     <unit id="tsc.listMediaWidthResource">
       <segment>
-        <source>Media width resources:Media width in list view of resources</source>
+        <source>Image width of resources</source>
+      </segment>
+    </unit>
+    <unit id="tsc.listMediaWidthResource.description">
+      <segment>
+        <source>Image width in the list view of resources.</source>
       </segment>
     </unit>
     <unit id="tsc.listMediaHeightResource">
       <segment>
-        <source>Media height resources:Media height in list view of resources</source>
+        <source>Image height of resources</source>
+      </segment>
+    </unit>
+    <unit id="tsc.listMediaHeightResource.description">
+      <segment>
+        <source>Image height in the list view of resources.</source>
       </segment>
     </unit>
     <unit id="tsc.listVehiclesDefaultImagePath">
       <segment>
-        <source>Fallback image for vehicles list view:Image that will be shown in the list of vehicles, if no media is available.</source>
+        <source>Default image of vehicles</source>
+      </segment>
+    </unit>
+    <unit id="tsc.listVehiclesDefaultImagePath.description">
+      <segment>
+        <source>Path to the image for vehicles without an image in the list view.</source>
       </segment>
     </unit>
     <unit id="tsc.listResourcesDefaultImagePath">
       <segment>
-        <source>Fallback image for resources list view:Image that will be shown in the list of resources, if no media is available.</source>
+        <source>Default image of resources</source>
+      </segment>
+    </unit>
+    <unit id="tsc.listResourcesDefaultImagePath.description">
+      <segment>
+        <source>Path to the image for resources without an image in the list view.</source>
       </segment>
     </unit>
     <unit id="tsc.itemsPerPage">
       <segment>
-        <source>Items per page:Items per page in listview</source>
+        <source>Items per page</source>
+      </segment>
+    </unit>
+    <unit id="tsc.itemsPerPage.description">
+      <segment>
+        <source>Number of operations per page in the list view.</source>
       </segment>
     </unit>
     <unit id="tsc.limit">
       <segment>
-        <source>Limit:Limit the result in list view</source>
+        <source>Limit</source>
+      </segment>
+    </unit>
+    <unit id="tsc.limit.description">
+      <segment>
+        <source>Maximum number of operations in the list view.</source>
       </segment>
     </unit>
     <unit id="tsc.rootCategory">
       <segment>
-        <source>Root category:Uid of the root category for the category tree of the operations extension. These categories are used for the category output in the Fluid templates.</source>
+        <source>Root category</source>
+      </segment>
+    </unit>
+    <unit id="tsc.rootCategory.description">
+      <segment>
+        <source>Uid of the root category of operations. Its subcategories are shown in the category filter and in the category tree of the backend.</source>
       </segment>
     </unit>
     <unit id="tsc.insertAbove">
       <segment>
-        <source>Pagination above:Show pagination above the list</source>
+        <source>Pagination above</source>
+      </segment>
+    </unit>
+    <unit id="tsc.insertAbove.description">
+      <segment>
+        <source>Show the pagination above the list.</source>
       </segment>
     </unit>
     <unit id="tsc.insertBelow">
       <segment>
-        <source>Pagination below:Show pagination below the list</source>
+        <source>Pagination below</source>
+      </segment>
+    </unit>
+    <unit id="tsc.insertBelow.description">
+      <segment>
+        <source>Show the pagination below the list.</source>
       </segment>
     </unit>
     <unit id="tsc.maxNumberOfLinks">
       <segment>
-        <source>maxNumberOfLinks</source>
+        <source>Maximum number of page links</source>
+      </segment>
+    </unit>
+    <unit id="tsc.maxNumberOfLinks.description">
+      <segment>
+        <source>Maximum number of page links in the pagination.</source>
       </segment>
     </unit>
   </file>
