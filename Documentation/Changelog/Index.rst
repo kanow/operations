@@ -184,15 +184,24 @@ automatically. The command `extension:setup` does not report this error, so
 the columns can stay unchanged unnoticed.
 
 Run the upgrade wizard "Operations: Prepare the file fields for the database
-update" **before** the database update, see :ref:`Update <update>`. It sets the values of these columns
+update" **before** the database update. It sets the values of these columns
 to the number of file references of the record. On PostgreSQL, it also
 changes the column type. If the database update was already done and failed
 for these columns, run the wizard and then the database update again.
 
+On the command line, the update looks like this:
+
 .. code-block:: bash
 
+   composer update kanow/operations --with-all-dependencies
    vendor/bin/typo3 upgrade:run operations_fileFieldCounter
    vendor/bin/typo3 extension:setup
+   vendor/bin/typo3 upgrade:run
+   vendor/bin/typo3 cache:flush
+
+In the backend, you find the upgrade wizard in the module
+:guilabel:`System > Upgrade` in "Upgrade Wizard". Run it before "Analyze
+Database Structure" in the module :guilabel:`System > Maintenance`.
 
 8.2.2
 =====

@@ -195,17 +195,25 @@ nicht automatisch umwandeln kann. Der Befehl `extension:setup` meldet diesen
 Fehler nicht, die Spalten können also unbemerkt unverändert bleiben.
 
 Der Upgrade Wizard „Operations: Prepare the file fields for the database
-update“ muss deshalb **vor** dem Datenbank-Update ausgeführt werden, siehe
-:ref:`Update <update>`. Er setzt
+update“ muss deshalb **vor** dem Datenbank-Update ausgeführt werden. Er setzt
 die Werte dieser Spalten auf die Anzahl der Dateireferenzen des Datensatzes.
 Unter PostgreSQL ändert er außerdem den Spaltentyp. Wenn das Datenbank-Update
 schon gelaufen und für diese Spalten fehlgeschlagen ist, den Wizard ausführen
 und danach das Datenbank-Update noch einmal.
 
+Auf der Kommandozeile sieht das Update so aus:
+
 .. code-block:: bash
 
+   composer update kanow/operations --with-all-dependencies
    vendor/bin/typo3 upgrade:run operations_fileFieldCounter
    vendor/bin/typo3 extension:setup
+   vendor/bin/typo3 upgrade:run
+   vendor/bin/typo3 cache:flush
+
+Im Backend findet ihr den Upgrade Wizard im Modul :guilabel:`System > Upgrade`
+unter „Upgrade Wizard“. Führt ihn vor „Analyze Database Structure“ im Modul
+:guilabel:`System > Maintenance` aus.
 
 8.2.2
 =====
