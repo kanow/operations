@@ -55,6 +55,24 @@ final class IconTest extends FunctionalTestCase
     }
 
     #[Test]
+    public function folderForOperationsDataHasARegisteredIcon(): void
+    {
+        $matchingItems = array_values(array_filter(
+            self::getTcaArray('pages/columns/module/config/items'),
+            static fn(mixed $item): bool => is_array($item) && ($item['value'] ?? null) === 'operations'
+        ));
+        self::assertCount(1, $matchingItems);
+
+        $iconRegistry = $this->get(IconRegistry::class);
+        $itemIcon = $matchingItems[0]['icon'] ?? null;
+        self::assertIsString($itemIcon);
+        self::assertTrue($iconRegistry->isRegistered($itemIcon), 'Icon "' . $itemIcon . '" is not registered.');
+
+        $pageTreeIcon = self::getTcaValue('pages/ctrl/typeicon_classes/contains-operations');
+        self::assertSame($itemIcon, $pageTreeIcon);
+    }
+
+    #[Test]
     #[DataProvider('contentTypeDataProvider')]
     public function contentTypeIconIsRegistered(string $contentType): void
     {

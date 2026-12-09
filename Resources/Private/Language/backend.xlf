@@ -81,5 +81,10 @@
         <source>Slug behaviour for path_segment fields</source>
       </segment>
     </unit>
+    <unit id="pages.module.operations">
+      <segment>
+        <source>Operations data</source>
+      </segment>
+    </unit>
   </file>
 </xliff>

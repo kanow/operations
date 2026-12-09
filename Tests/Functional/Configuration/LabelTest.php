@@ -121,6 +121,20 @@ final class LabelTest extends FunctionalTestCase
     }
 
     #[Test]
+    public function labelOfFolderForOperationsDataCanBeResolved(): void
+    {
+        $labels = array_values(array_map(
+            static fn(array $item): string => (string)($item['label'] ?? ''),
+            array_filter(
+                self::getTcaArray('pages/columns/module/config/items'),
+                static fn(mixed $item): bool => is_array($item) && ($item['value'] ?? null) === 'operations'
+            )
+        ));
+
+        self::assertSame([], $this->findUnresolvableLabels($labels));
+    }
+
+    #[Test]
     public function allLabelsInFlexFormsCanBeResolved(): void
     {
         $files = $this->globFiles('Configuration/FlexForms/*.xml');

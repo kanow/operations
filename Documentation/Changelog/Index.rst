@@ -46,6 +46,13 @@ configuration, e.g. ``EXT:fire_department/Configuration/Yaml/Routes/Operations.y
 otherwise its routes are added a second time. See
 :ref:`Speaking URLs <speakingUrl>`.
 
+Icon for the folder with the data of operations
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+The field "Contains Plugin" of a folder now offers "Operations data". The
+page tree shows such a folder with a red folder icon. See
+:ref:`Suggested page tree <pagetree>`.
+
 Security
 ^^^^^^^^
 

@@ -48,6 +48,13 @@ eurer Site-Konfiguration, z. B.
 werden dessen Routen ein zweites Mal angehängt. Siehe
 :ref:`Lesbare URLs <speakingUrl>`.
 
+Icon für den Ordner mit den Einsatzdaten
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Das Feld „Enthält Plug-In“ eines Ordners bietet jetzt
+„Operations data“ an. Der Seitenbaum zeigt einen solchen Ordner mit einem
+roten Ordner-Icon an. Siehe :ref:`Empfohlener Seitenbaum <pagetree>`.
+
 Sicherheit
 ^^^^^^^^^^
 

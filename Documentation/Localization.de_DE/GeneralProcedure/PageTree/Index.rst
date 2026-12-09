@@ -30,6 +30,12 @@ Das macht es unnötig kompliziert.
    :alt: Beispiel Seitenbaum für eine Feuerwehr Webseite mit Einsätzen
    :class: with-shadow
 
+.. tip::
+
+   Wählt im SysOrdner im Feld „Enthält Plug-In“ den
+   Eintrag „Operations data“ aus (Seiteneigenschaften, Reiter „Verhalten“).
+   Der Seitenbaum zeigt den Ordner dann mit einem roten Ordner-Icon an.
+
 .. note::
 
    Die Seiten für die Einzelansichten sollten nicht im Menü zu sehen sein.

@@ -26,6 +26,12 @@ the uids of these pages for the configuration.
    :alt: Example page tree for a firefighter website with operations
    :class: with-shadow
 
+.. tip::
+
+   Select "Operations data" in the field "Contains Plugin" of the sysfolder
+   (page properties, tab "Behavior"). The page tree then shows the folder
+   with a red folder icon.
+
 .. note::
 
    The pages for the single views should be hidden in menu. You can set this

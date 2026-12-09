@@ -12,6 +12,10 @@ return [
         'provider' => SvgIconProvider::class,
         'source' => $defaultPath . 'tx_operations_operation.svg',
     ],
+    'apps-pagetree-folder-contains-operations' => [
+        'provider' => SvgIconProvider::class,
+        'source' => $defaultPath . 'apps-pagetree-folder-contains-operations.svg',
+    ],
     'ext-operations-operation' => [
         'provider' => SvgIconProvider::class,
         'source' => $defaultPath . 'tx_operations_operation.svg',
