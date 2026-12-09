@@ -68,6 +68,28 @@ final class OperationControllerTest extends FunctionalTestCase
         self::assertSame([], $method->invoke($this->subject, ''));
     }
 
+    #[Test]
+    public function getItemsPerPageReturnsSettingOfThePlugin(): void
+    {
+        $reflection = new \ReflectionClass($this->subject);
+        $settingsProperty = $reflection->getProperty('settings');
+        $settingsProperty->setValue($this->subject, ['itemsPerPage' => '5', 'paginate' => ['itemsPerPage' => 10]]);
+        $method = $reflection->getMethod('getItemsPerPage');
+
+        self::assertSame(5, $method->invoke($this->subject));
+    }
+
+    #[Test]
+    public function getItemsPerPageReturnsTenForEmptySetting(): void
+    {
+        $reflection = new \ReflectionClass($this->subject);
+        $settingsProperty = $reflection->getProperty('settings');
+        $settingsProperty->setValue($this->subject, ['itemsPerPage' => '']);
+        $method = $reflection->getMethod('getItemsPerPage');
+
+        self::assertSame(10, $method->invoke($this->subject));
+    }
+
     public function tearDown(): void
     {
         parent::tearDown();

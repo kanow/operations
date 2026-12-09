@@ -51,11 +51,6 @@ parameters:
 			path: ../../Classes/Controller/OperationController.php
 
 		-
-			message: "#^Short ternary operator is not allowed\\. Use null coalesce operator if applicable or consider using long ternary\\.$#"
-			count: 1
-			path: ../../Classes/Controller/OperationController.php
-
-		-
 			message: "#^Class cognitive complexity is 43, keep it under 10$#"
 			count: 1
 			path: ../../Classes/Domain/Repository/OperationRepository.php
