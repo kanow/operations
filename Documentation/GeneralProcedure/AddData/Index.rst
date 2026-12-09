@@ -33,7 +33,7 @@ You should start with data for the relations. Types, vehicles, resources and ass
 
       Without the translated sysfolder you can't translate the operation data!
 
-2. Click on the :guilabel:`"+"` button in the docheader to create new data.
+2. Click on the button :guilabel:`Create new record` in the docheader to create new data.
 
    .. image:: /Images/Backend/button-createnew.png
       :alt: Button to create new data

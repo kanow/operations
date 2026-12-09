@@ -29,7 +29,7 @@ the uids of these pages for the configuration.
 .. note::
 
    The pages for the single views should be hidden in menu. You can set this
-   in the page properties: disable the switch "Page enabled in menus".
+   in the page properties, tab "Access": disable the switch "Page enabled in menus".
 
 
 .. image:: /Images/Backend/disable-pageinmenu.png

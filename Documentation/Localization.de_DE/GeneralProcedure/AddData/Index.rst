@@ -34,7 +34,7 @@ da diese bei den Einsätzen später benötigt werden.
 
       Ohne übersetzten SysOrdner könnt ihr die Einsatzdaten nicht übersetzen!
 
-2. Klickt auf das :guilabel:`"+"` Icon oben am Rand um einen neuen Datensatz anzulegen.
+2. Klickt oben auf den Button :guilabel:`Neuen Datensatz erstellen`, um einen neuen Datensatz anzulegen.
 
    .. image:: /Images/Backend/button-createnew.png
       :alt: Button zum Anlegen für neue Datensätze

@@ -33,7 +33,8 @@ Das macht es unnötig kompliziert.
 .. note::
 
    Die Seiten für die Einzelansichten sollten nicht im Menü zu sehen sein.
-   Das könnt ihr mit der Einstellung "Seite in Menüs aktiviert" steuern.
+   Das könnt ihr in den Seiteneigenschaften im Reiter „Zugriff“ mit dem Schalter
+   „Page enabled in menus“ (Seite in Menüs aktiviert) steuern.
 
 
 .. image:: /Images/Backend/disable-pageinmenu.png
