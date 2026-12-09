@@ -122,6 +122,19 @@ final class SiteSetTest extends FunctionalTestCase
     }
 
     #[Test]
+    public function siteUsingTheSetGetsTheRouteEnhancerOfTheSet(): void
+    {
+        $configuration = $this->get(SiteFinder::class)->getSiteByRootPageId(1)->getConfiguration();
+        $routeEnhancer = $configuration['routeEnhancers']['OperationsPlugin'] ?? null;
+
+        self::assertIsArray($routeEnhancer);
+        self::assertSame('Extbase', $routeEnhancer['type']);
+        self::assertSame('tx_operations_pi1', $routeEnhancer['namespace']);
+        self::assertIsArray($routeEnhancer['routes'] ?? null);
+        self::assertCount(4, $routeEnhancer['routes']);
+    }
+
+    #[Test]
     public function siteUsingTheSetProvidesDefaultSettings(): void
     {
         $settings = $this->get(SiteFinder::class)->getSiteByRootPageId(1)->getSettings();

@@ -306,7 +306,8 @@ final class OperationControllerTest extends FunctionalTestCase
         self::assertStringContainsString('Operation 12', $html);
         self::assertStringContainsString('Operation 03', $html);
         self::assertStringNotContainsString('Operation 02', $html);
-        self::assertStringContainsString('tx_operations_pi1%5BcurrentPage%5D=2', $html);
+        // Speaking URL of the route enhancer of the site set
+        self::assertStringContainsString('href="/page-2"', $html);
     }
 
     #[Test]

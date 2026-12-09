@@ -7,113 +7,82 @@
 
 .. _speakingUrl:
 
+=============
+Speaking URLs
+=============
 
-=======================================
-Sample RouteEnhancer for speaking url's
-=======================================
+The site set **Operations** (`kanow/operations`) contains a
+:ref:`route enhancer <t3coreapi:routing-advanced-routing-configuration>` for
+speaking URLs. It is active in every site that uses the site set, see
+:ref:`Site set and settings <site-set>`. You do not need to add anything to
+your site configuration.
 
+The route enhancer creates URLs like these:
 
-Usage in your Site Configuration
-================================
+.. code-block:: text
 
-Url routing for TYPO3 Extensions are explained more detailed here
-:ref:`Advanced routing configuration <t3coreapi:routing-advanced-routing-configuration>`.
-That's also needed to to use nice url's for single views of operations, vehicles, resources and the pages in list with
-pagination.
+   /operations/page-2
+   /operations/operation/kitchen-fire
+   /vehicles/vehicle/turntable-ladder
+   /resources/resource/fire-hose
 
-More information about Routing: :ref:`Speaking Urls <t3coreapi:routing-introduction>`
+The page number of the list uses `page` as prefix, in German sites (locale
+`de_DE`) `seite`. The single views use the field "URL segment" of the records.
 
-You don't know about the Site Configuration? Read here: :ref:`Sitehandling <t3coreapi:sitehandling-basics>`
+The route enhancer is defined in the file
+``Configuration/Sets/Operations/route-enhancers.yaml`` of the extension.
 
-Here is an example RouteEnhancer configuration that I'm using in my develop environment.
+More information about routing in TYPO3:
+:ref:`Routing <t3coreapi:routing-introduction>`.
 
+Change the route enhancer
+=========================
 
-.. highlight:: yaml
+Your site configuration overrides the route enhancer of the site set. Use the
+same key `OperationsPlugin`, e.g. to limit the route enhancer to the pages
+with the plugins of `operations`:
 
-::
+.. code-block:: yaml
+   :caption: config/sites/<identifier>/config.yaml
 
-      routeEnhancers:
-        OperationsPlugin:
-          # set "limitToPages" for route enhancer directly in your site config
-          type: Extbase
-          namespace: tx_operations_pi1
-          routes:
-            -
-              routePath: '/{localized_page}-{page}'
-              _controller: 'Operation::list'
-              _arguments:
-                page: currentPage
-            -
-              routePath: '/{operation_title}'
-              _controller: 'Operation::show'
-              _arguments:
-                operation_title: operation
-            -
-              routePath: '/{vehicle_title}'
-              _controller: 'Vehicle::show'
-              _arguments:
-                vehicle_title: vehicle
-            -
-              routePath: '/{resource_title}'
-              _controller: 'Resource::show'
-              _arguments:
-                resource_title: resource
+   routeEnhancers:
+     OperationsPlugin:
+       limitToPages: [5, 7, 9]
 
-          defaultController: 'Operation::list'
-          defaults:
-            page: '1'
-          requirements:
-            page: \d+
-          aspects:
-            page:
-              type: StaticRangeMapper
-              start: '1'
-              end: '200'
-            operation_title:
-              type: PersistedAliasMapper
-              tableName: tx_operations_domain_model_operation
-              routeFieldName: path_segment
-            vehicle_title:
-              type: PersistedAliasMapper
-              tableName: tx_operations_domain_model_vehicle
-              routeFieldName: path_segment
-            resource_title:
-              type: PersistedAliasMapper
-              tableName: tx_operations_domain_model_resource
-              routeFieldName: path_segment
-            localized_page:
-              type: LocaleModifier
-              default: 'page'
-              localeMap:
-                - locale: 'de_DE.*'
-                  value: 'seite'
+Values of the site configuration replace the values of the site set. Lists,
+e.g. :yaml:`routes` or :yaml:`localeMap`, are appended to the lists of the
+site set. To add the prefix for another language, add an entry to
+:yaml:`localeMap`:
 
+.. code-block:: yaml
+   :caption: config/sites/<identifier>/config.yaml
 
-This example is included in TYPO3 Extension `fire_department <https://extensions.typo3.org/extension/fire_department>`_
-in folder: ``Configuration/Yaml/Routes/Operations.yaml``.
-Use an :yaml:`@import` statement in your site config and set :yaml:`limitToPages`:
+   routeEnhancers:
+     OperationsPlugin:
+       aspects:
+         localized_page:
+           localeMap:
+             - locale: 'fr_FR.*'
+               value: 'page'
 
-.. highlight:: yaml
+.. note::
 
-::
-
-      imports:
-        - { resource: "EXT:fire_department/Configuration/Yaml/Routes/Operations.yaml" }
-      routeEnhancers:
-        OperationsPlugin:
-          namespace: tx_operations_pi1
-          limitToPages: [5,7,9]
+   If your site configuration still imports a route enhancer for `operations`
+   with the key `OperationsPlugin`, e.g. the file
+   ``Configuration/Yaml/Routes/Operations.yaml`` of the site package
+   `fire_department`, remove the import. Otherwise its routes are added a
+   second time.
 
 .. note::
 
    All content elements of `operations` use the parameter namespace
-   `tx_operations_pi1`. Therefore the route enhancer needs
-   :yaml:`namespace: tx_operations_pi1`. With :yaml:`extension` and
-   :yaml:`plugin` instead, the namespace would be wrong and the routes would not
-   be used. If the imported file still contains :yaml:`plugin: List`, set
-   :yaml:`namespace` in your site config as shown above.
+   `tx_operations_pi1`. Therefore the route enhancer uses
+   :yaml:`namespace: tx_operations_pi1`.
 
-.. tip::
+Without site set
+================
 
-   Copy that file to your Site Package and use the import for those file if you don't want using the default
-   configuration.
+If you include the static TypoScript instead of the site set, the route
+enhancer is not active. Copy the content of
+``Configuration/Sets/Operations/route-enhancers.yaml`` to the
+:yaml:`routeEnhancers` of your site configuration.

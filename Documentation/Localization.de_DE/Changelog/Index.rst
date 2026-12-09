@@ -37,6 +37,17 @@ Das neue Site Set „Operations: styles for theme Camino“
 das zum TYPO3-Standard-Theme Camino passt. Siehe
 :ref:`Styles für das Theme Camino <site-set-camino>`.
 
+Route Enhancer im Site Set
+^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Das Site Set „Operations“ enthält jetzt den Route Enhancer für lesbare URLs
+der Blätternavigation und der Einzelansichten. Entfernt einen importierten
+Route Enhancer für `operations` mit dem Schlüssel `OperationsPlugin` aus
+eurer Site-Konfiguration, z. B.
+``EXT:fire_department/Configuration/Yaml/Routes/Operations.yaml``, sonst
+werden dessen Routen ein zweites Mal angehängt. Siehe
+:ref:`Lesbare URLs <speakingUrl>`.
+
 Sicherheit
 ^^^^^^^^^^
 

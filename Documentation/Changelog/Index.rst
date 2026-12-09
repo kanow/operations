@@ -36,6 +36,16 @@ The new site set "Operations: styles for theme Camino"
 fits the TYPO3 default theme Camino. See
 :ref:`Styles for the theme Camino <site-set-camino>`.
 
+Route enhancer in the site set
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+The site set "Operations" now contains the route enhancer for speaking URLs
+of the list pagination and the single views. Remove an imported route
+enhancer for `operations` with the key `OperationsPlugin` from your site
+configuration, e.g. ``EXT:fire_department/Configuration/Yaml/Routes/Operations.yaml``,
+otherwise its routes are added a second time. See
+:ref:`Speaking URLs <speakingUrl>`.
+
 Security
 ^^^^^^^^
 

@@ -7,117 +7,84 @@
 
 .. _speakingUrl:
 
+=============
+Lesbare URLs
+=============
 
-========================================
-Beispiel RouteEnhancer für lesbare Url's
-========================================
+Das Site Set **Operations** (`kanow/operations`) enthält einen
+:ref:`Route Enhancer <t3coreapi:routing-advanced-routing-configuration>` für
+lesbare URLs. Er ist in jeder Site aktiv, die das Site Set verwendet, siehe
+:ref:`Site Set und Einstellungen <site-set>`. In eurer Site-Konfiguration
+müsst ihr nichts ergänzen.
 
+Der Route Enhancer erzeugt URLs wie diese:
 
-Definition für eure Site Configuration
-======================================
+.. code-block:: text
 
-Schöne und lesbare Url's werden in TYPO3 mit Hilfe von sogenannten "Route Enhancern" konfiguriert. Eine Beschreibung
-dieser Funktionalität findet ihr hier:
-:ref:`Advanced routing configuration <t3coreapi:routing-advanced-routing-configuration>`.
+   /einsaetze/seite-2
+   /einsaetze/einsatz/kuechenbrand
+   /fahrzeuge/fahrzeug/drehleiter
+   /hilfsmittel/hilfsmittel/feuerloeschschlauch
 
-Mehr Information zum Url Routing von TYPO3: :ref:`Speaking Urls <t3coreapi:routing-introduction>`
+Die Seitenzahl der Liste bekommt in deutschen Sites (Locale `de_DE`) das
+Präfix `seite`, sonst `page`. Die Einzelansichten verwenden das Feld
+„URL-Segment“ der Datensätze.
 
-Information zur Nutzung der Site Configuration in TYPO3: :ref:`Sitehandling <t3coreapi:sitehandling-basics>`
+Der Route Enhancer ist in der Datei
+``Configuration/Sets/Operations/route-enhancers.yaml`` der Extension
+definiert.
 
-Damit werden auch die schönen/lesbaren Url's für die Einzelansichten der Einsätze, Fahrzeuge und Hilfsmittel gebaut.
-Diese Konfiguration muss dazu in eurer "Site Configuration" eingefügt werden.
+Mehr Informationen zum Routing in TYPO3:
+:ref:`Routing <t3coreapi:routing-introduction>`.
 
-Nachfolgend findet ihr ein Beispiel für eine solche Konfiguration, wie ich sie in meiner Testumgebung einsetze.
-Damit bekommt ihr lesbare Url's für die Einzelansichten, sowie die Seiten/Blätternavigation bei längeren Listen.
+Route Enhancer anpassen
+=======================
 
-.. highlight:: yaml
+Eure Site-Konfiguration überschreibt den Route Enhancer des Site Sets.
+Verwendet dafür denselben Schlüssel `OperationsPlugin`, z. B. um den Route
+Enhancer auf die Seiten mit den Plugins von `operations` zu beschränken:
 
-::
+.. code-block:: yaml
+   :caption: config/sites/<identifier>/config.yaml
 
-      routeEnhancers:
-        OperationsPlugin:
-          # set `limitToPages:` for route enhancer directly in your site config
-          type: Extbase
-          namespace: tx_operations_pi1
-          routes:
-            -
-              routePath: '/{localized_page}-{page}'
-              _controller: 'Operation::list'
-              _arguments:
-                page: currentPage
-            -
-              routePath: '/{operation_title}'
-              _controller: 'Operation::show'
-              _arguments:
-                operation_title: operation
-            -
-              routePath: '/{vehicle_title}'
-              _controller: 'Vehicle::show'
-              _arguments:
-                vehicle_title: vehicle
-            -
-              routePath: '/{resource_title}'
-              _controller: 'Resource::show'
-              _arguments:
-                resource_title: resource
+   routeEnhancers:
+     OperationsPlugin:
+       limitToPages: [5, 7, 9]
 
-          defaultController: 'Operation::list'
-          defaults:
-            page: '1'
-          requirements:
-            page: \d+
-          aspects:
-            page:
-              type: StaticRangeMapper
-              start: '1'
-              end: '200'
-            operation_title:
-              type: PersistedAliasMapper
-              tableName: tx_operations_domain_model_operation
-              routeFieldName: path_segment
-            vehicle_title:
-              type: PersistedAliasMapper
-              tableName: tx_operations_domain_model_vehicle
-              routeFieldName: path_segment
-            resource_title:
-              type: PersistedAliasMapper
-              tableName: tx_operations_domain_model_resource
-              routeFieldName: path_segment
-            localized_page:
-              type: LocaleModifier
-              default: 'page'
-              localeMap:
-                - locale: 'de_DE.*'
-                  value: 'seite'
+Werte aus der Site-Konfiguration ersetzen die Werte des Site Sets. Listen,
+z. B. :yaml:`routes` oder :yaml:`localeMap`, werden an die Listen des Site
+Sets angehängt. Für das Präfix einer weiteren Sprache ergänzt ihr einen
+Eintrag in :yaml:`localeMap`:
 
+.. code-block:: yaml
+   :caption: config/sites/<identifier>/config.yaml
 
-Dieses Beispiel findet ihr auch in der TYPO3 Extension `fire_department <https://extensions.typo3.org/extension/fire_department>`_
-im Ordner: ``Configuration/Yaml/Routes/Operations.yaml``.
-Das könnt ihr dann einfach mit einem :yaml:`@import` in eure "Site Configuration" einbauen und dann noch die Einstellung
-für :yaml:`limitToPages` setzen.
-
-.. highlight:: yaml
-
-::
-
-      imports:
-        - { resource: "EXT:fire_department/Configuration/Yaml/Routes/Operations.yaml" }
-      routeEnhancers:
-        OperationsPlugin:
-          namespace: tx_operations_pi1
-          limitToPages: [5,7,9]
+   routeEnhancers:
+     OperationsPlugin:
+       aspects:
+         localized_page:
+           localeMap:
+             - locale: 'fr_FR.*'
+               value: 'page'
 
 .. note::
 
-   Alle Inhaltselemente von `operations` nutzen den Parameter-Namespace
-   `tx_operations_pi1`. Deshalb braucht der Route Enhancer
-   :yaml:`namespace: tx_operations_pi1`. Mit :yaml:`extension` und
-   :yaml:`plugin` stattdessen wäre der Namespace falsch und die Routen würden
-   nicht greifen. Wenn die importierte Datei noch :yaml:`plugin: List`
-   enthält, setzt :yaml:`namespace` wie oben gezeigt in eurer Site-Konfiguration.
+   Wenn eure Site-Konfiguration noch einen Route Enhancer für `operations`
+   mit dem Schlüssel `OperationsPlugin` importiert, z. B. die Datei
+   ``Configuration/Yaml/Routes/Operations.yaml`` des Site Packages
+   `fire_department`, entfernt den Import. Sonst werden dessen Routen ein
+   zweites Mal angehängt.
 
-.. tip::
+.. note::
 
-   Ihr könnt die Datei auch in euer eigenes "Site Package" kopieren und diese dann importieren wenn das Beispiel
-   nicht ausreicht oder ihr etwas ändern wollt.
+   Alle Inhaltselemente von `operations` verwenden den Parameter-Namespace
+   `tx_operations_pi1`. Deshalb verwendet der Route Enhancer
+   :yaml:`namespace: tx_operations_pi1`.
 
+Ohne Site Set
+=============
+
+Wenn ihr statt des Site Sets das statische TypoScript einbindet, ist der
+Route Enhancer nicht aktiv. Kopiert dann den Inhalt der Datei
+``Configuration/Sets/Operations/route-enhancers.yaml`` in die
+:yaml:`routeEnhancers` eurer Site-Konfiguration.
