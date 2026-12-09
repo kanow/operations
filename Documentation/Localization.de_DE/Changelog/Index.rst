@@ -235,6 +235,21 @@ Im Backend findet ihr den Upgrade Wizard im Modul :guilabel:`System > Upgrade`
 unter „Upgrade Wizard“. Führt ihn vor „Analyze Database Structure“ im Modul
 :guilabel:`System > Maintenance` aus.
 
+..  TODO: Replace the headline with the final version number before the release.
+
+8.2.3 (kommendes Release)
+=========================
+
+Die Anzahl der Einsätze pro Seite in der Listenansicht (Feld „Items per
+page“ im Plugin, TypoScript-Konstante
+`plugin.tx_operations.settings.itemsPerPage`) hatte seit Version 8.0 keine
+Wirkung. Die Blätternavigation zeigte immer 10 Einsätze, festgelegt durch die
+TypoScript-Einstellung `plugin.tx_operations.settings.paginate.itemsPerPage`.
+Jetzt verwendet die Blätternavigation die Einstellung `itemsPerPage`, und die
+TypoScript-Einstellung `paginate.itemsPerPage` wurde entfernt. Wer sie
+geändert hat, verwendet stattdessen die Konstante
+`plugin.tx_operations.settings.itemsPerPage` oder das Feld im Plugin.
+
 8.2.2
 =====
 

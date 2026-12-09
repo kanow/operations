@@ -221,6 +221,21 @@ In the backend, you find the upgrade wizard in the module
 :guilabel:`System > Upgrade` in "Upgrade Wizard". Run it before "Analyze
 Database Structure" in the module :guilabel:`System > Maintenance`.
 
+..  TODO: Replace the headline with the final version number before the release.
+
+8.2.3 (upcoming release)
+========================
+
+The number of operations per page in the list view (field "Items per page"
+of the plugin, TypoScript constant
+`plugin.tx_operations.settings.itemsPerPage`) had no effect since version
+8.0. The pagination always showed 10 operations, set by the TypoScript
+setting `plugin.tx_operations.settings.paginate.itemsPerPage`. Now the
+pagination uses the setting `itemsPerPage`, and the TypoScript setting
+`paginate.itemsPerPage` was removed. If you changed it, use the constant
+`plugin.tx_operations.settings.itemsPerPage` or the field of the plugin
+instead.
+
 8.2.2
 =====
 
