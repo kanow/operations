@@ -123,6 +123,15 @@ Wenn das Detail-Plugin einen anderen Speicherordner verwendet als das
 Listen-Plugin, sollte in beiden Plugins derselbe Speicherordner eingetragen
 werden.
 
+Die Anzahl der Einsätze pro Seite in der Listenansicht (Feld „Items per
+page“ im Plugin, Site Setting `operations.itemsPerPage`) hatte seit Version
+8.0 keine Wirkung. Die Blätternavigation zeigte immer 10 Einsätze, festgelegt
+durch die TypoScript-Einstellung
+`plugin.tx_operations.settings.paginate.itemsPerPage`. Jetzt verwendet die
+Blätternavigation die Einstellung `itemsPerPage`, und die TypoScript-Einstellung
+`paginate.itemsPerPage` wurde entfernt. Wer sie geändert hat, verwendet
+stattdessen `operations.itemsPerPage`.
+
 Umbenannte Sprachdateien
 ^^^^^^^^^^^^^^^^^^^^^^^^
 

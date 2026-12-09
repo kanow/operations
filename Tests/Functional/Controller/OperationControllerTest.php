@@ -310,6 +310,19 @@ final class OperationControllerTest extends FunctionalTestCase
     }
 
     #[Test]
+    public function listActionUsesItemsPerPageOfThePlugin(): void
+    {
+        $this->importCSVDataSet(self::FIXTURES_PATH . 'TwelveOperations.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . 'ListContentElementWithFiveItemsPerPage.csv');
+
+        $html = $this->renderPage(self::LIST_PAGE_UID);
+
+        self::assertStringContainsString('Visible Operations: 1 - 5', $html);
+        self::assertStringContainsString('Operation 08', $html);
+        self::assertStringNotContainsString('Operation 07', $html);
+    }
+
+    #[Test]
     public function listActionRendersSecondPageOfPaginatedOperations(): void
     {
         $this->importCSVDataSet(self::FIXTURES_PATH . 'TwelveOperations.csv');

@@ -74,7 +74,6 @@ plugin.tx_operations {
       insertAbove = {$plugin.tx_operations.settings.paginate.insertAbove ?? $operations.paginate.insertAbove}
       insertBelow = {$plugin.tx_operations.settings.paginate.insertBelow ?? $operations.paginate.insertBelow}
       maximumLinks = {$plugin.tx_operations.settings.paginate.maximumLinks ?? $operations.paginate.maximumLinks}
-      itemsPerPage = 10
     }
     noLimitForStatistics = 1
     map {

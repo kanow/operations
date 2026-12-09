@@ -103,7 +103,7 @@ class OperationController extends BaseController
         if ((int)($this->settings['hidePagination'] ?? 0) !== 1) {
             $currentPage = $this->getCurrentPageFromQueryParameters();
             $paginationConfiguration = $this->settings['paginate'] ?? [];
-            $itemsPerPage = (int)($paginationConfiguration['itemsPerPage'] ?? 0);
+            $itemsPerPage = $this->getItemsPerPage();
             $maximumNumberOfLinks = (int)($paginationConfiguration['maximumLinks'] ?? 0);
             /* @todo use new core pagination in TYPO3 12 by default, if this is available.
              only use SimplePagination as fallback in TYPO3 11 */
@@ -141,7 +141,7 @@ class OperationController extends BaseController
         if ((int)($this->settings['hidePagination'] ?? 0) !== 1) {
             $currentPage = $this->request->hasArgument('currentPage') ? $this->request->getArgument('currentPage') : $currentPage;
             $paginationConfiguration = $this->settings['paginate'] ?? [];
-            $itemsPerPage = (int)(($paginationConfiguration['itemsPerPage'] ?? '') ?: 10);
+            $itemsPerPage = $this->getItemsPerPage();
             $maximumNumberOfLinks = (int)($paginationConfiguration['maximumLinks'] ?? 0);
             /* @todo use new core pagination in TYPO3 12 by default, if this is available.
             only use SimplePagination as fallback in TYPO3 11 */
@@ -231,6 +231,15 @@ class OperationController extends BaseController
      * Values from the request body are ignored, because they are not part of the page cache
      * identifier.
      */
+    /**
+     * Items per page of the pagination: the setting of the plugin or the site setting, 10 if empty
+     */
+    protected function getItemsPerPage(): int
+    {
+        $itemsPerPage = (int)($this->settings['itemsPerPage'] ?? 0);
+        return $itemsPerPage > 0 ? $itemsPerPage : 10;
+    }
+
     protected function getCurrentPageFromQueryParameters(): int
     {
         $pluginNamespace = $this->extensionService->getPluginNamespace(

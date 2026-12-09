@@ -116,6 +116,14 @@ page, the detail views show records from all pages as before.
 If the detail plugin uses a different storage page than the list plugin,
 set the same storage page in both plugins.
 
+The number of operations per page in the list view (field "Items per page"
+of the plugin, site setting `operations.itemsPerPage`) had no effect since
+version 8.0. The pagination always showed 10 operations, set by the
+TypoScript setting `plugin.tx_operations.settings.paginate.itemsPerPage`.
+Now the pagination uses the setting `itemsPerPage`, and the TypoScript setting
+`paginate.itemsPerPage` was removed. If you changed it, use
+`operations.itemsPerPage` instead.
+
 Renamed language files
 ^^^^^^^^^^^^^^^^^^^^^^
 

@@ -19,7 +19,7 @@ parameters:
 			path: ../../../Classes/Controller/OperationController.php
 
 		-
-			rawMessage: 'Class cognitive complexity is 34, keep it under 10'
+			rawMessage: 'Class cognitive complexity is 33, keep it under 10'
 			identifier: complexity.classLike
 			count: 1
 			path: ../../../Classes/Controller/OperationController.php
@@ -105,12 +105,6 @@ parameters:
 		-
 			rawMessage: Possibly invalid array key type mixed.
 			identifier: offsetAccess.invalidOffset
-			count: 1
-			path: ../../../Classes/Controller/OperationController.php
-
-		-
-			rawMessage: Short ternary operator is not allowed. Use null coalesce operator if applicable or consider using long ternary.
-			identifier: ternary.shortNotAllowed
 			count: 1
 			path: ../../../Classes/Controller/OperationController.php
 
