@@ -18,7 +18,7 @@ You should start with data for the relations. Types, vehicles, resources and ass
 .. rst-class:: bignums
 
 
-1. Got to the :guilabel:`"Web" > "List"` module and select the operation data sysfolder.
+1. Go to the module :guilabel:`Content > Records` and select the sysfolder for the data of operations.
 
    .. image:: /Images/Backend/sysfolder-operations.png
       :alt: Sysfolder with operations data
@@ -33,7 +33,7 @@ You should start with data for the relations. Types, vehicles, resources and ass
 
       Without the translated sysfolder you can't translate the operation data!
 
-2. Click on the :guilabel:`"+"` button on Docheader to create new data.
+2. Click on the button :guilabel:`Create new record` in the docheader to create new data.
 
    .. image:: /Images/Backend/button-createnew.png
       :alt: Button to create new data
@@ -57,32 +57,18 @@ You should start with data for the relations. Types, vehicles, resources and ass
       You can restrict the visibility of categories in frontend plugins and in operation data with the
       setting in Site Configuration.
 
-5. Set root category uid in Site Configuration to restrict the visible categories in frontend plugins and operation
-   data. If you don't have a Site Configuration yet, create one in :guilabel:`"Site Management" > "Sites"` module.
+5. Set the uid of the root category in the site settings to restrict the visible categories in frontend plugins
+   and operation data. Go to the module :guilabel:`Sites > Settings`, edit the settings of your site and set
+   "Root category" in the category "Operations".
 
-   If you have site configuration, a folder in the file system is created located at
-   :file:`<project-root>/config/sites/<identifier>/`. The site configuration is stored in a
-   file called :file:`config.yaml`.
+   The setting is stored in the file :file:`config/sites/<identifier>/settings.yaml`:
 
-   .. note::
-      If you are using a non-composer based installation, the location is :file:`typo3conf/sites/`.
-      If your are using a composer based installation, the location is :file:`<project-root>/config/sites`.
+   .. code-block:: yaml
+
+      operations:
+        rootCategory: 2
 
    .. hint::
-      Add this folder to your version control.
+      Add the folder :file:`config/sites/` to your version control.
 
-   Here are few lines of example code in a Site Configuration. Add `settings` on the first level.
-
-   .. code:: yaml
-
-      rootPageId: 1
-      base: 'https://typo3-11.ddev.site/'
-      settings:
-        operations:
-          rootCategory: 2
-      ...
-
-   |
-
-   Sure, you need more than these few line for a working Site Configuration. This is just an example where
-   you can add the `settings`.
+   See also :ref:`Site set and settings <site-set>`.

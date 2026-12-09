@@ -2,8 +2,7 @@
 
 namespace Kanow\Operations\Domain\Model;
 
-use TYPO3\CMS\Extbase\Annotation\ORM\Lazy;
-use TYPO3\CMS\Extbase\Annotation\Validate;
+use TYPO3\CMS\Extbase\Attribute as Extbase;
 use TYPO3\CMS\Extbase\Domain\Model\FileReference;
 use TYPO3\CMS\Extbase\DomainObject\AbstractEntity;
 use TYPO3\CMS\Extbase\Persistence\ObjectStorage;
@@ -38,82 +37,60 @@ class Operation extends AbstractEntity
 {
     /**
      * Operation number
-     *
-     * @var string
      */
-    #[Validate(['validator' => 'NotEmpty'])]
+    #[Extbase\Validate(validator: 'NotEmpty')]
     protected string $number = '';
 
     /**
      * Operation onlyEld
-     *
-     * @var int
      */
     protected int $onlyEld = 0;
 
     /**
      * Title
-     *
-     * @var string
      */
-    #[Validate(['validator' => 'NotEmpty'])]
+    #[Extbase\Validate(validator: 'NotEmpty')]
     protected string $title = '';
 
     /**
      * Location of operation
-     *
-     * @var string
      */
-    #[Validate(['validator' => 'NotEmpty'])]
+    #[Extbase\Validate(validator: 'NotEmpty')]
     protected string $location = '';
 
     /**
      * Begin
-     *
-     * @var \DateTime
      */
-    #[Validate(['validator' => 'NotEmpty'])]
+    #[Extbase\Validate(validator: 'NotEmpty')]
     protected ?\DateTime $begin = null;
 
     /**
      * Ending
-     *
-     * @var \DateTime
      */
     protected ?\DateTime $end = null;
 
     /**
      * Operation short teaser
-     *
-     * @var string
      */
     protected string $teaser = '';
 
     /**
      * Operation report
-     *
-     * @var string
      */
     protected string $report = '';
 
     /**
      * Longitude
-     *
-     * @var string
      */
     protected string $longitude = '';
 
     /**
      * Latitude
-     *
-     * @var string
      */
     protected string $latitude = '';
 
     /**
      * Zoom for maps
-     *
-     * @var int
      */
     protected int $zoom = 0;
 
@@ -126,29 +103,29 @@ class Operation extends AbstractEntity
     /**
      * Type of operation
      *
-     * @var ObjectStorage<\Kanow\Operations\Domain\Model\Type>
+     * @var ObjectStorage<Type>
      */
     protected ?ObjectStorage $type = null;
 
     /**
      * Assistance to this operation
-     * @var ObjectStorage<\Kanow\Operations\Domain\Model\Assistance>
+     * @var ObjectStorage<Assistance>
      */
-    #[Lazy]
+    #[Extbase\ORM\Lazy]
     protected ?ObjectStorage $assistance = null;
 
     /**
      * Vehicles use on this operation
-     * @var ObjectStorage<\Kanow\Operations\Domain\Model\Vehicle>
+     * @var ObjectStorage<Vehicle>
      */
-    #[Lazy]
+    #[Extbase\ORM\Lazy]
     protected ?ObjectStorage $vehicles = null;
 
     /**
      * resources used
      * @var ObjectStorage<\Kanow\Operations\Domain\Model\Resource>
      */
-    #[Lazy]
+    #[Extbase\ORM\Lazy]
     protected ?ObjectStorage $resources = null;
 
     /**
@@ -192,8 +169,6 @@ class Operation extends AbstractEntity
 
     /**
      * Sets the number
-     *
-     * @param string $number
      */
     public function setNumber(string $number): void
     {
@@ -212,8 +187,6 @@ class Operation extends AbstractEntity
 
     /**
      * Sets the onlyEld
-     *
-     * @param int $onlyEld
      */
     public function setOnlyEld(int $onlyEld): void
     {
@@ -232,8 +205,6 @@ class Operation extends AbstractEntity
 
     /**
      * Sets the title
-     *
-     * @param string $title
      */
     public function setTitle(string $title): void
     {
@@ -252,8 +223,6 @@ class Operation extends AbstractEntity
 
     /**
      * Sets the location
-     *
-     * @param string $location
      */
     public function setLocation(string $location): void
     {
@@ -272,8 +241,6 @@ class Operation extends AbstractEntity
 
     /**
      * Sets the begin
-     *
-     * @param \DateTime $begin
      */
     public function setBegin(\DateTime $begin): void
     {
@@ -292,8 +259,6 @@ class Operation extends AbstractEntity
 
     /**
      * Sets the end
-     *
-     * @param \DateTime $end
      */
     public function setEnd(\DateTime $end): void
     {
@@ -312,8 +277,6 @@ class Operation extends AbstractEntity
 
     /**
      * Sets the teaser
-     *
-     * @param string $teaser
      */
     public function setTeaser(string $teaser): void
     {
@@ -332,8 +295,6 @@ class Operation extends AbstractEntity
 
     /**
      * Sets the report
-     *
-     * @param string $report
      */
     public function setReport(string $report): void
     {
@@ -352,8 +313,6 @@ class Operation extends AbstractEntity
 
     /**
      * Sets the longitude
-     *
-     * @param string $longitude
      */
     public function setLongitude(string $longitude): void
     {
@@ -372,8 +331,6 @@ class Operation extends AbstractEntity
 
     /**
      * Sets the latitude
-     *
-     * @param string $latitude
      */
     public function setLatitude(string $latitude): void
     {
@@ -392,8 +349,6 @@ class Operation extends AbstractEntity
 
     /**
      * Sets the zoom
-     *
-     * @param int $zoom
      */
     public function setZoom(int $zoom): void
     {
@@ -417,7 +372,7 @@ class Operation extends AbstractEntity
      */
     public function getFirstMedia(): ?FileReference
     {
-        $media = $this->getMedia()->toArray();
+        $media = $this->getMedia()?->toArray() ?? [];
         return $media[0] ?? null;
     }
 
@@ -433,8 +388,6 @@ class Operation extends AbstractEntity
 
     /**
      * Adds a Type
-     *
-     * @param Type $type
      */
     public function addType(Type $type): void
     {
@@ -454,7 +407,7 @@ class Operation extends AbstractEntity
     /**
      * Returns the type
      *
-     * @return ObjectStorage<\Kanow\Operations\Domain\Model\Type> $type
+     * @return ObjectStorage<Type> $type
      */
     public function getType(): ?ObjectStorage
     {
@@ -464,18 +417,18 @@ class Operation extends AbstractEntity
     /**
      * Returns directly the assigned type. Prevent to unnecessary iteration in operation data.
      *
-     * @return \Kanow\Operations\Domain\Model\Type $type
+     * @return Type $type
      */
     public function getAssignedType(): ?Type
     {
-        $type = $this->getType()->toArray();
-        return $type[0];
+        $type = $this->getType()?->toArray() ?? [];
+        return $type[0] ?? null;
     }
 
     /**
      * Sets the type
      *
-     * @param ObjectStorage<\Kanow\Operations\Domain\Model\Type> $type
+     * @param ObjectStorage<Type> $type
      */
     public function setType(ObjectStorage $type): void
     {
@@ -484,8 +437,6 @@ class Operation extends AbstractEntity
 
     /**
      * Adds a Assistance
-     *
-     * @param Assistance $assistance
      */
     public function addAssistance(Assistance $assistance): void
     {
@@ -505,7 +456,7 @@ class Operation extends AbstractEntity
     /**
      * Returns the assistance
      *
-     * @return ObjectStorage<\Kanow\Operations\Domain\Model\Assistance> $assistance
+     * @return ObjectStorage<Assistance> $assistance
      */
     public function getAssistance(): ?ObjectStorage
     {
@@ -515,7 +466,7 @@ class Operation extends AbstractEntity
     /**
      * Sets the assistance
      *
-     * @param ObjectStorage<\Kanow\Operations\Domain\Model\Assistance> $assistance
+     * @param ObjectStorage<Assistance> $assistance
      */
     public function setAssistance(ObjectStorage $assistance): void
     {
@@ -524,8 +475,6 @@ class Operation extends AbstractEntity
 
     /**
      * Adds a Vehicle
-     *
-     * @param Vehicle $vehicle
      */
     public function addVehicle(Vehicle $vehicle): void
     {
@@ -545,7 +494,7 @@ class Operation extends AbstractEntity
     /**
      * Returns the vehicles
      *
-     * @return ObjectStorage<\Kanow\Operations\Domain\Model\Vehicle> $vehicles
+     * @return ObjectStorage<Vehicle> $vehicles
      */
     public function getVehicles(): ?ObjectStorage
     {
@@ -555,7 +504,7 @@ class Operation extends AbstractEntity
     /**
      * Sets the vehicles
      *
-     * @param ObjectStorage<\Kanow\Operations\Domain\Model\Vehicle> $vehicles
+     * @param ObjectStorage<Vehicle> $vehicles
      */
     public function setVehicles(ObjectStorage $vehicles): void
     {
@@ -565,7 +514,7 @@ class Operation extends AbstractEntity
     /**
      * Returns the resources
      *
-     * @return ObjectStorage<\Kanow\Operations\Domain\Model\Resource> $resources
+     * @return ObjectStorage<Resource> $resources
      */
     public function getResources(): ?ObjectStorage
     {
@@ -575,7 +524,7 @@ class Operation extends AbstractEntity
     /**
      * Sets the resources
      *
-     * @param ObjectStorage<\Kanow\Operations\Domain\Model\Resource> $resources
+     * @param ObjectStorage<Resource> $resources
      */
     public function setResources(ObjectStorage $resources): void
     {
@@ -584,8 +533,6 @@ class Operation extends AbstractEntity
 
     /**
      * Adds a Category
-     *
-     * @param Category $category
      */
     public function addCategory(Category $category): void
     {

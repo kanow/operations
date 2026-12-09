@@ -1,0 +1,7 @@
+"tx_operations_domain_model_operation"
+,"uid","pid","title","number","location","teaser","begin","type","category","hidden","latitude","longitude"
+,6,3,"Operation on other page in 2019","2019-01","Blankenburg","",1557662400,1,0,0,"",""
+
+"tx_operations_operation_type_mm"
+,"uid_local","uid_foreign","sorting","sorting_foreign"
+,6,1,1,0

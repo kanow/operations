@@ -33,8 +33,20 @@ TYPO3 Dokumentation: :ref:`Erste Schritte <t3start:extensions_index>`. Diese dan
 
 .. note::
 
-   Seit der TYPO3 Version 11.5 ist es bei Composer basierten Installationen
-   nicht mehr notwendig Extension im Backend nachträglich noch zu aktivieren.
+   In Composer basierten Installationen sind Extensions direkt nach der
+   Installation aktiv.
+
+Nach der Installation fügt ihr das Site Set von `operations` zu eurer Site
+hinzu, siehe :ref:`Site Set und Einstellungen <site-set>`.
+
+.. _update:
+
+Update
+======
+
+Lest vor einem Update auf eine neue Hauptversion den
+:ref:`Changelog <changelog>`. Dort stehen die Breaking Changes und das
+geänderte Verhalten und die nötigen Schritte, z. B. Upgrade Wizards.
 
 
 

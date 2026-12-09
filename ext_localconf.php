@@ -1,14 +1,14 @@
 <?php
 
+declare(strict_types=1);
+
 use Kanow\Operations\Controller\OperationController;
 use Kanow\Operations\Controller\ResourceController;
 use Kanow\Operations\Controller\VehicleController;
 use TYPO3\CMS\Core\Utility\ExtensionManagementUtility;
 use TYPO3\CMS\Extbase\Utility\ExtensionUtility;
 
-if (!defined('TYPO3')) {
-	die ('Access denied.');
-}
+defined('TYPO3') || die();
 
 ExtensionUtility::configurePlugin(
     'Operations',
@@ -18,8 +18,7 @@ ExtensionUtility::configurePlugin(
     ],
     [
         OperationController::class => 'search',
-    ],
-    ExtensionUtility::PLUGIN_TYPE_CONTENT_ELEMENT
+    ]
 );
 ExtensionUtility::configurePlugin(
     'Operations',
@@ -27,22 +26,18 @@ ExtensionUtility::configurePlugin(
     [
         OperationController::class => 'show',
     ],
-    [],
-    ExtensionUtility::PLUGIN_TYPE_CONTENT_ELEMENT
+    []
 );
 ExtensionUtility::configurePlugin(
     'Operations',
-	'OperationStatistics',
-	[
-		OperationController::class => 'statistics',
-
+    'OperationStatistics',
+    [
+        OperationController::class => 'statistics',
     ],
-	// non-cacheable actions
-	[
-		OperationController::class => 'statistics',
-
-    ],
-    ExtensionUtility::PLUGIN_TYPE_CONTENT_ELEMENT
+    // non-cacheable actions
+    [
+        OperationController::class => 'statistics',
+    ]
 );
 ExtensionUtility::configurePlugin(
     'Operations',
@@ -50,10 +45,7 @@ ExtensionUtility::configurePlugin(
     [
         VehicleController::class => 'list',
     ],
-    [
-        VehicleController::class => '',
-    ],
-    ExtensionUtility::PLUGIN_TYPE_CONTENT_ELEMENT
+    []
 );
 ExtensionUtility::configurePlugin(
     'Operations',
@@ -61,10 +53,7 @@ ExtensionUtility::configurePlugin(
     [
         VehicleController::class => 'show',
     ],
-    [
-        VehicleController::class => '',
-    ],
-    ExtensionUtility::PLUGIN_TYPE_CONTENT_ELEMENT
+    []
 );
 ExtensionUtility::configurePlugin(
     'Operations',
@@ -72,10 +61,7 @@ ExtensionUtility::configurePlugin(
     [
         ResourceController::class => 'list',
     ],
-    [
-        ResourceController::class => '',
-    ],
-    ExtensionUtility::PLUGIN_TYPE_CONTENT_ELEMENT
+    []
 );
 ExtensionUtility::configurePlugin(
     'Operations',
@@ -83,10 +69,7 @@ ExtensionUtility::configurePlugin(
     [
         ResourceController::class => 'show',
     ],
-    [
-        ResourceController::class => '',
-    ],
-    ExtensionUtility::PLUGIN_TYPE_CONTENT_ELEMENT
+    []
 );
 
 ExtensionManagementUtility::addTypoScriptSetup(trim('
@@ -101,7 +84,7 @@ ExtensionManagementUtility::addTypoScriptSetup(trim('
     }
 '));
 
-    ExtensionManagementUtility::addTypoScriptSetup(trim('
-# set class in your TypoScript if other pagination should be used
-plugin.tx_operations.settings.paginate.class = TYPO3\CMS\Core\Pagination\SlidingWindowPagination'));
-
+ExtensionManagementUtility::addTypoScriptSetup(trim('
+    # set class in your TypoScript if other pagination should be used
+    plugin.tx_operations.settings.paginate.class = TYPO3\CMS\Core\Pagination\SlidingWindowPagination
+'));

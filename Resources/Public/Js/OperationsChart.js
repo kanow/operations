@@ -1,41 +1,37 @@
+function getDatasetElements(chartId, selector)
+{
+    return document.querySelectorAll('.' + CSS.escape(chartId) + '.dataset ' + selector);
+}
 function generateLabelsFromTable(chartId)
 {
     var labels = [];
-    var rows = $("." + chartId + ".dataset .chart-label");
-    rows.each(function(){
-        labels.push($(this).text());
+    getDatasetElements(chartId, '.chart-label').forEach(function(label) {
+        labels.push(label.textContent);
     });
     return labels;
 }
 function generateDataSetsFromTable(chartId)
 {
-    var data;
-    var label;
     var datasets = [];
-    var rows = $("." + chartId + ".dataset .data-row");
-    rows.each(function(index){
-        var cols = $(this).find(".data-row-data");
-        var label = $(this).find(".data-row-label").text();
+    getDatasetElements(chartId, '.data-row').forEach(function(row) {
+        var labelElement = row.querySelector('.data-row-label');
         var data = [];
-        cols.each(function(){
-            // we dont need first columns of the row
-                data.push($(this).text());
+        row.querySelectorAll('.data-row-data').forEach(function(col) {
+            data.push(col.textContent);
         });
-        var dataset =
-            {
-                label: label,
-                backgroundColor : $(this).find(".data-row-label").data('color'),
-                data : data,
-                stack: 'group1'
-            }
-        datasets.push(dataset);
+        datasets.push({
+            label: labelElement ? labelElement.textContent : '',
+            backgroundColor: labelElement ? labelElement.getAttribute('data-color') : null,
+            data: data,
+            stack: 'group1'
+        });
     });
     return datasets;
 }
 
 var charts = document.getElementsByClassName("operations-chart");
 Object.keys(charts).forEach(function(key) {
-    chartId = charts[key].id;
+    var chartId = charts[key].id;
 
     var ctx = document.getElementById(chartId).getContext('2d');
     var myChart = new Chart(ctx, {

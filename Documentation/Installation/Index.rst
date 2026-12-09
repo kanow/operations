@@ -32,7 +32,19 @@ You can find more information about installing TYPO3 Extensions in :ref:`Getting
 
 .. note::
 
-   Since TYPO3 version 11.5 it's not necessary to activate extensions after installing it with Composer.
+   In Composer based installations, extensions are active right after the installation.
+
+After the installation, add the site set of `operations` to your site, see
+:ref:`Site set and settings <site-set>`.
+
+.. _update:
+
+Update
+======
+
+Read the :ref:`changelog <changelog>` before you update to a new major
+version. It lists the breaking changes, the changed behaviour and the
+necessary steps, e.g. upgrade wizards.
 
 
 

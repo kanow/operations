@@ -37,34 +37,36 @@ die ihr ändern wollt.
 
    Wenn ihr Dateien aus Unterordnern kopiert, müssen diese Unterordner auch in
    eurem Site Package vorhanden sein.
-   Das heißt, die Datei ``Templates/Operation/List.html`` muss auch in einen
-   Ordner ``Operation`` unterhalb von eurem Ordner ``Templates`` kopiert werden.
+   Das heißt, die Datei ``Templates/Operation/List.fluid.html`` muss auch in
+   einen Ordner ``Operation`` unterhalb von eurem Ordner ``Templates`` kopiert
+   werden.
 
-Dann müsst ihr noch in den Konstanten die neue Pfade zu euren Templates angeben.
-Das macht ihr am besten auch in eurem
-:ref:`Site Package <t3start:creating-a-site-package>` oder im
-:ref:`Konstanten Editor <t3tsref:constant-editor>` im TYPO3 Backend.
+Dann müsst ihr noch in den :ref:`Site-Einstellungen <site-set>` die neuen
+Pfade zu euren Templates in eurem
+:ref:`Site Package <t3start:creating-a-site-package>` angeben.
 Auf diese Weise könnt ihr einzelne Dateien ändern und habt bei Updates
 wahrscheinlich weniger anzupassen.
 
-Pfade in den TypoScript Konstanten anpassen
-"""""""""""""""""""""""""""""""""""""""""""
-Hier ein Beispiel TypoScript um im Feld  **Konstanten** die Pfade zu ändern:
+Pfade in den Site-Einstellungen anpassen
+""""""""""""""""""""""""""""""""""""""""
+Setzt die Pfade im Modul :guilabel:`Sites > Settings` (Kategorie „Operations“)
+oder in der Datei :file:`config/sites/<identifier>/settings.yaml`:
 
-.. code-block:: typoscript
+.. code-block:: yaml
 
-   plugin.tx_operations {
-           view {
-                   templateRootPath = EXT:your_site_package/Resources/Private/Extensions/operations/Templates/
-                   partialRootPath = EXT:your_site_package/Resources/Private/Extensions/operations/Partials/
-                   layoutRootPath = EXT:your_site_package/Resources/Private/Extensions/operations/Layouts/
-           }
-   }
+   operations:
+     view:
+       templateRootPath: 'EXT:your_site_package/Resources/Private/Extensions/operations/Templates/'
+       partialRootPath: 'EXT:your_site_package/Resources/Private/Extensions/operations/Partials/'
+       layoutRootPath: 'EXT:your_site_package/Resources/Private/Extensions/operations/Layouts/'
+
+Ohne Site Set nutzt ihr stattdessen die TypoScript-Konstanten
+:typoscript:`plugin.tx_operations.view.templateRootPath`,
+:typoscript:`partialRootPath` und :typoscript:`layoutRootPath`.
 
 .. tip::
 
-   Einige Einstellungen sollten in der Datenbank gesetzt sein und andere nicht.
-   Beispiel: :typoscript:`storagePid` setzt man besser in der Datenbank, aber
-   :typoscript:`itemsPerPage` ist eher eine generelle Einstellung, die in
-   verschiedenen Umgebungen verwendet werden kann.
-   Sie ist unabhängig von der Datenbank (z.Bsp. verschiedene Seiten/uids)
+   Einstellungen, die von den Daten in der Datenbank abhängen, z. B. die Uid
+   des Speicherordners, gehören in die Einstellungen der Site. Allgemeine
+   Einstellungen wie die Template-Pfade könnt ihr auch im Site Set eures Site
+   Packages setzen, dann sind sie in allen Umgebungen gleich.

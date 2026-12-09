@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 use TYPO3\CMS\Core\Imaging\IconProvider\SvgIconProvider;
 
 $defaultPath = 'EXT:operations/Resources/Public/Icons/';
@@ -9,6 +11,10 @@ return [
     'ext-operations-wizard-icon' => [
         'provider' => SvgIconProvider::class,
         'source' => $defaultPath . 'tx_operations_operation.svg',
+    ],
+    'apps-pagetree-folder-contains-operations' => [
+        'provider' => SvgIconProvider::class,
+        'source' => $defaultPath . 'apps-pagetree-folder-contains-operations.svg',
     ],
     'ext-operations-operation' => [
         'provider' => SvgIconProvider::class,
