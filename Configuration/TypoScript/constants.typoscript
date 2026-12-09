@@ -54,10 +54,6 @@ plugin.tx_operations {
     # cat=tx_operations-media-settings/media/250/; type=boolean; label=operations.db:tsc.increaseImage
     increaseImage = 1
 
-    listMediaWidthResource = 320
-    # cat=tx_operations-media-settings/media/258/; type=string; label=operations.db:tsc.listMediaHeightResource
-    listMediaHeightResource =
-
     list {
       vehicles {
         media {

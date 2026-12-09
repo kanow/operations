@@ -38,9 +38,6 @@ plugin.tx_operations {
     singleMediaWidth = {$plugin.tx_operations.settings.singleMediaWidth ?? $operations.singleMediaWidth}
     singleMediaHeight = {$plugin.tx_operations.settings.singleMediaHeight ?? $operations.singleMediaHeight}
     increaseImage = {$plugin.tx_operations.settings.increaseImage ?? $operations.increaseImage}
-
-    listMediaWidthResources = {$plugin.tx_operations.settings.listMediaWidthResource ?? $operations.listMediaWidthResource}
-    listMediaHeightResources = {$plugin.tx_operations.settings.listMediaHeightResource ?? $operations.listMediaHeightResource}
     cropTeaser = 150
     sortOrder = DESC
     sortBy = begin

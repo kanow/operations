@@ -126,18 +126,6 @@ settings:
     default: true
     label: 'operations.db:tsc.increaseImage'
     category: 'Operations.media'
-  operations.listMediaWidthResource:
-    type: string
-    default: '320'
-    label: 'operations.db:tsc.listMediaWidthResource'
-    category: 'Operations.media'
-
-  operations.listMediaHeightResource:
-    type: string
-    default: ''
-    label: 'operations.db:tsc.listMediaHeightResource'
-    category: 'Operations.media'
-
   operations.list.vehicles.media.width:
     type: string
     default: '100'

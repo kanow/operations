@@ -80,16 +80,6 @@ final class SiteSetTest extends FunctionalTestCase
     }
 
     #[Test]
-    public function settingsDefinitionsContainListMediaWidthResource(): void
-    {
-        $definition = $this->getSettingsDefinitionsByKey()['operations.listMediaWidthResource'] ?? null;
-
-        self::assertInstanceOf(SettingDefinition::class, $definition);
-        self::assertSame('string', $definition->type);
-        self::assertSame('320', $definition->default);
-    }
-
-    #[Test]
     public function allSettingsDefinitionsUseRegisteredTypesAndValidDefaults(): void
     {
         $settingsTypeRegistry = $this->get(SettingsTypeRegistry::class);
@@ -125,7 +115,7 @@ final class SiteSetTest extends FunctionalTestCase
         $settings = $this->get(SiteFinder::class)->getSiteByRootPageId(1)->getSettings();
 
         self::assertSame(0, $settings->get('operations.rootCategory'));
-        self::assertSame('320', $settings->get('operations.listMediaWidthResource'));
+        self::assertSame('100', $settings->get('operations.list.resources.media.width'));
         self::assertSame(5, $settings->get('operations.lastYears'));
         self::assertSame(200, $settings->get('operations.limit'));
         self::assertFalse($settings->get('operations.hidePagination'));
