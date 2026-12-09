@@ -16,15 +16,7 @@ Wofür ist die Extension gedacht?
 ================================
 
 Die Extension wurde entwickelt um Feuerwehreinsätze in TYPO3 Webseiten zu
-verwalten. Ganz ursprünglich hat die
-`Freiwillige Feuerwehr der Stadt Thale <https://www.feuerwehr-stadt-thale.de>`__,
-vor langer Zeit, diese Extension von mir in einer TYPO3 Website bekommen.
-Mittlerweile kümmert sich da jemand anderes und dieser Jemand findet halt
-Wordpress ganz toll. Naja, was soll man dazu sagen ;-).
-Wenn's denn glücklich macht, gerne.
-Die Downloadzahlen der Extension lassen aber auch darauf schließen,
-dass es noch andere TYPO3 Seiten gibt welche die Extension nutzen.
-Das aber nur am Rande.
+verwalten.
 
 Die Daten werden hier im :ref:`TYPO3 Backend <t3start:concepts>`
 von einem Redakteur über eine spezielle Oberfläche eingegeben.
@@ -84,5 +76,4 @@ Im :ref:`Frontend <t3start:concepts>` sind verschiedene Darstellungen möglich.
 .. toctree::
    :hidden:
 
-   Screenshots/Index
    Support/Index
