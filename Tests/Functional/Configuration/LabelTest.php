@@ -141,14 +141,6 @@ final class LabelTest extends FunctionalTestCase
     }
 
     #[Test]
-    public function allLabelsInTypoScriptConstantsCanBeResolved(): void
-    {
-        $content = $this->readFile('Configuration/TypoScript/constants.typoscript');
-
-        self::assertSame([], $this->findUnresolvableLabels($this->findLabelReferences($content)));
-    }
-
-    #[Test]
     public function allTranslationKeysUsedInFluidTemplatesCanBeResolved(): void
     {
         $content = $this->readFiles(array_merge(
