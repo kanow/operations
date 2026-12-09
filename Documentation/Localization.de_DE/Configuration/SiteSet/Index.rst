@@ -81,48 +81,76 @@ Damit `operations` funktioniert, braucht ihr mindestens diese Einstellungen:
 Alle Einstellungen
 ==================
 
-=========================================  ===================================================================
-Einstellung                                Beschreibung
-=========================================  ===================================================================
-`operations.persistence.storagePid`        SysOrdner mit den Einsatzdaten (Standard-Speicherordner)
-`operations.persistence.recursive`         Rekursionstiefe für den Speicherordner (Standard: `1`)
-`operations.operationSinglePid`            Seite mit der Einzelansicht der Einsätze
-`operations.vehicleSinglePid`              Seite mit der Einzelansicht der Fahrzeuge
-`operations.resourceSinglePid`             Seite mit der Einzelansicht der Hilfsmittel
-`operations.rootCategory`                  Uid der Root-Kategorie für die Einsätze, siehe
-                                           :ref:`Kategorien <configuration-categories>`
-`operations.view.templateRootPath`         Pfad zu euren eigenen Templates, siehe
-                                           :ref:`Templates <fluid-template-files>`
-`operations.view.partialRootPath`          Pfad zu euren eigenen Partials
-`operations.view.layoutRootPath`           Pfad zu euren eigenen Layouts
-`operations.css`                           CSS-Datei der Extension, leer für kein CSS
-`operations.itemsPerPage`                  Einsätze pro Seite in der Listenansicht (Standard: `10`)
-`operations.limit`                         Maximale Anzahl der Einsätze in der Listenansicht
-                                           (Standard: `200`)
-`operations.lastYears`                     Anzahl der Jahre im Jahresfilter und in der Statistik
-                                           (Standard: `5`)
-`operations.hideFilter`                    Filterformular in der Listenansicht ausblenden
-`operations.hidePagination`                Blätternavigation in der Listenansicht ausblenden
-`operations.paginate.insertAbove`          Blätternavigation oberhalb der Liste anzeigen
-`operations.paginate.insertBelow`          Blätternavigation unterhalb der Liste anzeigen
-`operations.paginate.maximumLinks`         Maximale Anzahl der Seitenlinks in der Blätternavigation
-                                           (Standard: `6`)
-`operations.showMediaInList`               Erstes Bild eines Einsatzes in der Listenansicht anzeigen
-`operations.increaseImage`                 Bilder in der Einzelansicht mit dem großen Bild verlinken,
-                                           z. B. für eine Lightbox
-`operations.listMediaWidth`,               Bildgröße in der Listenansicht der Einsätze (`c` zum
-`operations.listMediaHeight`               Zuschneiden anhängen)
-`operations.singleMediaWidth`,             Bildgröße in den Einzelansichten von Einsätzen, Fahrzeugen und
-`operations.singleMediaHeight`             Hilfsmitteln (`c` zum Zuschneiden anhängen)
-`operations.list.vehicles.media.width`,    Bildgröße in der Listenansicht der Fahrzeuge
-`operations.list.vehicles.media.height`
-`operations.list.resources.media.width`,   Bildgröße in der Listenansicht der Hilfsmittel
-`operations.list.resources.media.height`
-`operations.list.vehicles.defaultImage`    Bild für Fahrzeuge ohne Bild in der Listenansicht
-`.path`
-`operations.list.resources.defaultImage`   Bild für Hilfsmittel ohne Bild in der Listenansicht
-`.path`
-=========================================  ===================================================================
+.. list-table::
+   :header-rows: 1
+   :widths: 45 55
+
+   *  -  Einstellung
+      -  Beschreibung
+   *  -  `operations.persistence.storagePid`
+      -  SysOrdner mit den Einsatzdaten (Standard-Speicherordner)
+   *  -  `operations.persistence.recursive`
+      -  Rekursionstiefe für den Speicherordner (Standard: `1`)
+   *  -  `operations.operationSinglePid`
+      -  Seite mit der Einzelansicht der Einsätze
+   *  -  `operations.vehicleSinglePid`
+      -  Seite mit der Einzelansicht der Fahrzeuge
+   *  -  `operations.resourceSinglePid`
+      -  Seite mit der Einzelansicht der Hilfsmittel
+   *  -  `operations.rootCategory`
+      -  Uid der Root-Kategorie für die Einsätze, siehe
+         :ref:`Kategorien <configuration-categories>`
+   *  -  `operations.view.templateRootPath`
+      -  Pfad zu euren eigenen Templates, siehe :ref:`Templates <fluid-template-files>`
+   *  -  `operations.view.partialRootPath`
+      -  Pfad zu euren eigenen Partials
+   *  -  `operations.view.layoutRootPath`
+      -  Pfad zu euren eigenen Layouts
+   *  -  `operations.css`
+      -  CSS-Datei der Extension, leer für kein CSS
+   *  -  `operations.itemsPerPage`
+      -  Einsätze pro Seite in der Listenansicht (Standard: `10`)
+   *  -  `operations.limit`
+      -  Maximale Anzahl der Einsätze in der Listenansicht (Standard: `200`)
+   *  -  `operations.lastYears`
+      -  Anzahl der Jahre im Jahresfilter und in der Statistik (Standard: `5`)
+   *  -  `operations.hideFilter`
+      -  Filterformular in der Listenansicht ausblenden
+   *  -  `operations.hidePagination`
+      -  Blätternavigation in der Listenansicht ausblenden
+   *  -  `operations.paginate.insertAbove`
+      -  Blätternavigation oberhalb der Liste anzeigen
+   *  -  `operations.paginate.insertBelow`
+      -  Blätternavigation unterhalb der Liste anzeigen
+   *  -  `operations.paginate.maximumLinks`
+      -  Maximale Anzahl der Seitenlinks in der Blätternavigation (Standard: `6`)
+   *  -  `operations.showMediaInList`
+      -  Erstes Bild eines Einsatzes in der Listenansicht anzeigen
+   *  -  `operations.increaseImage`
+      -  Bilder in der Einzelansicht mit dem großen Bild verlinken, z. B. für eine
+         Lightbox
+   *  -  `operations.listMediaWidth`
+      -  Bildbreite in der Listenansicht der Einsätze (`c` zum Zuschneiden anhängen)
+   *  -  `operations.listMediaHeight`
+      -  Bildhöhe in der Listenansicht der Einsätze (`c` zum Zuschneiden anhängen)
+   *  -  `operations.singleMediaWidth`
+      -  Bildbreite in den Einzelansichten von Einsätzen, Fahrzeugen und Hilfsmitteln
+         (`c` zum Zuschneiden anhängen)
+   *  -  `operations.singleMediaHeight`
+      -  Bildhöhe in den Einzelansichten von Einsätzen, Fahrzeugen und Hilfsmitteln
+         (`c` zum Zuschneiden anhängen)
+   *  -  `operations.list.vehicles.media.width`
+      -  Bildbreite in der Listenansicht der Fahrzeuge
+   *  -  `operations.list.vehicles.media.height`
+      -  Bildhöhe in der Listenansicht der Fahrzeuge
+   *  -  `operations.list.vehicles.defaultImage.path`
+      -  Pfad zum Bild für Fahrzeuge ohne Bild in der Listenansicht
+   *  -  `operations.list.resources.media.width`
+      -  Bildbreite in der Listenansicht der Hilfsmittel
+   *  -  `operations.list.resources.media.height`
+      -  Bildhöhe in der Listenansicht der Hilfsmittel
+   *  -  `operations.list.resources.defaultImage.path`
+      -  Pfad zum Bild für Hilfsmittel ohne Bild in der Listenansicht
 
 Alle Einstellungen mit Typ und Standardwert sind in der Datei
 ``Configuration/Sets/Operations/settings.definitions.yaml`` der Extension

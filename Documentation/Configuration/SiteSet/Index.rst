@@ -81,45 +81,75 @@ To get `operations` working you need at least these settings:
 All settings
 ============
 
-=========================================  ===================================================================
-Setting                                    Description
-=========================================  ===================================================================
-`operations.persistence.storagePid`        Sysfolder with the data of operations (default storage page)
-`operations.persistence.recursive`         Recursion level for the storage page (default: `1`)
-`operations.operationSinglePid`            Page with the single view of operations
-`operations.vehicleSinglePid`              Page with the single view of vehicles
-`operations.resourceSinglePid`             Page with the single view of resources
-`operations.rootCategory`                  Uid of the root category of operations, see
-                                           :ref:`Categories <configuration-categories>`
-`operations.view.templateRootPath`         Path to your own templates, see :ref:`Templates <fluid-template-files>`
-`operations.view.partialRootPath`          Path to your own partials
-`operations.view.layoutRootPath`           Path to your own layouts
-`operations.css`                           CSS file of the extension, empty for no CSS
-`operations.itemsPerPage`                  Operations per page in the list view (default: `10`)
-`operations.limit`                         Maximum number of operations in the list view (default: `200`)
-`operations.lastYears`                     Number of years in the year filter and in the statistics
-                                           (default: `5`)
-`operations.hideFilter`                    Hide the filter form in the list view
-`operations.hidePagination`                Hide the pagination in the list view
-`operations.paginate.insertAbove`          Show the pagination above the list
-`operations.paginate.insertBelow`          Show the pagination below the list
-`operations.paginate.maximumLinks`         Maximum number of page links in the pagination (default: `6`)
-`operations.showMediaInList`               Show the first image of an operation in the list view
-`operations.increaseImage`                 Link images in the single view to the large image, e.g. for a
-                                           lightbox
-`operations.listMediaWidth`,               Image size in the list view of operations (add `c` for cropping)
-`operations.listMediaHeight`
-`operations.singleMediaWidth`,             Image size in the single views of operations, vehicles and
-`operations.singleMediaHeight`             resources (add `c` for cropping)
-`operations.list.vehicles.media.width`,    Image size in the list view of vehicles
-`operations.list.vehicles.media.height`
-`operations.list.resources.media.width`,   Image size in the list view of resources
-`operations.list.resources.media.height`
-`operations.list.vehicles.defaultImage`    Image for vehicles without image in the list view
-`.path`
-`operations.list.resources.defaultImage`   Image for resources without image in the list view
-`.path`
-=========================================  ===================================================================
+.. list-table::
+   :header-rows: 1
+   :widths: 45 55
+
+   *  -  Setting
+      -  Description
+   *  -  `operations.persistence.storagePid`
+      -  Sysfolder with the data of operations (default storage page)
+   *  -  `operations.persistence.recursive`
+      -  Recursion level for the storage page (default: `1`)
+   *  -  `operations.operationSinglePid`
+      -  Page with the single view of operations
+   *  -  `operations.vehicleSinglePid`
+      -  Page with the single view of vehicles
+   *  -  `operations.resourceSinglePid`
+      -  Page with the single view of resources
+   *  -  `operations.rootCategory`
+      -  Uid of the root category of operations, see
+         :ref:`Categories <configuration-categories>`
+   *  -  `operations.view.templateRootPath`
+      -  Path to your own templates, see :ref:`Templates <fluid-template-files>`
+   *  -  `operations.view.partialRootPath`
+      -  Path to your own partials
+   *  -  `operations.view.layoutRootPath`
+      -  Path to your own layouts
+   *  -  `operations.css`
+      -  CSS file of the extension, empty for no CSS
+   *  -  `operations.itemsPerPage`
+      -  Operations per page in the list view (default: `10`)
+   *  -  `operations.limit`
+      -  Maximum number of operations in the list view (default: `200`)
+   *  -  `operations.lastYears`
+      -  Number of years in the year filter and in the statistics (default: `5`)
+   *  -  `operations.hideFilter`
+      -  Hide the filter form in the list view
+   *  -  `operations.hidePagination`
+      -  Hide the pagination in the list view
+   *  -  `operations.paginate.insertAbove`
+      -  Show the pagination above the list
+   *  -  `operations.paginate.insertBelow`
+      -  Show the pagination below the list
+   *  -  `operations.paginate.maximumLinks`
+      -  Maximum number of page links in the pagination (default: `6`)
+   *  -  `operations.showMediaInList`
+      -  Show the first image of an operation in the list view
+   *  -  `operations.increaseImage`
+      -  Link images in the single view to the large image, e.g. for a lightbox
+   *  -  `operations.listMediaWidth`
+      -  Image width in the list view of operations (add `c` for cropping)
+   *  -  `operations.listMediaHeight`
+      -  Image height in the list view of operations (add `c` for cropping)
+   *  -  `operations.singleMediaWidth`
+      -  Image width in the single views of operations, vehicles and resources
+         (add `c` for cropping)
+   *  -  `operations.singleMediaHeight`
+      -  Image height in the single views of operations, vehicles and resources
+         (add `c` for cropping)
+   *  -  `operations.list.vehicles.media.width`
+      -  Image width in the list view of vehicles
+   *  -  `operations.list.vehicles.media.height`
+      -  Image height in the list view of vehicles
+   *  -  `operations.list.vehicles.defaultImage.path`
+      -  Path to the image for vehicles without an image in the list view
+   *  -  `operations.list.resources.media.width`
+      -  Image width in the list view of resources
+   *  -  `operations.list.resources.media.height`
+      -  Image height in the list view of resources
+   *  -  `operations.list.resources.defaultImage.path`
+      -  Path to the image for resources without an image in the list view
 
 All settings with their types and default values are defined in the file
 ``Configuration/Sets/Operations/settings.definitions.yaml`` of the extension.
