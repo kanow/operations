@@ -201,13 +201,17 @@ class OperationController extends BaseController
     /**
      * action for statistics
      *
+     * The statistics action is cached. It must therefore only depend on the plugin settings and on
+     * query parameters that are part of the cache identifier of the page, see listAction().
+     *
      * @throws InvalidQueryException
      */
-    public function statisticsAction(?OperationDemand $demand = null): ResponseInterface
+    public function statisticsAction(): ResponseInterface
     {
-        $demand = $this->createDemandObjectFromSettings($demand);
+        $demand = $this->createDemandFromQueryParameters();
+        $this->addCacheTagForTable('tx_operations_domain_model_operation');
+        $this->addCacheTagForTable('tx_operations_domain_model_type');
 
-        /** @var OperationDemand $demand */
         $operations = $this->operationRepository->findDemandedForStatistics($demand, $this->settings);
         $operationUids = $this->buildUidList($operations);
 
@@ -224,6 +228,9 @@ class OperationController extends BaseController
                 'operationsGroupedByYear' => $operationsGroupedByYear,
                 'count' => $this->operationRepository->countDemandedForStatistics($demand, $this->settings),
                 'years' => $years,
+                'availableYears' => $this->generateYearsOfPluginOperations(),
+                'types' => $types,
+                'demand' => $demand,
             ]
         );
         return $this->htmlResponse();
@@ -245,13 +252,45 @@ class OperationController extends BaseController
      */
     protected function getCurrentPageFromQueryParameters(): int
     {
+        return max(1, $this->getIntegerOrNull($this->getPluginQueryParameters(), 'currentPage') ?? 1);
+    }
+
+    /**
+     * Creates the filter of the statistics (year, type and category) from the query parameters of
+     * the plugin only, see getCurrentPageFromQueryParameters().
+     */
+    protected function createDemandFromQueryParameters(): OperationDemand
+    {
+        $demand = $this->createDemandObjectFromSettings(null);
+        $filter = $this->getPluginQueryParameters()['demand'] ?? null;
+        if (is_array($filter)) {
+            $demand->setBegin($this->getIntegerOrNull($filter, 'begin'));
+            $demand->setType($this->getIntegerOrNull($filter, 'type'));
+            $demand->setCategory($this->getIntegerOrNull($filter, 'category'));
+        }
+        return $demand;
+    }
+
+    /**
+     * @param array<mixed> $values
+     */
+    private function getIntegerOrNull(array $values, string $key): ?int
+    {
+        $value = $values[$key] ?? null;
+        return is_numeric($value) ? (int)$value : null;
+    }
+
+    /**
+     * @return array<mixed>
+     */
+    private function getPluginQueryParameters(): array
+    {
         $pluginNamespace = $this->extensionService->getPluginNamespace(
             $this->request->getControllerExtensionName(),
             $this->request->getPluginName()
         );
         $pluginParameters = $this->request->getQueryParams()[$pluginNamespace] ?? [];
-        $currentPage = is_array($pluginParameters) ? ($pluginParameters['currentPage'] ?? 1) : 1;
-        return is_numeric($currentPage) ? max(1, (int)$currentPage) : 1;
+        return is_array($pluginParameters) ? $pluginParameters : [];
     }
 
     /**

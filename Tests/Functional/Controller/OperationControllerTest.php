@@ -751,4 +751,77 @@ final class OperationControllerTest extends FunctionalTestCase
         self::assertStringContainsString('No data available', $html);
         self::assertStringNotContainsString('operations-chart', $html);
     }
+
+    /**
+     * @param array<string, string|int> $demand
+     */
+    private function renderStatisticsWithDemand(array $demand): string
+    {
+        $this->importCSVDataSet(self::FIXTURES_PATH . 'StatisticsOperations.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . 'StatisticsContentElement.csv');
+
+        $queryParameters = [];
+        foreach ($demand as $property => $value) {
+            $queryParameters['tx_operations_pi1[demand][' . $property . ']'] = $value;
+        }
+        return $this->renderPage(self::STATISTICS_PAGE_UID, $queryParameters);
+    }
+
+    #[Test]
+    public function statisticsActionFiltersByYearFromQueryParameters(): void
+    {
+        $html = $this->renderStatisticsWithDemand(['begin' => 2022]);
+
+        self::assertStringContainsString('<th class="text-left">2022</th><td class="text-left">1</td>', $html);
+        self::assertStringNotContainsString('<th class="text-left">2023</th>', $html);
+    }
+
+    #[Test]
+    public function statisticsActionFiltersByTypeFromQueryParameters(): void
+    {
+        $html = $this->renderStatisticsWithDemand(['type' => 2]);
+
+        self::assertStringContainsString('<th class="text-left">2023</th><td class="text-left">1</td>', $html);
+        self::assertStringNotContainsString('<th class="text-left">2022</th>', $html);
+    }
+
+    #[Test]
+    public function statisticsActionFiltersByCategoryFromQueryParameters(): void
+    {
+        $html = $this->renderStatisticsWithDemand(['category' => 2]);
+
+        self::assertStringContainsString('<th class="text-left">2023</th><td class="text-left">1</td>', $html);
+    }
+
+    #[Test]
+    public function statisticsActionIgnoresOtherAndInvalidDemandValues(): void
+    {
+        $html = $this->renderStatisticsWithDemand(['begin' => 'abc', 'type' => '', 'searchstring' => 'no-match', 'limit' => 1]);
+
+        self::assertStringContainsString('<th class="text-left">2023</th><td class="text-left">3</td>', $html);
+        self::assertStringContainsString('<th class="text-left">2022</th><td class="text-left">1</td>', $html);
+    }
+
+    /**
+     * The request body is not part of the page cache identifier.
+     */
+    #[Test]
+    public function statisticsActionIgnoresDemandInRequestBody(): void
+    {
+        $this->importCSVDataSet(self::FIXTURES_PATH . 'StatisticsOperations.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . 'StatisticsContentElement.csv');
+
+        $body = new Stream('php://temp', 'rw');
+        $body->write(http_build_query(['tx_operations_pi1' => ['demand' => ['begin' => 2022]]]));
+
+        $request = (new InternalRequest())
+            ->withPageId(self::STATISTICS_PAGE_UID)
+            ->withMethod('POST')
+            ->withHeader('Content-Type', 'application/x-www-form-urlencoded')
+            ->withBody($body);
+        $response = $this->executeFrontendSubRequest($request);
+
+        self::assertSame(200, $response->getStatusCode());
+        self::assertStringContainsString('<th class="text-left">2023</th>', (string)$response->getBody());
+    }
 }

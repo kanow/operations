@@ -84,6 +84,17 @@ moment.js-Versionen haben bekannte Sicherheitslücken. Wer ein eigenes
 `Js/Chart.js` ändern. Wenn ein eigenes Chart-Skript eine Zeitachse verwendet,
 muss moment.js selbst vor Chart.js eingebunden werden.
 
+Die Statistik wird jetzt gecacht. Sie nimmt einen Filter
+(`tx_operations_pi1[demand]`) nur noch aus der URL an, mit den Feldern `begin`
+(Jahr), `type` und `category`. Eigene Links mit einem solchen Filter
+funktionieren weiterhin, wenn sie einen gültigen `cHash` enthalten, z. B. mit
+:html:`<f:link.action>` erzeugt. Formulare mit der Methode POST filtern die
+Statistik nicht mehr. Siehe
+:ref:`Statistik mit Links filtern <statistics-filter>`. Der Cache der Seiten wird geleert, wenn ein Einsatz oder ein
+Einsatztyp geändert wird. Einsätze, die über ihre Start- oder Stoppzeit ein-
+oder ausgeblendet werden, brauchen weiterhin eine Cache-Lebensdauer oder eine
+`config.cache` Konfiguration.
+
 Geändertes Verhalten
 ^^^^^^^^^^^^^^^^^^^^
 

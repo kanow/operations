@@ -19,7 +19,7 @@ parameters:
 			path: ../../../Classes/Controller/OperationController.php
 
 		-
-			rawMessage: 'Class cognitive complexity is 31, keep it under 10'
+			rawMessage: 'Class cognitive complexity is 32, keep it under 10'
 			identifier: complexity.classLike
 			count: 1
 			path: ../../../Classes/Controller/OperationController.php

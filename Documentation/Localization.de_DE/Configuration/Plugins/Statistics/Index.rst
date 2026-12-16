@@ -32,6 +32,38 @@ Es ist die gleiche Einstellung wie bei der normalen Listenansicht.
 Jahre in denen keine Einsätze stattfanden, werden ignoriert und nicht mit
 ausgegeben.
 
+.. _statistics-filter:
+
+Statistik mit Links filtern
+===========================
+
+Links können die Statistik nach Jahr (`begin`), Einsatztyp (`type`) und
+Kategorie (`category`) filtern. Die Extension gibt solche Links nicht selbst
+aus. Ergänzt sie in eurem eigenen Template
+``Operation/Statistics.fluid.html``, z. B. ein Menü mit allen Jahren:
+
+.. code-block:: html
+
+    <ul>
+        <li><f:link.action action="statistics">Alle Jahre</f:link.action></li>
+        <f:for each="{availableYears}" as="year">
+            <li class="{f:if(condition: '{demand.begin} == {year}', then: 'active')}">
+                <f:link.action action="statistics" arguments="{demand: {begin: year}}">{year}</f:link.action>
+            </li>
+        </f:for>
+    </ul>
+
+Dafür stehen im Template diese Variablen bereit:
+
+*  `availableYears`: die Jahre ohne den Filter, begrenzt durch „letzte Jahre“
+*  `types`: alle Einsatztypen, z. B. für Links mit :html:`{demand: {type: type.uid}}`
+*  `demand`: der aktive Filter
+
+Erzeugt die Links immer mit :html:`<f:link.action>`. Der ViewHelper ergänzt den
+`cHash`, damit jede gefilterte Seite getrennt gecacht wird. Ein Formular mit der
+Methode POST filtert die Statistik nicht.
+
+
 JavaScript für Statistiken anpassen
 ===================================
 

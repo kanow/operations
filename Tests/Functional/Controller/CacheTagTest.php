@@ -11,6 +11,7 @@ use TYPO3\CMS\Core\Cache\Backend\Typo3DatabaseBackend;
 use TYPO3\CMS\Core\Database\ConnectionPool;
 use TYPO3\CMS\Core\DataHandling\DataHandler;
 use TYPO3\CMS\Core\Localization\LanguageServiceFactory;
+use TYPO3\CMS\Frontend\Page\CacheHashCalculator;
 use TYPO3\TestingFramework\Core\Functional\Framework\Frontend\InternalRequest;
 use TYPO3\TestingFramework\Core\Functional\FunctionalTestCase;
 
@@ -26,6 +27,10 @@ final class CacheTagTest extends FunctionalTestCase
     private const LIST_PAGE_UID = 1;
 
     private const SHOW_PAGE_UID = 4;
+
+    private const STATISTICS_PAGE_UID = 5;
+
+    private const OPERATIONS_OF_2023 = '<th class="text-left">2023</th><td class="text-left">3</td>';
 
     protected array $testExtensionsToLoad = ['kanow/operations'];
 
@@ -143,6 +148,54 @@ final class CacheTagTest extends FunctionalTestCase
             $this->getPageCacheTags(),
             static fn(string $tag): bool => $tag === 'tx_operations_domain_model_operation_1'
         ));
+    }
+
+    #[Test]
+    public function statisticsAreCachedAndTaggedWithTheOperationAndTypeTables(): void
+    {
+        $this->importCSVDataSet(self::OPERATION_FIXTURES_PATH . 'StatisticsOperations.csv');
+        $this->importCSVDataSet(self::OPERATION_FIXTURES_PATH . 'StatisticsContentElement.csv');
+
+        $this->renderPage(self::STATISTICS_PAGE_UID);
+
+        $tags = $this->getPageCacheTags();
+        self::assertContains('tx_operations_domain_model_operation', $tags);
+        self::assertContains('tx_operations_domain_model_type', $tags);
+
+        // A change without the DataHandler does not flush the cache
+        $this->get(ConnectionPool::class)->getConnectionForTable('tx_operations_domain_model_operation')
+            ->update('tx_operations_domain_model_operation', ['hidden' => 1], ['uid' => 1]);
+        self::assertStringContainsString(self::OPERATIONS_OF_2023, $this->renderPage(self::STATISTICS_PAGE_UID));
+    }
+
+    #[Test]
+    public function hiddenOperationDisappearsFromCachedStatistics(): void
+    {
+        $this->importCSVDataSet(self::OPERATION_FIXTURES_PATH . 'StatisticsOperations.csv');
+        $this->importCSVDataSet(self::OPERATION_FIXTURES_PATH . 'StatisticsContentElement.csv');
+
+        self::assertStringContainsString(self::OPERATIONS_OF_2023, $this->renderPage(self::STATISTICS_PAGE_UID));
+
+        $this->hideRecord('tx_operations_domain_model_operation', 1);
+
+        self::assertStringNotContainsString(self::OPERATIONS_OF_2023, $this->renderPage(self::STATISTICS_PAGE_UID));
+    }
+
+    #[Test]
+    public function filteredStatisticsAreCachedSeparately(): void
+    {
+        $this->importCSVDataSet(self::OPERATION_FIXTURES_PATH . 'StatisticsOperations.csv');
+        $this->importCSVDataSet(self::OPERATION_FIXTURES_PATH . 'StatisticsContentElement.csv');
+        $queryParameters = ['tx_operations_pi1[demand][begin]' => 2022];
+        $queryParameters['cHash'] = $this->get(CacheHashCalculator::class)->generateForParameters(
+            http_build_query(['id' => self::STATISTICS_PAGE_UID] + $queryParameters)
+        );
+
+        self::assertStringNotContainsString(self::OPERATIONS_OF_2023, $this->renderPage(self::STATISTICS_PAGE_UID, $queryParameters));
+        self::assertStringContainsString(self::OPERATIONS_OF_2023, $this->renderPage(self::STATISTICS_PAGE_UID));
+
+        $cachedPages = $this->get(ConnectionPool::class)->getConnectionForTable('cache_pages')->count('*', 'cache_pages', []);
+        self::assertSame(2, $cachedPages);
     }
 
     #[Test]

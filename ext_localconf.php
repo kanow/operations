@@ -34,10 +34,7 @@ ExtensionUtility::configurePlugin(
     [
         OperationController::class => 'statistics',
     ],
-    // non-cacheable actions
-    [
-        OperationController::class => 'statistics',
-    ]
+    []
 );
 ExtensionUtility::configurePlugin(
     'Operations',

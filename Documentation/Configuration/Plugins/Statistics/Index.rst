@@ -29,6 +29,38 @@ It's the same setting as in the normal list and can be overridden directly in th
 Years without any operations will be ignored.
 
 
+.. _statistics-filter:
+
+Filter the statistics with links
+================================
+
+Links can filter the statistics by year (`begin`), operation type (`type`) and
+category (`category`). The extension does not render such links itself. Add
+them to your own template ``Operation/Statistics.fluid.html``, e.g. a menu with
+all years:
+
+.. code-block:: html
+
+    <ul>
+        <li><f:link.action action="statistics">All years</f:link.action></li>
+        <f:for each="{availableYears}" as="year">
+            <li class="{f:if(condition: '{demand.begin} == {year}', then: 'active')}">
+                <f:link.action action="statistics" arguments="{demand: {begin: year}}">{year}</f:link.action>
+            </li>
+        </f:for>
+    </ul>
+
+These variables are available in the template for this purpose:
+
+*  `availableYears`: the years without the filter, limited by "lastYears"
+*  `types`: all operation types, e.g. for links with :html:`{demand: {type: type.uid}}`
+*  `demand`: the active filter
+
+Always create the links with :html:`<f:link.action>`. It adds the `cHash`, so
+that every filtered page is cached separately. A form sent with the method POST
+does not filter the statistics.
+
+
 Change JavaScript for statistics
 ================================
 

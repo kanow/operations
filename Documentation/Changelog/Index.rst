@@ -81,6 +81,16 @@ versions have known vulnerabilities. If you use your own `Statistics`
 template, change the path of the chart library to `Js/Chart.js`. If your own
 chart script uses a time axis, include moment.js yourself before Chart.js.
 
+The statistics are now cached. They only accept a filter
+(`tx_operations_pi1[demand]`) from the URL, with the fields `begin` (year),
+`type` and `category`. Your own links with such a filter still work if they
+contain a valid `cHash`, e.g. created by :html:`<f:link.action>`. Forms sent
+with the method POST no longer filter the statistics. See
+:ref:`Filter the statistics with links <statistics-filter>`. The cached pages
+are flushed if an operation or an operation type is changed. Operations that
+are hidden or shown by their start or end time still need a cache lifetime or a
+`config.cache` configuration.
+
 Changed behaviour
 ^^^^^^^^^^^^^^^^^
 
