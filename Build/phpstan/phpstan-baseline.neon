@@ -16,7 +16,7 @@ parameters:
 			path: ../../Classes/Service/CategoryService.php
 
 		-
-			message: "#^Class cognitive complexity is 32, keep it under 10$#"
+			message: "#^Class cognitive complexity is 30, keep it under 10$#"
 			count: 1
 			path: ../../Classes/Controller/OperationController.php
 

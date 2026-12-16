@@ -31,6 +31,11 @@ Die Suche in der Listenansicht bricht nicht mehr mit einem Fehler 500 ab, wenn
 Jahr, Typ oder Kategorie mit leerem Wert gesendet werden. Ein leerer Wert
 bedeutet jetzt wie `0`, dass nicht gefiltert wird.
 
+Die Suche nimmt nur noch die Felder des Filterformulars an (Jahr, Typ, Kategorie
+und Suchtext). Bisher konnten Besucher die Einstellung
+`plugin.tx_operations.settings.limit` mit einer manipulierten Anfrage umgehen.
+Eine ungültige Seitenzahl zeigt die erste Seite statt eines Fehlers.
+
 8.2.2
 =====
 

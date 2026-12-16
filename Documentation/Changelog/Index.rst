@@ -31,6 +31,11 @@ The search in the list view no longer fails with an error 500 if the year, type
 or category is sent with an empty value. An empty value now means no filter,
 like `0`.
 
+The search only accepts the fields of the filter form (year, type, category and
+search text). Before, a visitor could bypass the setting
+`plugin.tx_operations.settings.limit` with a manipulated request. An invalid
+page number shows the first page instead of an error.
+
 8.2.2
 =====
 

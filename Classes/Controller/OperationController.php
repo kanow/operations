@@ -157,7 +157,7 @@ class OperationController extends BaseController
         $demanded = $this->operationRepository->findDemanded($demand, $this->settings);
 
         if ($this->settings['hidePagination'] != 1) {
-            $currentPage = $this->request->hasArgument('currentPage') ? $this->request->getArgument('currentPage') : $currentPage;
+            $currentPage = max(1, $currentPage);
             $paginationConfiguration = $this->settings['paginate'] ?? [];
             $itemsPerPage = $this->getItemsPerPage();
             $maximumNumberOfLinks = (int)($paginationConfiguration['maximumLinks'] ?? 0);
@@ -193,7 +193,9 @@ class OperationController extends BaseController
         $this->storagePidFallback();
         if ($this->arguments->hasArgument('demand')) {
             $propertyMappingConfiguration = $this->arguments->getArgument('demand')->getPropertyMappingConfiguration();
-            $propertyMappingConfiguration->allowAllProperties();
+            // Only the fields of the filter form. A visitor must not change e.g. the limit.
+            $propertyMappingConfiguration->allowProperties('begin', 'type', 'category', 'searchstring');
+            $propertyMappingConfiguration->skipUnknownProperties();
             $propertyMappingConfiguration->setTypeConverterOption(PersistentObjectConverter::class, PersistentObjectConverter::CONFIGURATION_CREATION_ALLOWED, true);
         }
     }
