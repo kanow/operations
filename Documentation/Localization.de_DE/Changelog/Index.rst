@@ -150,6 +150,12 @@ Blätternavigation die Einstellung `itemsPerPage`, und die TypoScript-Einstellun
 `paginate.itemsPerPage` wurde entfernt. Wer sie geändert hat, verwendet
 stattdessen `operations.itemsPerPage`.
 
+Die Suche in der Listenansicht nimmt nur noch die Felder des Filterformulars an
+(Jahr, Typ, Kategorie und Suchtext). Bisher konnten Besucher die Einstellung
+`operations.limit` mit einer manipulierten Anfrage umgehen. Der Suchtext ist auf
+255 Zeichen begrenzt, und eine ungültige Seitenzahl zeigt die erste Seite
+statt eines Fehlers.
+
 Umbenannte Sprachdateien
 ^^^^^^^^^^^^^^^^^^^^^^^^
 

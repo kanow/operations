@@ -11,7 +11,7 @@
 
 		<f:form.select prependOptionLabel="{f:translate(key:'filter.selectCategory.first')}" prependOptionValue="0" id="category" name="category" property="category" options="{categories}" optionValueField="uid" optionLabelField="title" />
 
-		<f:form.textfield property="searchstring" placeholder="{f:translate(key:'filter.searchstring.placeholder')}" />
+		<f:form.textfield property="searchstring" maxlength="{f:constant(name: 'Kanow\Operations\Domain\Model\OperationDemand::MAXIMUM_SEARCHSTRING_LENGTH')}" placeholder="{f:translate(key:'filter.searchstring.placeholder')}" />
 
 		<f:form.submit class="button" value="{f:translate(key:'filter.submit')}" />
 	</f:form>

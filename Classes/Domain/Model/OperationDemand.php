@@ -37,6 +37,8 @@ use TYPO3\CMS\Extbase\DomainObject\AbstractValueObject;
  */
 class OperationDemand extends AbstractValueObject
 {
+    public const MAXIMUM_SEARCHSTRING_LENGTH = 255;
+
     /**
      * Operation onlyEld for demand
      */
@@ -142,11 +144,11 @@ class OperationDemand extends AbstractValueObject
     }
 
     /**
-     * Sets the searchstring
+     * Sets the searchstring, limited to the maximum length
      */
     public function setSearchstring(string $searchstring): void
     {
-        $this->searchstring = $searchstring;
+        $this->searchstring = mb_substr($searchstring, 0, self::MAXIMUM_SEARCHSTRING_LENGTH);
     }
 
     /**

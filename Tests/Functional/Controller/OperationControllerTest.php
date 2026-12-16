@@ -6,7 +6,9 @@ namespace Kanow\Operations\Tests\Functional\Controller;
 
 use Kanow\Operations\Controller\BaseController;
 use Kanow\Operations\Controller\OperationController;
+use Kanow\Operations\Domain\Model\OperationDemand;
 use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
 use TYPO3\CMS\Core\Http\Stream;
 use TYPO3\CMS\Extbase\Mvc\Controller\Exception\RequiredArgumentMissingException;
@@ -475,6 +477,47 @@ final class OperationControllerTest extends FunctionalTestCase
 
         self::assertStringContainsString('No results', $html);
         self::assertStringNotContainsString('Kitchen fire', $html);
+    }
+
+    #[Test]
+    public function filterFormLimitsTheLengthOfTheSearchString(): void
+    {
+        $html = $this->renderListWithOperations();
+
+        self::assertStringContainsString('maxlength="' . OperationDemand::MAXIMUM_SEARCHSTRING_LENGTH . '"', $html);
+    }
+
+    #[Test]
+    public function searchActionIgnoresTheLimitOfTheVisitor(): void
+    {
+        $html = $this->renderSearchWithOperations(['limit' => 1]);
+
+        self::assertStringContainsString('3 operations found', $html);
+    }
+
+    #[Test]
+    #[DataProvider('invalidPageNumbers')]
+    public function searchActionWithInvalidPageNumberRendersFirstPage(int $currentPage): void
+    {
+        $this->importCSVDataSet(self::FIXTURES_PATH . 'TwelveOperations.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . 'ListContentElement.csv');
+
+        $html = $this->renderPage(self::LIST_PAGE_UID, [
+            'tx_operations_pi1[controller]' => 'Operation',
+            'tx_operations_pi1[action]' => 'search',
+            'tx_operations_pi1[currentPage]' => $currentPage,
+        ]);
+
+        self::assertStringContainsString('Visible Operations: 1 - 10', $html);
+    }
+
+    /**
+     * @return \Iterator<string, array{int}>
+     */
+    public static function invalidPageNumbers(): \Iterator
+    {
+        yield 'zero' => [0];
+        yield 'negative' => [-1];
     }
 
     #[Test]

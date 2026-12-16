@@ -19,7 +19,7 @@ parameters:
 			path: ../../../Classes/Controller/OperationController.php
 
 		-
-			rawMessage: 'Class cognitive complexity is 33, keep it under 10'
+			rawMessage: 'Class cognitive complexity is 31, keep it under 10'
 			identifier: complexity.classLike
 			count: 1
 			path: ../../../Classes/Controller/OperationController.php
@@ -94,12 +94,6 @@ parameters:
 			rawMessage: 'Only booleans are allowed in &&, int given on the right side.'
 			identifier: booleanAnd.rightNotBoolean
 			count: 2
-			path: ../../../Classes/Controller/OperationController.php
-
-		-
-			rawMessage: 'Parameter #2 $currentPageNumber of class TYPO3\CMS\Extbase\Pagination\QueryResultPaginator constructor expects int, mixed given.'
-			identifier: argument.type
-			count: 1
 			path: ../../../Classes/Controller/OperationController.php
 
 		-

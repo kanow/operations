@@ -141,6 +141,12 @@ Now the pagination uses the setting `itemsPerPage`, and the TypoScript setting
 `paginate.itemsPerPage` was removed. If you changed it, use
 `operations.itemsPerPage` instead.
 
+The search in the list view only accepts the fields of the filter form (year,
+type, category and search text). Before, a visitor could bypass the setting
+`operations.limit` with a manipulated request. The search text is limited to
+255 characters, and an invalid page number shows the first page instead of an
+error.
+
 Renamed language files
 ^^^^^^^^^^^^^^^^^^^^^^
 

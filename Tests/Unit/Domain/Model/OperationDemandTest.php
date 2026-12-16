@@ -109,6 +109,14 @@ final class OperationDemandTest extends UnitTestCase
     }
 
     #[Test]
+    public function setSearchstringLimitsTheLength(): void
+    {
+        $this->subject->setSearchstring(str_repeat('ü', OperationDemand::MAXIMUM_SEARCHSTRING_LENGTH + 1));
+
+        self::assertSame(str_repeat('ü', OperationDemand::MAXIMUM_SEARCHSTRING_LENGTH), $this->subject->getSearchstring());
+    }
+
+    #[Test]
     public function getCategoryInitiallyReturnsNull(): void
     {
         self::assertNull($this->subject->getCategory());

@@ -80,6 +80,15 @@ Different content types
 
             Single View for resources
 
+.. _search-text:
+
+Search text of the list view
+============================
+
+The search text of the filter form can have up to 255 characters. Longer texts
+are cut off. The search looks for the whole text in the fields of the
+TypoScript setting `plugin.tx_operations.settings.searchFields`.
+
 .. toctree::
    :hidden:
 

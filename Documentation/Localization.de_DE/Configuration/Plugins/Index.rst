@@ -78,6 +78,15 @@ Die verschiedenen Inhaltstypen
 
             Einzelansicht für die Hilfsmittel
 
+.. _search-text:
+
+Suchtext der Listenansicht
+==========================
+
+Der Suchtext im Filterformular darf bis zu 255 Zeichen lang sein. Längere Texte
+werden abgeschnitten. Die Suche sucht den gesamten Text in den Feldern der
+TypoScript-Einstellung `plugin.tx_operations.settings.searchFields`.
+
 .. toctree::
    :hidden:
 
