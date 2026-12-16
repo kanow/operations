@@ -264,10 +264,8 @@ Im Backend findet ihr den Upgrade Wizard im Modul :guilabel:`System > Upgrade`
 unter „Upgrade Wizard“. Führt ihn vor „Analyze Database Structure“ im Modul
 :guilabel:`System > Maintenance` aus.
 
-..  TODO: Replace the headline with the final version number before the release.
-
-8.2.3 (kommendes Release)
-=========================
+8.2.3
+=====
 
 Die Anzahl der Einsätze pro Seite in der Listenansicht (Feld „Items per
 page“ im Plugin, TypoScript-Konstante
@@ -282,6 +280,18 @@ geändert hat, verwendet stattdessen die Konstante
 Die Suche in der Listenansicht bricht nicht mehr mit einem Fehler 500 ab, wenn
 Jahr, Typ oder Kategorie mit leerem Wert gesendet werden. Ein leerer Wert
 bedeutet jetzt wie `0`, dass nicht gefiltert wird.
+
+Die Suche nimmt nur noch die Felder des Filterformulars an (Jahr, Typ, Kategorie
+und Suchtext). Bisher konnten Besucher die Einstellung
+`plugin.tx_operations.settings.limit` mit einer manipulierten Anfrage umgehen.
+Eine ungültige Seitenzahl zeigt die erste Seite statt eines Fehlers.
+
+Listenansicht, Suche und Detailansicht schreiben keine PHP-Warnungen mehr ins
+Log, wenn die Site-Einstellung `operations.rootCategory` fehlt oder ein Einsatz
+keinen Typ hat.
+
+In TYPO3 13 ist jetzt mindestens Version 13.4.2 nötig. In 13.4.0 und 13.4.1
+bricht die Blätternavigation der Listenansicht wegen eines Fehlers im Core ab.
 
 8.2.2
 =====

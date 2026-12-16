@@ -249,10 +249,8 @@ In the backend, you find the upgrade wizard in the module
 :guilabel:`System > Upgrade` in "Upgrade Wizard". Run it before "Analyze
 Database Structure" in the module :guilabel:`System > Maintenance`.
 
-..  TODO: Replace the headline with the final version number before the release.
-
-8.2.3 (upcoming release)
-========================
+8.2.3
+=====
 
 The number of operations per page in the list view (field "Items per page"
 of the plugin, TypoScript constant
@@ -267,6 +265,17 @@ instead.
 The search in the list view no longer fails with an error 500 if the year, type
 or category is sent with an empty value. An empty value now means no filter,
 like `0`.
+
+The search only accepts the fields of the filter form (year, type, category and
+search text). Before, a visitor could bypass the setting
+`plugin.tx_operations.settings.limit` with a manipulated request. An invalid
+page number shows the first page instead of an error.
+
+The list, search and detail view no longer write PHP warnings to the log if the
+site setting `operations.rootCategory` is missing or an operation has no type.
+
+In TYPO3 13, at least version 13.4.2 is required now. In 13.4.0 and 13.4.1, the
+pagination of the list view fails because of a bug in the core.
 
 8.2.2
 =====
