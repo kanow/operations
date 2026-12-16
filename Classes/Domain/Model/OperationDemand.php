@@ -66,11 +66,11 @@ class OperationDemand extends AbstractValueObject
     protected ?int $category = null;
 
     /**
-     * onlyEld for demanded
+     * onlyEld for demanded, an empty request value is mapped to null
      */
-    public function setOnlyEld(int $onlyEld): void
+    public function setOnlyEld(?int $onlyEld): void
     {
-        $this->onlyEld = $onlyEld;
+        $this->onlyEld = $onlyEld ?? 0;
     }
 
     /**
@@ -92,9 +92,9 @@ class OperationDemand extends AbstractValueObject
     }
 
     /**
-     * Sets the type
+     * Sets the type, an empty request value is mapped to null
      */
-    public function setType(int $type): void
+    public function setType(?int $type): void
     {
         $this->type = $type;
     }
@@ -126,11 +126,11 @@ class OperationDemand extends AbstractValueObject
     }
 
     /**
-     * Sets the begin
+     * Sets the begin, an empty request value is mapped to null
      */
-    public function setBegin(int $begin): void
+    public function setBegin(?int $begin): void
     {
-        $this->begin = $begin;
+        $this->begin = $begin ?? 0;
     }
 
     /**
@@ -160,9 +160,9 @@ class OperationDemand extends AbstractValueObject
     }
 
     /**
-     * Sets the category
+     * Sets the category, an empty request value is mapped to null
      */
-    public function setCategory(int $category): void
+    public function setCategory(?int $category): void
     {
         $this->category = $category;
     }

@@ -396,6 +396,32 @@ final class OperationControllerTest extends FunctionalTestCase
     }
 
     #[Test]
+    public function searchActionTreatsEmptyFilterValuesLikeZero(): void
+    {
+        $html = $this->renderSearchWithOperations([
+            'begin' => '',
+            'type' => '',
+            'category' => '',
+            'onlyEld' => '',
+            'searchstring' => '',
+        ]);
+
+        self::assertStringContainsString('Kitchen fire', $html);
+        self::assertStringContainsString('Car accident', $html);
+        self::assertStringContainsString('Chimney fire', $html);
+    }
+
+    #[Test]
+    public function searchActionWithEmptyTypeAndCategoryStillFiltersByYear(): void
+    {
+        $html = $this->renderSearchWithOperations(['begin' => 2022, 'type' => '', 'category' => '']);
+
+        self::assertStringContainsString('1 operation found', $html);
+        self::assertStringContainsString('Chimney fire', $html);
+        self::assertStringNotContainsString('Kitchen fire', $html);
+    }
+
+    #[Test]
     public function searchActionFiltersByYear(): void
     {
         $html = $this->renderSearchWithOperations(['begin' => 2022]);
