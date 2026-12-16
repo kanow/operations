@@ -40,6 +40,9 @@ Listenansicht, Suche und Detailansicht schreiben keine PHP-Warnungen mehr ins
 Log, wenn die Site-Einstellung `operations.rootCategory` fehlt oder ein Einsatz
 keinen Typ hat.
 
+In TYPO3 13 ist jetzt mindestens Version 13.4.2 nötig. In 13.4.0 und 13.4.1
+bricht die Blätternavigation der Listenansicht wegen eines Fehlers im Core ab.
+
 8.2.2
 =====
 
