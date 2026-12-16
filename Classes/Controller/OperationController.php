@@ -123,8 +123,6 @@ class OperationController extends BaseController
             $paginationConfiguration = $this->settings['paginate'] ?? [];
             $itemsPerPage = $this->getItemsPerPage();
             $maximumNumberOfLinks = (int)($paginationConfiguration['maximumLinks'] ?? 0);
-            /* @todo use new core pagination in TYPO3 12 by default, if this is available.
-             only use SimplePagination as fallback in TYPO3 11 */
             $paginationClass = $paginationConfiguration['class'] ?? SimplePagination::class;
 
             $paginator = new QueryResultPaginator($operations, $currentPage, $itemsPerPage);
@@ -163,8 +161,6 @@ class OperationController extends BaseController
             $paginationConfiguration = $this->settings['paginate'] ?? [];
             $itemsPerPage = $this->getItemsPerPage();
             $maximumNumberOfLinks = (int)($paginationConfiguration['maximumLinks'] ?? 0);
-            /* @todo use new core pagination in TYPO3 12 by default, if this is available.
-            only use SimplePagination as fallback in TYPO3 11 */
             $paginationClass = $paginationConfiguration['class'] ?? SimplePagination::class;
 
             $paginator = new QueryResultPaginator($demanded, $currentPage, $itemsPerPage);
