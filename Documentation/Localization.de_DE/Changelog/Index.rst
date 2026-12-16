@@ -36,6 +36,10 @@ und Suchtext). Bisher konnten Besucher die Einstellung
 `plugin.tx_operations.settings.limit` mit einer manipulierten Anfrage umgehen.
 Eine ungültige Seitenzahl zeigt die erste Seite statt eines Fehlers.
 
+Listenansicht, Suche und Detailansicht schreiben keine PHP-Warnungen mehr ins
+Log, wenn die Site-Einstellung `operations.rootCategory` fehlt oder ein Einsatz
+keinen Typ hat.
+
 8.2.2
 =====
 

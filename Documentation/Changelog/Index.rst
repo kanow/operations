@@ -36,6 +36,9 @@ search text). Before, a visitor could bypass the setting
 `plugin.tx_operations.settings.limit` with a manipulated request. An invalid
 page number shows the first page instead of an error.
 
+The list, search and detail view no longer write PHP warnings to the log if the
+site setting `operations.rootCategory` is missing or an operation has no type.
+
 8.2.2
 =====
 

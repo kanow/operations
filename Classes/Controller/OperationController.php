@@ -344,7 +344,7 @@ class OperationController extends BaseController
     {
         $site = $this->getRequest()->getAttribute('site');
         $configuration = $site->getConfiguration();
-        $operationsRootCategory = $this->categoryRepository->findByUid((int)$configuration['settings']['operations']['rootCategory']);
+        $operationsRootCategory = $this->categoryRepository->findByUid((int)($configuration['settings']['operations']['rootCategory'] ?? 0));
         if ($operationsRootCategory != null) {
             /** @var Category $operationsRootCategory */
             $categories = $this->categoryService->findAllDescendants($operationsRootCategory);

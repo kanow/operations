@@ -469,7 +469,7 @@ class Operation extends AbstractEntity
     public function getAssignedType(): ?Type
     {
         $type = $this->getType()->toArray();
-        return $type[0];
+        return $type[0] ?? null;
     }
 
     /**

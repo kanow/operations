@@ -9,7 +9,7 @@
 ,"uid","pid","title","begin","type"
 ,1,2,"Kitchen fire",1672574400,1
 ,2,2,"Car accident",1675252800,1
-,3,2,"Chimney fire",1677672000,1
+,3,2,"Chimney fire",1677672000,0
 "tx_operations_domain_model_type"
 ,"uid","pid","title"
 ,1,2,"Operation type"
@@ -17,4 +17,3 @@
 ,"uid_local","uid_foreign","sorting"
 ,1,1,1
 ,2,1,1
-,3,1,1

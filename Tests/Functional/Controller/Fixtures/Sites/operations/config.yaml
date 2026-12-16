@@ -5,6 +5,3 @@ languages:
     title: English
     locale: en_US.UTF-8
     base: /
-settings:
-  operations:
-    rootCategory: 0
