@@ -27,6 +27,10 @@ TypoScript-Einstellung `paginate.itemsPerPage` wurde entfernt. Wer sie
 geändert hat, verwendet stattdessen die Konstante
 `plugin.tx_operations.settings.itemsPerPage` oder das Feld im Plugin.
 
+Die Suche in der Listenansicht bricht nicht mehr mit einem Fehler 500 ab, wenn
+Jahr, Typ oder Kategorie mit leerem Wert gesendet werden. Ein leerer Wert
+bedeutet jetzt wie `0`, dass nicht gefiltert wird.
+
 8.2.2
 =====
 

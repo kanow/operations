@@ -27,6 +27,10 @@ pagination uses the setting `itemsPerPage`, and the TypoScript setting
 `plugin.tx_operations.settings.itemsPerPage` or the field of the plugin
 instead.
 
+The search in the list view no longer fails with an error 500 if the year, type
+or category is sent with an empty value. An empty value now means no filter,
+like `0`.
+
 8.2.2
 =====
 
