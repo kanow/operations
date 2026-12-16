@@ -324,6 +324,22 @@ final class OperationControllerTest extends FunctionalTestCase
     }
 
     #[Test]
+    public function listActionLimitsThePageLinksToMaximumLinks(): void
+    {
+        $this->importCSVDataSet(self::FIXTURES_PATH . 'TwelveOperations.csv');
+        $this->importCSVDataSet(self::FIXTURES_PATH . 'ListContentElementWithOneItemPerPage.csv');
+
+        $html = $this->renderPage(self::LIST_PAGE_UID);
+
+        // 12 pages, but only 6 page links (default of operations.paginate.maximumLinks)
+        self::assertStringContainsString('>6</a>', $html);
+        self::assertStringNotContainsString('>7</a>', $html);
+        self::assertStringContainsString('<li>…</li>', $html);
+        // Link to the last page
+        self::assertStringContainsString('href="/page-12"', $html);
+    }
+
+    #[Test]
     public function listActionRendersSecondPageOfPaginatedOperations(): void
     {
         $this->importCSVDataSet(self::FIXTURES_PATH . 'TwelveOperations.csv');

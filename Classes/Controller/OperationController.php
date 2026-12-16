@@ -105,9 +105,7 @@ class OperationController extends BaseController
             $paginationConfiguration = $this->settings['paginate'] ?? [];
             $itemsPerPage = $this->getItemsPerPage();
             $maximumNumberOfLinks = (int)($paginationConfiguration['maximumLinks'] ?? 0);
-            /* @todo use new core pagination in TYPO3 12 by default, if this is available.
-             only use SimplePagination as fallback in TYPO3 11 */
-            $paginationClass = $paginationConfiguration['class'] ?? SimplePagination::class;
+            $paginationClass = $paginationConfiguration['class'] ?? SlidingWindowPagination::class;
 
             $paginator = new QueryResultPaginator($operations, $currentPage, $itemsPerPage);
             $pagination = $this->getPagination($paginationClass, $maximumNumberOfLinks, $paginator);
@@ -143,9 +141,7 @@ class OperationController extends BaseController
             $paginationConfiguration = $this->settings['paginate'] ?? [];
             $itemsPerPage = $this->getItemsPerPage();
             $maximumNumberOfLinks = (int)($paginationConfiguration['maximumLinks'] ?? 0);
-            /* @todo use new core pagination in TYPO3 12 by default, if this is available.
-            only use SimplePagination as fallback in TYPO3 11 */
-            $paginationClass = $paginationConfiguration['class'] ?? SimplePagination::class;
+            $paginationClass = $paginationConfiguration['class'] ?? SlidingWindowPagination::class;
 
             $paginator = new QueryResultPaginator($demanded, $currentPage, $itemsPerPage);
             $pagination = $this->getPagination($paginationClass, $maximumNumberOfLinks, $paginator);
@@ -227,11 +223,6 @@ class OperationController extends BaseController
     }
 
     /**
-     * Reads the current page of the pagination from the query parameters of the plugin only.
-     * Values from the request body are ignored, because they are not part of the page cache
-     * identifier.
-     */
-    /**
      * Items per page of the pagination: the setting of the plugin or the site setting, 10 if empty
      */
     protected function getItemsPerPage(): int
@@ -240,6 +231,11 @@ class OperationController extends BaseController
         return $itemsPerPage > 0 ? $itemsPerPage : 10;
     }
 
+    /**
+     * Reads the current page of the pagination from the query parameters of the plugin only.
+     * Values from the request body are ignored, because they are not part of the page cache
+     * identifier.
+     */
     protected function getCurrentPageFromQueryParameters(): int
     {
         $pluginNamespace = $this->extensionService->getPluginNamespace(
