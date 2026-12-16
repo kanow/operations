@@ -87,6 +87,40 @@ Der Suchtext im Filterformular darf bis zu 255 Zeichen lang sein. Längere Texte
 werden abgeschnitten. Die Suche sucht den gesamten Text in den Feldern der
 TypoScript-Einstellung `plugin.tx_operations.settings.searchFields`.
 
+.. _search-rate-limit:
+
+Begrenzung der Suchanfragen
+===========================
+
+Die Suche und der Filter der Listenansicht werden nicht gecacht. Zum Schutz des
+Servers sind pro IP-Adresse 30 Anfragen pro Minute erlaubt. Auch die
+Seitenlinks eines Suchergebnisses zählen mit. Wird die Grenze überschritten,
+zeigt das Inhaltselement eine Meldung wie „Too many requests. Please try again
+later.“ an, und die Seite wird mit dem HTTP-Status 429 ausgeliefert. Die Liste
+ohne Filter ist gecacht und nicht begrenzt.
+
+Ihr könnt die Grenze ändern:
+
+.. code-block:: php
+   :caption: config/system/additional.php
+
+   $GLOBALS['TYPO3_CONF_VARS']['SYS']['rateLimiter']['extbase-kanow-operations-controller-operationcontroller-searchaction'] = [
+       'limit' => 60,
+       'interval' => '1 minute',
+   ];
+
+Mit :php:`'policy' => 'no_limit'` schaltet ihr sie ab.
+
+.. attention::
+
+   Wenn eure Website hinter einem Reverse Proxy oder Load Balancer läuft,
+   konfiguriert :php:`$GLOBALS['TYPO3_CONF_VARS']['SYS']['reverseProxyIP']` und
+   :php:`$GLOBALS['TYPO3_CONF_VARS']['SYS']['reverseProxyHeaderMultiValue']`.
+   Sonst sieht TYPO3 bei allen Besuchern die IP-Adresse des Proxys, und sie
+   teilen sich eine gemeinsame Grenze. Mehr dazu in der TYPO3-Dokumentation
+   (englisch):
+   :ref:`TYPO3 hinter einem Reverse Proxy oder Load Balancer <t3coreapi:reverse-proxy-setup>`.
+
 .. toctree::
    :hidden:
 

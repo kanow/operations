@@ -156,6 +156,11 @@ Die Suche in der Listenansicht nimmt nur noch die Felder des Filterformulars an
 255 Zeichen begrenzt, und eine ungültige Seitenzahl zeigt die erste Seite
 statt eines Fehlers.
 
+Die Suche in der Listenansicht ist auf 30 Anfragen pro Minute und IP-Adresse
+begrenzt. Wenn eure Website hinter einem Reverse Proxy läuft, prüft dessen
+Konfiguration in TYPO3, sonst teilen sich alle Besucher eine Grenze. Siehe
+:ref:`Begrenzung der Suchanfragen <search-rate-limit>`.
+
 Umbenannte Sprachdateien
 ^^^^^^^^^^^^^^^^^^^^^^^^
 

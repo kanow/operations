@@ -147,6 +147,11 @@ type, category and search text). Before, a visitor could bypass the setting
 255 characters, and an invalid page number shows the first page instead of an
 error.
 
+The search in the list view is limited to 30 requests per minute and IP
+address. If your website runs behind a reverse proxy, check its configuration
+in TYPO3, otherwise all visitors share one limit. See
+:ref:`Rate limit of the search <search-rate-limit>`.
+
 Renamed language files
 ^^^^^^^^^^^^^^^^^^^^^^
 

@@ -46,6 +46,7 @@ use TYPO3\CMS\Core\Pagination\SimplePagination;
 use TYPO3\CMS\Core\Pagination\SlidingWindowPagination;
 use TYPO3\CMS\Core\Site\Entity\Site;
 use TYPO3\CMS\Core\Utility\GeneralUtility;
+use TYPO3\CMS\Extbase\Attribute\RateLimit;
 use TYPO3\CMS\Extbase\Configuration\ConfigurationManagerInterface;
 use TYPO3\CMS\Extbase\Mvc\Exception\NoSuchArgumentException;
 use TYPO3\CMS\Extbase\Pagination\QueryResultPaginator;
@@ -127,9 +128,13 @@ class OperationController extends BaseController
     /**
      * action search
      *
+     * Not cached and therefore limited per IP address. The links of the pagination call this
+     * action as well. The limit can be changed in $GLOBALS['TYPO3_CONF_VARS']['SYS']['rateLimiter'].
+     *
      * @throws InvalidQueryException
      * @throws NoSuchArgumentException
      */
+    #[RateLimit(limit: 30, interval: '1 minute')]
     public function searchAction(?OperationDemand $demand = null, int $currentPage = 1): ResponseInterface
     {
         $demand = $this->createDemandObjectFromSettings($demand);

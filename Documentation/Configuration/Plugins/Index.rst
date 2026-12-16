@@ -89,6 +89,38 @@ The search text of the filter form can have up to 255 characters. Longer texts
 are cut off. The search looks for the whole text in the fields of the
 TypoScript setting `plugin.tx_operations.settings.searchFields`.
 
+.. _search-rate-limit:
+
+Rate limit of the search
+========================
+
+The search and filter of the list view is not cached. To protect the server,
+every IP address is limited to 30 requests per minute. Page links of a search
+result count as well. If the limit is exceeded, the content element shows the
+message "Too many requests. Please try again later." and the page is sent with
+the HTTP status 429. The list without a filter is cached and not limited.
+
+You can change the limit:
+
+.. code-block:: php
+   :caption: config/system/additional.php
+
+   $GLOBALS['TYPO3_CONF_VARS']['SYS']['rateLimiter']['extbase-kanow-operations-controller-operationcontroller-searchaction'] = [
+       'limit' => 60,
+       'interval' => '1 minute',
+   ];
+
+With :php:`'policy' => 'no_limit'` you switch it off.
+
+.. attention::
+
+   If your website runs behind a reverse proxy or load balancer, configure
+   :php:`$GLOBALS['TYPO3_CONF_VARS']['SYS']['reverseProxyIP']` and
+   :php:`$GLOBALS['TYPO3_CONF_VARS']['SYS']['reverseProxyHeaderMultiValue']`.
+   Otherwise TYPO3 sees the IP address of the proxy for all visitors, and they
+   share one limit. See
+   :ref:`Running TYPO3 behind a reverse proxy or load balancer <t3coreapi:reverse-proxy-setup>`.
+
 .. toctree::
    :hidden:
 

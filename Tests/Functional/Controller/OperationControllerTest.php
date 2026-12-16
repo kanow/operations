@@ -10,6 +10,7 @@ use Kanow\Operations\Domain\Model\OperationDemand;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
+use TYPO3\CMS\Core\Cache\CacheManager;
 use TYPO3\CMS\Core\Http\Stream;
 use TYPO3\CMS\Extbase\Mvc\Controller\Exception\RequiredArgumentMissingException;
 use TYPO3\TestingFramework\Core\Functional\Framework\Frontend\InternalRequest;
@@ -54,6 +55,9 @@ final class OperationControllerTest extends FunctionalTestCase
     protected function setUp(): void
     {
         parent::setUp();
+
+        // The search action is rate limited, the tests must not influence each other
+        $this->get(CacheManager::class)->getCache('ratelimiter')->flush();
 
         $this->importCSVDataSet(__DIR__ . '/Fixtures/Database/RootPage.csv');
     }
@@ -518,6 +522,29 @@ final class OperationControllerTest extends FunctionalTestCase
     {
         yield 'zero' => [0];
         yield 'negative' => [-1];
+    }
+
+    private function getStatusCodeOfSearch(): int
+    {
+        $request = (new InternalRequest())->withPageId(self::LIST_PAGE_UID)->withQueryParameters([
+            'tx_operations_pi1[controller]' => 'Operation',
+            'tx_operations_pi1[action]' => 'search',
+        ]);
+        return $this->executeFrontendSubRequest($request)->getStatusCode();
+    }
+
+    #[Test]
+    public function searchActionIsLimitedToThirtyRequestsPerMinute(): void
+    {
+        $this->importCSVDataSet(self::FIXTURES_PATH . 'ListContentElement.csv');
+
+        for ($i = 1; $i <= 30; $i++) {
+            self::assertSame(200, $this->getStatusCodeOfSearch(), 'Request ' . $i);
+        }
+        self::assertSame(429, $this->getStatusCodeOfSearch());
+
+        // The cached list is not limited
+        $this->renderPage(self::LIST_PAGE_UID);
     }
 
     #[Test]
