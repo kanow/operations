@@ -12,10 +12,8 @@
 Änderungen
 ==========
 
-..  TODO: Replace the headline with the final version number before the release.
-
-8.2.3 (kommendes Release)
-=========================
+8.2.3
+=====
 
 Die Anzahl der Einsätze pro Seite in der Listenansicht (Feld „Items per
 page“ im Plugin, TypoScript-Konstante

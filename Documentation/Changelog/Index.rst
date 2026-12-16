@@ -12,10 +12,8 @@
 Changelog
 =========
 
-..  TODO: Replace the headline with the final version number before the release.
-
-8.2.3 (upcoming release)
-========================
+8.2.3
+=====
 
 The number of operations per page in the list view (field "Items per page"
 of the plugin, TypoScript constant
