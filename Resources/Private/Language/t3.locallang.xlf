@@ -1,0 +1,300 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<xliff version="1.0">
+  <file source-language="en" datatype="plaintext" original="messages" date="2013-11-11T21:36:44Z" product-name="operations" target-language="t3">
+    <header/>
+    <body>
+      <trans-unit id="list.header">
+        <source>List of operations</source>
+        <target>crwdns422167:0crwdne422167:0</target>
+      </trans-unit>
+      <trans-unit id="list.mapHeader">
+        <source>Map of operations</source>
+        <target>crwdns422169:0crwdne422169:0</target>
+      </trans-unit>
+      <trans-unit id="statistics.header">
+        <source>Statistics of operations</source>
+        <target>crwdns422171:0crwdne422171:0</target>
+      </trans-unit>
+      <trans-unit id="statistics.dataTable.header">
+        <source>Table with data</source>
+        <target>crwdns422173:0crwdne422173:0</target>
+      </trans-unit>
+      <trans-unit id="statistics.sum.header">
+        <source>Sum</source>
+        <target>crwdns422175:0crwdne422175:0</target>
+      </trans-unit>
+      <trans-unit id="statistics.chart.header">
+        <source>Chart</source>
+        <target>crwdns422177:0crwdne422177:0</target>
+      </trans-unit>
+      <trans-unit id="backToList">
+        <source>back to list</source>
+        <target>crwdns422179:0crwdne422179:0</target>
+      </trans-unit>
+      <trans-unit id="tx_operations_domain_model_operation">
+        <source>Operation</source>
+        <target>crwdns422181:0crwdne422181:0</target>
+      </trans-unit>
+      <trans-unit id="tx_operations_domain_model_operation.number">
+        <source>Operation number</source>
+        <target>crwdns422183:0crwdne422183:0</target>
+      </trans-unit>
+      <trans-unit id="tx_operations_domain_model_operation.title">
+        <source>Title</source>
+        <target>crwdns422185:0crwdne422185:0</target>
+      </trans-unit>
+      <trans-unit id="tx_operations_domain_model_operation.location">
+        <source>Location of operation</source>
+        <target>crwdns422187:0crwdne422187:0</target>
+      </trans-unit>
+      <trans-unit id="tx_operations_domain_model_operation.begin">
+        <source>Begin</source>
+        <target>crwdns422189:0crwdne422189:0</target>
+      </trans-unit>
+      <trans-unit id="tx_operations_domain_model_operation.end">
+        <source>Ending</source>
+        <target>crwdns422191:0crwdne422191:0</target>
+      </trans-unit>
+      <trans-unit id="tx_operations_domain_model_operation.report">
+        <source>Operation report</source>
+        <target>crwdns422193:0crwdne422193:0</target>
+      </trans-unit>
+      <trans-unit id="tx_operations_domain_model_operation.longitude">
+        <source>Longitude</source>
+        <target>crwdns422195:0crwdne422195:0</target>
+      </trans-unit>
+      <trans-unit id="tx_operations_domain_model_operation.latitude">
+        <source>Latitude</source>
+        <target>crwdns422197:0crwdne422197:0</target>
+      </trans-unit>
+      <trans-unit id="tx_operations_domain_model_operation.zoom">
+        <source>Zoom for maps</source>
+        <target>crwdns422199:0crwdne422199:0</target>
+      </trans-unit>
+      <trans-unit id="tx_operations_domain_model_operation.media">
+        <source>Media of operation</source>
+        <target>crwdns422201:0crwdne422201:0</target>
+      </trans-unit>
+      <trans-unit id="tx_operations_domain_model_operation.type">
+        <source>Type of operation</source>
+        <target>crwdns422203:0crwdne422203:0</target>
+      </trans-unit>
+      <trans-unit id="tx_operations_domain_model_operation.assistance">
+        <source>Assistance to this operation</source>
+        <target>crwdns422205:0crwdne422205:0</target>
+      </trans-unit>
+      <trans-unit id="tx_operations_domain_model_operation.vehicles">
+        <source>Vehicles used on this operation</source>
+        <target>crwdns422207:0crwdne422207:0</target>
+      </trans-unit>
+      <trans-unit id="tx_operations_domain_model_operation.resources">
+        <source>Resources</source>
+        <target>crwdns422209:0crwdne422209:0</target>
+      </trans-unit>
+      <trans-unit id="tx_operations_domain_model_assistance">
+        <source>Assistance</source>
+        <target>crwdns422211:0crwdne422211:0</target>
+      </trans-unit>
+      <trans-unit id="tx_operations_domain_model_assistance.title">
+        <source>Title of the assistance</source>
+        <target>crwdns422213:0crwdne422213:0</target>
+      </trans-unit>
+      <trans-unit id="tx_operations_domain_model_assistance.description">
+        <source>Description of assistance</source>
+        <target>crwdns422215:0crwdne422215:0</target>
+      </trans-unit>
+      <trans-unit id="tx_operations_domain_model_assistance.link">
+        <source>A website url</source>
+        <target>crwdns422217:0crwdne422217:0</target>
+      </trans-unit>
+      <trans-unit id="tx_operations_domain_model_vehicle">
+        <source>Vehicle</source>
+        <target>crwdns422219:0crwdne422219:0</target>
+      </trans-unit>
+      <trans-unit id="tx_operations_domain_model_vehicle.title">
+        <source>Title of vehicle</source>
+        <target>crwdns422221:0crwdne422221:0</target>
+      </trans-unit>
+      <trans-unit id="tx_operations_domain_model_vehicle.short">
+        <source>Abbreviation of vehicle</source>
+        <target>crwdns422223:0crwdne422223:0</target>
+      </trans-unit>
+      <trans-unit id="tx_operations_domain_model_vehicle.description">
+        <source>Description of vehicle</source>
+        <target>crwdns422225:0crwdne422225:0</target>
+      </trans-unit>
+      <trans-unit id="tx_operations_domain_model_vehicle.media">
+        <source>Media of vehicle</source>
+        <target>crwdns422227:0crwdne422227:0</target>
+      </trans-unit>
+      <trans-unit id="tx_operations_domain_model_resources">
+        <source>Resources</source>
+        <target>crwdns422229:0crwdne422229:0</target>
+      </trans-unit>
+      <trans-unit id="tx_operations_domain_model_resources.title">
+        <source>Title of resource</source>
+        <target>crwdns422231:0crwdne422231:0</target>
+      </trans-unit>
+      <trans-unit id="tx_operations_domain_model_resources.short">
+        <source>Abbreviation title</source>
+        <target>crwdns422233:0crwdne422233:0</target>
+      </trans-unit>
+      <trans-unit id="tx_operations_domain_model_resources.description">
+        <source>Description of resource</source>
+        <target>crwdns422235:0crwdne422235:0</target>
+      </trans-unit>
+      <trans-unit id="tx_operations_domain_model_resources.media">
+        <source>Media of resource</source>
+        <target>crwdns422237:0crwdne422237:0</target>
+      </trans-unit>
+      <trans-unit id="tx_operations_domain_model_type">
+        <source>Type</source>
+        <target>crwdns422239:0crwdne422239:0</target>
+      </trans-unit>
+      <trans-unit id="tx_operations_domain_model_type.title">
+        <source>Operation type</source>
+        <target>crwdns422241:0crwdne422241:0</target>
+      </trans-unit>
+      <trans-unit id="tx_operations_domain_model_type.image">
+        <source>icon for use in list</source>
+        <target>crwdns422243:0crwdne422243:0</target>
+      </trans-unit>
+      <trans-unit id="emptyResult">
+        <source>No results</source>
+        <target>crwdns422245:0crwdne422245:0</target>
+      </trans-unit>
+      <trans-unit id="noReport">
+        <source>Sorry, there is no report here</source>
+        <target>crwdns422247:0crwdne422247:0</target>
+      </trans-unit>
+      <trans-unit id="filter">
+        <source>Filter the results</source>
+        <target>crwdns422249:0crwdne422249:0</target>
+      </trans-unit>
+      <trans-unit id="filter.labelYear">
+        <source>Select year</source>
+        <target>crwdns422251:0crwdne422251:0</target>
+      </trans-unit>
+      <trans-unit id="filter.select.first">
+        <source>Please choose...</source>
+        <target>crwdns422253:0crwdne422253:0</target>
+      </trans-unit>
+      <trans-unit id="filter.selectYear.first">
+        <source>Choose year..</source>
+        <target>crwdns422255:0crwdne422255:0</target>
+      </trans-unit>
+      <trans-unit id="filter.selectType.first">
+        <source>Choose Type...</source>
+        <target>crwdns422257:0crwdne422257:0</target>
+      </trans-unit>
+      <trans-unit id="filter.selectCategory.first">
+        <source>Choose Category...</source>
+        <target>crwdns422259:0crwdne422259:0</target>
+      </trans-unit>
+      <trans-unit id="filter.searchstring.placeholder">
+        <source>searching for...</source>
+        <target>crwdns422261:0crwdne422261:0</target>
+      </trans-unit>
+      <trans-unit id="filter.submit">
+        <source>Send</source>
+        <target>crwdns422263:0crwdne422263:0</target>
+      </trans-unit>
+      <trans-unit id="filter.reset">
+        <source>Reset filter</source>
+        <target>crwdns422265:0crwdne422265:0</target>
+      </trans-unit>
+      <trans-unit id="operationsFound">
+        <source>operations found</source>
+        <target>crwdns422267:0crwdne422267:0</target>
+      </trans-unit>
+      <trans-unit id="singleOperationFound">
+        <source>operation found</source>
+        <target>crwdns422269:0crwdne422269:0</target>
+      </trans-unit>
+      <trans-unit id="backToOperation">
+        <source>back to operation</source>
+        <target>crwdns422271:0crwdne422271:0</target>
+      </trans-unit>
+      <trans-unit id="backToResources">
+        <source>back to resources</source>
+        <target>crwdns422273:0crwdne422273:0</target>
+      </trans-unit>
+      <trans-unit id="backToVehicles">
+        <source>back to vehicles</source>
+        <target>crwdns422275:0crwdne422275:0</target>
+      </trans-unit>
+      <trans-unit id="back">
+        <source>back</source>
+        <target>crwdns422277:0crwdne422277:0</target>
+      </trans-unit>
+      <trans-unit id="map.noscript">
+        <source>Please activate javascript to show map</source>
+        <target>crwdns422279:0crwdne422279:0</target>
+      </trans-unit>
+      <trans-unit id="update.ScriptDo">
+        <source>This script will do the following:</source>
+        <target>crwdns422281:0crwdne422281:0</target>
+      </trans-unit>
+      <trans-unit id="update.Rename">
+        <source>Rename database table</source>
+        <target>crwdns422283:0crwdne422283:0</target>
+      </trans-unit>
+      <trans-unit id="update.Attention">
+        <source><b>Attention!</b> Please make a backup of your database before running!</source>
+        <target>crwdns422285:0crwdne422285:0</target>
+      </trans-unit>
+      <trans-unit id="update.NotNeeded">
+        <source>Database tables are already renamed. No update script needed.</source>
+        <target>crwdns422287:0crwdne422287:0</target>
+      </trans-unit>
+      <trans-unit id="update.Button">
+        <source>Update</source>
+        <target>crwdns422289:0crwdne422289:0</target>
+      </trans-unit>
+      <trans-unit id="noData">
+        <source>No data available</source>
+        <target>crwdns422291:0crwdne422291:0</target>
+      </trans-unit>
+      <trans-unit id="list.vehicles.defaultImage.title">
+        <source>Default image (vehicles) if no image available.</source>
+        <target>crwdns422293:0crwdne422293:0</target>
+      </trans-unit>
+      <trans-unit id="meta.operation-time">
+        <source>Operating time</source>
+        <target>crwdns422295:0crwdne422295:0</target>
+      </trans-unit>
+      <trans-unit id="meta.operation-begin">
+        <source>Begin</source>
+        <target>crwdns422297:0crwdne422297:0</target>
+      </trans-unit>
+      <trans-unit id="meta.operation-end">
+        <source>End</source>
+        <target>crwdns422299:0crwdne422299:0</target>
+      </trans-unit>
+      <trans-unit id="meta.categories">
+        <source>Categories</source>
+        <target>crwdns422301:0crwdne422301:0</target>
+      </trans-unit>
+      <trans-unit id="pagination.visibleOperations">
+        <source>Visible Operations</source>
+        <target>crwdns422303:0crwdne422303:0</target>
+      </trans-unit>
+      <trans-unit id="pagination.first">
+        <source>First</source>
+        <target>crwdns422305:0crwdne422305:0</target>
+      </trans-unit>
+      <trans-unit id="pagination.previous">
+        <source>Previous</source>
+        <target>crwdns422307:0crwdne422307:0</target>
+      </trans-unit>
+      <trans-unit id="pagination.next">
+        <source>Next</source>
+        <target>crwdns422309:0crwdne422309:0</target>
+      </trans-unit>
+      <trans-unit id="pagination.last">
+        <source>Last</source>
+        <target>crwdns422311:0crwdne422311:0</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>
