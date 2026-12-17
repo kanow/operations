@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:2.0" version="2.0" srcLang="en" trgLang="t3">
+  <file id="f1">
+    <unit id="plugin.title">
+      <segment state="initial">
+        <source>Operations</source>
+        <target>crwdns422997:0crwdne422997:0</target>
+      </segment>
+    </unit>
+    <unit id="plugin.operationlist.title">
+      <segment state="initial">
+        <source>Operations list</source>
+        <target>crwdns422999:0crwdne422999:0</target>
+      </segment>
+    </unit>
+    <unit id="plugin.operationlist.description">
+      <segment state="initial">
+        <source>Show list of firefighter operations</source>
+        <target>crwdns423001:0crwdne423001:0</target>
+      </segment>
+    </unit>
+    <unit id="plugin.operationshow.title">
+      <segment state="initial">
+        <source>Operations detail</source>
+        <target>crwdns423003:0crwdne423003:0</target>
+      </segment>
+    </unit>
+    <unit id="plugin.operationshow.description">
+      <segment state="initial">
+        <source>Detail view for a firefighter operation</source>
+        <target>crwdns423005:0crwdne423005:0</target>
+      </segment>
+    </unit>
+    <unit id="plugin.operationstatistics.title">
+      <segment state="initial">
+        <source>Operations statistics</source>
+        <target>crwdns423007:0crwdne423007:0</target>
+      </segment>
+    </unit>
+    <unit id="plugin.operationstatistics.description">
+      <segment state="initial">
+        <source>Show statistics for the operations</source>
+        <target>crwdns423009:0crwdne423009:0</target>
+      </segment>
+    </unit>
+    <unit id="plugin.vehiclelist.title">
+      <segment state="initial">
+        <source>Vehicles list</source>
+        <target>crwdns423011:0crwdne423011:0</target>
+      </segment>
+    </unit>
+    <unit id="plugin.vehiclelist.description">
+      <segment state="initial">
+        <source>Show list of vehicles</source>
+        <target>crwdns423013:0crwdne423013:0</target>
+      </segment>
+    </unit>
+    <unit id="plugin.vehicleshow.title">
+      <segment state="initial">
+        <source>Vehicles show</source>
+        <target>crwdns423015:0crwdne423015:0</target>
+      </segment>
+    </unit>
+    <unit id="plugin.vehicleshow.description">
+      <segment state="initial">
+        <source>Detail view of a vehicle</source>
+        <target>crwdns423017:0crwdne423017:0</target>
+      </segment>
+    </unit>
+    <unit id="plugin.resourcelist.title">
+      <segment state="initial">
+        <source>Resources list</source>
+        <target>crwdns423019:0crwdne423019:0</target>
+      </segment>
+    </unit>
+    <unit id="plugin.resourcelist.description">
+      <segment state="initial">
+        <source>Show list of resources</source>
+        <target>crwdns423021:0crwdne423021:0</target>
+      </segment>
+    </unit>
+    <unit id="plugin.resourceshow.title">
+      <segment state="initial">
+        <source>Resources show</source>
+        <target>crwdns423023:0crwdne423023:0</target>
+      </segment>
+    </unit>
+    <unit id="plugin.resourceshow.description">
+      <segment state="initial">
+        <source>Detail view of a resource</source>
+        <target>crwdns423025:0crwdne423025:0</target>
+      </segment>
+    </unit>
+    <unit id="extconf.slugBehaviour">
+      <segment state="initial">
+        <source>Slug behaviour for path_segment fields</source>
+        <target>crwdns423027:0crwdne423027:0</target>
+      </segment>
+    </unit>
+    <unit id="pages.module.operations">
+      <segment state="initial">
+        <source>Operations data</source>
+        <target>crwdns423029:0crwdne423029:0</target>
+      </segment>
+    </unit>
+  </file>
+</xliff>
