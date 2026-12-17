@@ -1,0 +1,592 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<xliff version="1.0">
+  <file source-language="en" datatype="plaintext" original="messages" date="2013-11-11T21:36:44Z" product-name="operations" target-language="t3">
+    <header/>
+    <body>
+      <trans-unit id="tx_operations_domain_model_operation">
+        <source>Operation</source>
+        <target>crwdns422349:0crwdne422349:0</target>
+      </trans-unit>
+      <trans-unit id="tx_operations_domain_model_operation.number">
+        <source>Number</source>
+        <target>crwdns422351:0crwdne422351:0</target>
+      </trans-unit>
+      <trans-unit id="tx_operations_domain_model_operation.onlyEld">
+        <source>Only Coordination</source>
+        <target>crwdns422353:0crwdne422353:0</target>
+      </trans-unit>
+      <trans-unit id="tx_operations_domain_model_operation.title">
+        <source>Title</source>
+        <target>crwdns422355:0crwdne422355:0</target>
+      </trans-unit>
+      <trans-unit id="tx_operations_domain_model_operation.path_segment">
+        <source>URL Segment</source>
+        <target>crwdns422357:0crwdne422357:0</target>
+      </trans-unit>
+      <trans-unit id="tx_operations_domain_model_operation.location">
+        <source>Location</source>
+        <target>crwdns422359:0crwdne422359:0</target>
+      </trans-unit>
+      <trans-unit id="tx_operations_domain_model_operation.begin">
+        <source>Begin</source>
+        <target>crwdns422361:0crwdne422361:0</target>
+      </trans-unit>
+      <trans-unit id="tx_operations_domain_model_operation.end">
+        <source>End</source>
+        <target>crwdns422363:0crwdne422363:0</target>
+      </trans-unit>
+      <trans-unit id="tx_operations_domain_model_operation.teaser">
+        <source>Teaser</source>
+        <target>crwdns422365:0crwdne422365:0</target>
+      </trans-unit>
+      <trans-unit id="tx_operations_domain_model_operation.report">
+        <source>Report</source>
+        <target>crwdns422367:0crwdne422367:0</target>
+      </trans-unit>
+      <trans-unit id="tx_operations_domain_model_operation.longitude">
+        <source>Longitude</source>
+        <target>crwdns422369:0crwdne422369:0</target>
+      </trans-unit>
+      <trans-unit id="tx_operations_domain_model_operation.latitude">
+        <source>Latitude</source>
+        <target>crwdns422371:0crwdne422371:0</target>
+      </trans-unit>
+      <trans-unit id="tx_operations_domain_model_operation.zoom">
+        <source>Zoom</source>
+        <target>crwdns422373:0crwdne422373:0</target>
+      </trans-unit>
+      <trans-unit id="tx_operations_domain_model_operation.media">
+        <source>Media</source>
+        <target>crwdns422375:0crwdne422375:0</target>
+      </trans-unit>
+      <trans-unit id="tx_operations_domain_model_operation.type">
+        <source>Type</source>
+        <target>crwdns422377:0crwdne422377:0</target>
+      </trans-unit>
+      <trans-unit id="tx_operations_domain_model_operation.assistance">
+        <source>Assistance</source>
+        <target>crwdns422379:0crwdne422379:0</target>
+      </trans-unit>
+      <trans-unit id="tx_operations_domain_model_operation.vehicles">
+        <source>Vehicles</source>
+        <target>crwdns422381:0crwdne422381:0</target>
+      </trans-unit>
+      <trans-unit id="tx_operations_domain_model_operation.resources">
+        <source>Resources</source>
+        <target>crwdns422383:0crwdne422383:0</target>
+      </trans-unit>
+      <trans-unit id="tx_operations_domain_model_operation.choose">
+        <source>Please choose...</source>
+        <target>crwdns422385:0crwdne422385:0</target>
+      </trans-unit>
+      <trans-unit id="tx_operations_domain_model_assistance">
+        <source>Assistance</source>
+        <target>crwdns422387:0crwdne422387:0</target>
+      </trans-unit>
+      <trans-unit id="tx_operations_domain_model_assistance.title">
+        <source>Title</source>
+        <target>crwdns422389:0crwdne422389:0</target>
+      </trans-unit>
+      <trans-unit id="tx_operations_domain_model_assistance.description">
+        <source>Description</source>
+        <target>crwdns422391:0crwdne422391:0</target>
+      </trans-unit>
+      <trans-unit id="tx_operations_domain_model_assistance.link">
+        <source>Link</source>
+        <target>crwdns422393:0crwdne422393:0</target>
+      </trans-unit>
+      <trans-unit id="tx_operations_domain_model_vehicle">
+        <source>Vehicle</source>
+        <target>crwdns422395:0crwdne422395:0</target>
+      </trans-unit>
+      <trans-unit id="tx_operations_domain_model_vehicle.title">
+        <source>Title</source>
+        <target>crwdns422397:0crwdne422397:0</target>
+      </trans-unit>
+      <trans-unit id="tx_operations_domain_model_vehicle.short">
+        <source>Short</source>
+        <target>crwdns422399:0crwdne422399:0</target>
+      </trans-unit>
+      <trans-unit id="tx_operations_domain_model_vehicle.description">
+        <source>Description</source>
+        <target>crwdns422401:0crwdne422401:0</target>
+      </trans-unit>
+      <trans-unit id="tx_operations_domain_model_vehicle.media">
+        <source>Media</source>
+        <target>crwdns422403:0crwdne422403:0</target>
+      </trans-unit>
+      <trans-unit id="tx_operations_domain_model_vehicle.link">
+        <source>Link</source>
+        <target>crwdns422405:0crwdne422405:0</target>
+      </trans-unit>
+      <trans-unit id="tx_operations_domain_model_resource">
+        <source>Resource</source>
+        <target>crwdns422407:0crwdne422407:0</target>
+      </trans-unit>
+      <trans-unit id="tx_operations_domain_model_resource.title">
+        <source>Title</source>
+        <target>crwdns422409:0crwdne422409:0</target>
+      </trans-unit>
+      <trans-unit id="tx_operations_domain_model_resource.short">
+        <source>Short</source>
+        <target>crwdns422411:0crwdne422411:0</target>
+      </trans-unit>
+      <trans-unit id="tx_operations_domain_model_resource.description">
+        <source>Description</source>
+        <target>crwdns422413:0crwdne422413:0</target>
+      </trans-unit>
+      <trans-unit id="tx_operations_domain_model_resource.media">
+        <source>Media</source>
+        <target>crwdns422415:0crwdne422415:0</target>
+      </trans-unit>
+      <trans-unit id="tx_operations_domain_model_resource.link">
+        <source>Link</source>
+        <target>crwdns422417:0crwdne422417:0</target>
+      </trans-unit>
+      <trans-unit id="tx_operations_domain_model_type">
+        <source>Type</source>
+        <target>crwdns422419:0crwdne422419:0</target>
+      </trans-unit>
+      <trans-unit id="tx_operations_domain_model_type.title">
+        <source>Title</source>
+        <target>crwdns422421:0crwdne422421:0</target>
+      </trans-unit>
+      <trans-unit id="tx_operations_domain_model_type.color">
+        <source>Color (Css values)</source>
+        <target>crwdns422423:0crwdne422423:0</target>
+      </trans-unit>
+      <trans-unit id="tx_operations_domain_model_type.image">
+        <source>Media</source>
+        <target>crwdns422425:0crwdne422425:0</target>
+      </trans-unit>
+      <trans-unit id="flexform.sheet.settings">
+        <source>Options</source>
+        <target>crwdns422427:0crwdne422427:0</target>
+      </trans-unit>
+      <trans-unit id="flexform.sheet.media">
+        <source>Media options</source>
+        <target>crwdns422429:0crwdne422429:0</target>
+      </trans-unit>
+      <trans-unit id="flexform.sheet.template">
+        <source>Template options</source>
+        <target>crwdns422431:0crwdne422431:0</target>
+      </trans-unit>
+      <trans-unit id="flexform.showMediaInList">
+        <source>Thumbnail in list view</source>
+        <target>crwdns422433:0crwdne422433:0</target>
+      </trans-unit>
+      <trans-unit id="flexform.showMediaInList.description">
+        <source>Show the first media of an item as thumbnail in the list.</source>
+        <target>crwdns422435:0crwdne422435:0</target>
+      </trans-unit>
+      <trans-unit id="flexform.listMediaWidth">
+        <source>Width of media elements</source>
+        <target>crwdns422437:0crwdne422437:0</target>
+      </trans-unit>
+      <trans-unit id="flexform.listMediaHeight">
+        <source>Height of media elements</source>
+        <target>crwdns422439:0crwdne422439:0</target>
+      </trans-unit>
+      <trans-unit id="flexform.singleMediaWidth">
+        <source>Width of media elements</source>
+        <target>crwdns422441:0crwdne422441:0</target>
+      </trans-unit>
+      <trans-unit id="flexform.singleMediaHeight">
+        <source>Height of media elements</source>
+        <target>crwdns422443:0crwdne422443:0</target>
+      </trans-unit>
+      <trans-unit id="flexform.controller">
+        <source>Show:</source>
+        <target>crwdns422445:0crwdne422445:0</target>
+      </trans-unit>
+      <trans-unit id="flexform.operations">
+        <source>Operations</source>
+        <target>crwdns422447:0crwdne422447:0</target>
+      </trans-unit>
+      <trans-unit id="flexform.operationsListAndSearchAction">
+        <source>Operations - List view</source>
+        <target>crwdns422449:0crwdne422449:0</target>
+      </trans-unit>
+      <trans-unit id="flexform.operationsShowAction">
+        <source>Operations - Detail view</source>
+        <target>crwdns422451:0crwdne422451:0</target>
+      </trans-unit>
+      <trans-unit id="flexform.vehicles">
+        <source>Vehicles</source>
+        <target>crwdns422453:0crwdne422453:0</target>
+      </trans-unit>
+      <trans-unit id="flexform.vehiclesListAction">
+        <source>Vehicles - List view</source>
+        <target>crwdns422455:0crwdne422455:0</target>
+      </trans-unit>
+      <trans-unit id="flexform.vehiclesShowAction">
+        <source>Vehicles - Single view</source>
+        <target>crwdns422457:0crwdne422457:0</target>
+      </trans-unit>
+      <trans-unit id="flexform.operationsStatsAction">
+        <source>Operations - Statistics</source>
+        <target>crwdns422459:0crwdne422459:0</target>
+      </trans-unit>
+      <trans-unit id="flexform.resources">
+        <source>Resources</source>
+        <target>crwdns422461:0crwdne422461:0</target>
+      </trans-unit>
+      <trans-unit id="flexform.resourcesListAction">
+        <source>Resources - List view</source>
+        <target>crwdns422463:0crwdne422463:0</target>
+      </trans-unit>
+      <trans-unit id="flexform.resourcesShowAction">
+        <source>Resources - Single view</source>
+        <target>crwdns422465:0crwdne422465:0</target>
+      </trans-unit>
+      <trans-unit id="flexform.itemsPerPage">
+        <source>Items per page</source>
+        <target>crwdns422467:0crwdne422467:0</target>
+      </trans-unit>
+      <trans-unit id="flexform.itemsPerPage.description">
+        <source>How many items per page are showing with activated pagination.</source>
+        <target>crwdns422469:0crwdne422469:0</target>
+      </trans-unit>
+      <trans-unit id="flexform.showPaginator">
+        <source>Show pagination</source>
+        <target>crwdns422471:0crwdne422471:0</target>
+      </trans-unit>
+      <trans-unit id="flexform.hidePagination">
+        <source>Hide pagination</source>
+        <target>crwdns422473:0crwdne422473:0</target>
+      </trans-unit>
+      <trans-unit id="flexform.hidePagination.description">
+        <source>Hide the pagination and show the result in one list. If there are a lot of data, page load can take an extremely long time on first call or uncached pages.</source>
+        <target>crwdns422475:0crwdne422475:0</target>
+      </trans-unit>
+      <trans-unit id="flexform.teaserMaxChars">
+        <source>Max chars of teaser text in list view</source>
+        <target>crwdns422477:0crwdne422477:0</target>
+      </trans-unit>
+      <trans-unit id="flexform.teaserMaxChars.description">
+        <source>Max length of teaser text in list view. If set, text will be cropped automatically.</source>
+        <target>crwdns422479:0crwdne422479:0</target>
+      </trans-unit>
+      <trans-unit id="flexform.limit">
+        <source>Max result items</source>
+        <target>crwdns422481:0crwdne422481:0</target>
+      </trans-unit>
+      <trans-unit id="flexform.limit.description">
+        <source>Max result items for the list. Default setting in constants is 200.</source>
+        <target>crwdns422483:0crwdne422483:0</target>
+      </trans-unit>
+      <trans-unit id="flexform.hideFilter">
+        <source>Hide filter for result</source>
+        <target>crwdns422485:0crwdne422485:0</target>
+      </trans-unit>
+      <trans-unit id="flexform.hideFilter.description">
+        <source>Don't show a form for filtering the list view.</source>
+        <target>crwdns422487:0crwdne422487:0</target>
+      </trans-unit>
+      <trans-unit id="flexform.showMap">
+        <source>Show a map</source>
+        <target>crwdns422489:0crwdne422489:0</target>
+      </trans-unit>
+      <trans-unit id="flexform.showMap.description">
+        <source>Show the result list as items on a map instead of the normal list.</source>
+        <target>crwdns422491:0crwdne422491:0</target>
+      </trans-unit>
+      <trans-unit id="flexform.templateLayout">
+        <source>Template Layout</source>
+        <target>crwdns422493:0crwdne422493:0</target>
+      </trans-unit>
+      <trans-unit id="flexform.templateLayout.description">
+        <source>Use different layout variants in Fluid templates. Define own variants in Page TS-Config before use.</source>
+        <target>crwdns422495:0crwdne422495:0</target>
+      </trans-unit>
+      <trans-unit id="flexform.statistics.lastYears">
+        <source>Last years for statistics</source>
+        <target>crwdns422497:0crwdne422497:0</target>
+      </trans-unit>
+      <trans-unit id="flexform.statistics.lastYears.description">
+        <source>Define the number of last years back for statistics to show.</source>
+        <target>crwdns422499:0crwdne422499:0</target>
+      </trans-unit>
+      <trans-unit id="flexform.categoryConjunction.label">
+        <source>Category Mode</source>
+        <target>crwdns422501:0crwdne422501:0</target>
+      </trans-unit>
+      <trans-unit id="flexform.categoryConjunction.description">
+        <source>Set category mode for selected categories.</source>
+        <target>crwdns422503:0crwdne422503:0</target>
+      </trans-unit>
+      <trans-unit id="flexform.categoryConjunction.all">
+        <source>Don't care, show all</source>
+        <target>crwdns422505:0crwdne422505:0</target>
+      </trans-unit>
+      <trans-unit id="flexform.categoryConjunction.or">
+        <source>Show items with selected categories - Mode: OR</source>
+        <target>crwdns422507:0crwdne422507:0</target>
+      </trans-unit>
+      <trans-unit id="flexform.categoryConjunction.and">
+        <source>Show items with selected categories - Mode: AND</source>
+        <target>crwdns422509:0crwdne422509:0</target>
+      </trans-unit>
+      <trans-unit id="flexform.categoryConjunction.notor">
+        <source>Do NOT show items with selected categories - Mode: NOT OR</source>
+        <target>crwdns422511:0crwdne422511:0</target>
+      </trans-unit>
+      <trans-unit id="flexform.categoryConjunction.notand">
+        <source>Do NOT show items with selected categories - Mode: NOT AND</source>
+        <target>crwdns422513:0crwdne422513:0</target>
+      </trans-unit>
+      <trans-unit id="flexform.category.label">
+        <source>Categories</source>
+        <target>crwdns422515:0crwdne422515:0</target>
+      </trans-unit>
+      <trans-unit id="flexform.category.description">
+        <source>Select one or more categories to constrain the result.</source>
+        <target>crwdns422517:0crwdne422517:0</target>
+      </trans-unit>
+      <trans-unit id="tca.paletteTitle.time">
+        <source>Operation times</source>
+        <target>crwdns422519:0crwdne422519:0</target>
+      </trans-unit>
+      <trans-unit id="tca.paletteTitle.coordinates">
+        <source>Coordinates</source>
+        <target>crwdns422521:0crwdne422521:0</target>
+      </trans-unit>
+      <trans-unit id="tca.paletteTitle.media">
+        <source>Operation media</source>
+        <target>crwdns422523:0crwdne422523:0</target>
+      </trans-unit>
+      <trans-unit id="tca.paletteTitleResources.media">
+        <source>Resource media</source>
+        <target>crwdns422525:0crwdne422525:0</target>
+      </trans-unit>
+      <trans-unit id="tca.paletteTitleVehicles.media">
+        <source>Vehicle media</source>
+        <target>crwdns422527:0crwdne422527:0</target>
+      </trans-unit>
+      <trans-unit id="tca.paletteTitle.meta">
+        <source>Meta data</source>
+        <target>crwdns422529:0crwdne422529:0</target>
+      </trans-unit>
+      <trans-unit id="tca.divTitle.relations">
+        <source>Relations</source>
+        <target>crwdns422531:0crwdne422531:0</target>
+      </trans-unit>
+      <trans-unit id="tca.divTitle.map">
+        <source>Map data</source>
+        <target>crwdns422533:0crwdne422533:0</target>
+      </trans-unit>
+      <trans-unit id="tca.divTitle.media">
+        <source>Media</source>
+        <target>crwdns422535:0crwdne422535:0</target>
+      </trans-unit>
+      <trans-unit id="tca.fieldLabel.category">
+        <source>Category</source>
+        <target>crwdns422537:0crwdne422537:0</target>
+      </trans-unit>
+      <trans-unit id="tabs.categories">
+        <source>Categories</source>
+        <target>crwdns422539:0crwdne422539:0</target>
+      </trans-unit>
+      <trans-unit id="tsc.subcategoryLabel.template">
+        <source>Resources (Template files, CSS, JS)</source>
+        <target>crwdns422541:0crwdne422541:0</target>
+      </trans-unit>
+      <trans-unit id="tsc.subcategoryLabel.media">
+        <source>Settings for media</source>
+        <target>crwdns422543:0crwdne422543:0</target>
+      </trans-unit>
+      <trans-unit id="tsc.subcategoryLabel.pids">
+        <source>Pids for views and storage</source>
+        <target>crwdns422545:0crwdne422545:0</target>
+      </trans-unit>
+      <trans-unit id="tsc.subcategoryLabel.paginate">
+        <source>Settings for paginate</source>
+        <target>crwdns422547:0crwdne422547:0</target>
+      </trans-unit>
+      <trans-unit id="tsc.subcategoryLabel.list">
+        <source>Settings for list view</source>
+        <target>crwdns422549:0crwdne422549:0</target>
+      </trans-unit>
+      <trans-unit id="tsc.subcategoryLabel.map">
+        <source>Settings for map</source>
+        <target>crwdns422551:0crwdne422551:0</target>
+      </trans-unit>
+      <trans-unit id="tsc.templateRootPath">
+        <source>Templates:Path to template root (FE)</source>
+        <target>crwdns422553:0crwdne422553:0</target>
+      </trans-unit>
+      <trans-unit id="tsc.partialRootPath">
+        <source>Partials:Path to template partials (FE)</source>
+        <target>crwdns422555:0crwdne422555:0</target>
+      </trans-unit>
+      <trans-unit id="tsc.layoutRootPath">
+        <source>Layouts:Path to template layouts (FE)</source>
+        <target>crwdns422557:0crwdne422557:0</target>
+      </trans-unit>
+      <trans-unit id="tsc.css">
+        <source>Default CSS:Default CSS file, change path to use your own CSS (FE)</source>
+        <target>crwdns422559:0crwdne422559:0</target>
+      </trans-unit>
+      <trans-unit id="tsc.flexsliderCss">
+        <source>Flexslider CSS:Default CSS from flexslider, change path to use your own CSS</source>
+        <target>crwdns422561:0crwdne422561:0</target>
+      </trans-unit>
+      <trans-unit id="tsc.magnificCss">
+        <source>MagnificPopup CSS:Default CSS from magnific popup, change path to use your own CSS</source>
+        <target>crwdns422563:0crwdne422563:0</target>
+      </trans-unit>
+      <trans-unit id="tsc.jquery">
+        <source>jQuery default:Default path to jquery library. Change or delete path to use your own library.</source>
+        <target>crwdns422565:0crwdne422565:0</target>
+      </trans-unit>
+      <trans-unit id="tsc.flexsliderJs">
+        <source>Flexslider JS:Default path to flexslider JS. Change path to use your own flexslider code.</source>
+        <target>crwdns422567:0crwdne422567:0</target>
+      </trans-unit>
+      <trans-unit id="tsc.magnificJs">
+        <source>MagnificPopup JS:Default path to magnific popup JS. Change path to use your own magnific popup code.</source>
+        <target>crwdns422569:0crwdne422569:0</target>
+      </trans-unit>
+      <trans-unit id="tsc.sliderJs">
+        <source>Run slider JS:Default JS code from tx_operations to run the slider.</source>
+        <target>crwdns422571:0crwdne422571:0</target>
+      </trans-unit>
+      <trans-unit id="tsc.lightboxJs">
+        <source>Run lightbox JS:Default JS code to run the lightbox.</source>
+        <target>crwdns422573:0crwdne422573:0</target>
+      </trans-unit>
+      <trans-unit id="tsc.storagePid">
+        <source>Storage Pid:Default storage PID for all data of operations</source>
+        <target>crwdns422575:0crwdne422575:0</target>
+      </trans-unit>
+      <trans-unit id="tsc.recursive">
+        <source>Recursive storage:Recursive for storage PID. Used for all data of operations</source>
+        <target>crwdns422577:0crwdne422577:0</target>
+      </trans-unit>
+      <trans-unit id="tsc.operationSinglePid">
+        <source>Operation single page:Page with operation plugin single view</source>
+        <target>crwdns422579:0crwdne422579:0</target>
+      </trans-unit>
+      <trans-unit id="tsc.vehicleSinglePid">
+        <source>Vehicle single page:Page with operation plugin and using vehicle single view</source>
+        <target>crwdns422581:0crwdne422581:0</target>
+      </trans-unit>
+      <trans-unit id="tsc.resourceSinglePid">
+        <source>Resource single page:Page with operation plugin and using resource single view</source>
+        <target>crwdns422583:0crwdne422583:0</target>
+      </trans-unit>
+      <trans-unit id="tsc.hidePagination">
+        <source>Hide pagination:Hide the pagination in list view of operations</source>
+        <target>crwdns422585:0crwdne422585:0</target>
+      </trans-unit>
+      <trans-unit id="tsc.hideFilter">
+        <source>Hide filter:Hide search form (filter) in list view of operations</source>
+        <target>crwdns422587:0crwdne422587:0</target>
+      </trans-unit>
+      <trans-unit id="tsc.lastYears">
+        <source>Last years:How many years back are showing in filter for years</source>
+        <target>crwdns422589:0crwdne422589:0</target>
+      </trans-unit>
+      <trans-unit id="tsc.listMediaWidth">
+        <source>Max media width list:Max media width in list view of operations (add "c" for cropping)</source>
+        <target>crwdns422591:0crwdne422591:0</target>
+      </trans-unit>
+      <trans-unit id="tsc.listMediaHeight">
+        <source>Max media height list:Max media width in list view of operations</source>
+        <target>crwdns422593:0crwdne422593:0</target>
+      </trans-unit>
+      <trans-unit id="tsc.singleMediaWidth">
+        <source>Max media width list:Max media width in single view, also for vehicles and resources (add "c" for cropping)</source>
+        <target>crwdns422595:0crwdne422595:0</target>
+      </trans-unit>
+      <trans-unit id="tsc.singleMediaHeight">
+        <source>Max media height list:Max media width in single view, also for vehicles and resources</source>
+        <target>crwdns422597:0crwdne422597:0</target>
+      </trans-unit>
+      <trans-unit id="tsc.increaseImage">
+        <source>Lightbox for images:Render images in single view with a wrapped link to increase image (e.g. with lightbox plugin)</source>
+        <target>crwdns422599:0crwdne422599:0</target>
+      </trans-unit>
+      <trans-unit id="tsc.showMediaInList">
+        <source>First media in list:Show first media in listview</source>
+        <target>crwdns422601:0crwdne422601:0</target>
+      </trans-unit>
+      <trans-unit id="tsc.listMediaWidthVehicle">
+        <source>Media width vehicles:Media width in list view of vehicles</source>
+        <target>crwdns422603:0crwdne422603:0</target>
+      </trans-unit>
+      <trans-unit id="tsc.listMediaHeightVehicle">
+        <source>Media height vehicles:Media height in list view of vehicles</source>
+        <target>crwdns422605:0crwdne422605:0</target>
+      </trans-unit>
+      <trans-unit id="tsc.listMediaWidthResource">
+        <source>Media width resources:Media width in list view of resources</source>
+        <target>crwdns422607:0crwdne422607:0</target>
+      </trans-unit>
+      <trans-unit id="tsc.listMediaHeightResource">
+        <source>Media height resources:Media height in list view of resources</source>
+        <target>crwdns422609:0crwdne422609:0</target>
+      </trans-unit>
+      <trans-unit id="tsc.listVehiclesDefaultImagePath">
+        <source>Fallback image for vehicles list view:Image that will be shown in the list of vehicles, if no media is available.</source>
+        <target>crwdns422611:0crwdne422611:0</target>
+      </trans-unit>
+      <trans-unit id="tsc.listResourcesDefaultImagePath">
+        <source>Fallback image for resources list view:Image that will be shown in the list of resources, if no media is available.</source>
+        <target>crwdns422613:0crwdne422613:0</target>
+      </trans-unit>
+      <trans-unit id="tsc.itemsPerPage">
+        <source>Items per page:Items per page in listview</source>
+        <target>crwdns422615:0crwdne422615:0</target>
+      </trans-unit>
+      <trans-unit id="tsc.limit">
+        <source>Limit:Limit the result in list view</source>
+        <target>crwdns422617:0crwdne422617:0</target>
+      </trans-unit>
+      <trans-unit id="tsc.rootCategory">
+        <source>Root category:Uid of the root category for the category tree of the operations extension. These categories are used for the category output in the Fluid templates.</source>
+        <target>crwdns422619:0crwdne422619:0</target>
+      </trans-unit>
+      <trans-unit id="tsc.insertAbove">
+        <source>Pagination above:Show pagination above the list</source>
+        <target>crwdns422621:0crwdne422621:0</target>
+      </trans-unit>
+      <trans-unit id="tsc.insertBelow">
+        <source>Pagination below:Show pagination below the list</source>
+        <target>crwdns422623:0crwdne422623:0</target>
+      </trans-unit>
+      <trans-unit id="tsc.lessPages">
+        <source>lessPages</source>
+        <target>crwdns422625:0crwdne422625:0</target>
+      </trans-unit>
+      <trans-unit id="tsc.maxNumberOfLinks">
+        <source>maxNumberOfLinks</source>
+        <target>crwdns422627:0crwdne422627:0</target>
+      </trans-unit>
+      <trans-unit id="tsc.prevNextHeaderTags">
+        <source>Show prev/next:Show prev/next in pagination</source>
+        <target>crwdns422629:0crwdne422629:0</target>
+      </trans-unit>
+      <trans-unit id="tsc.apikey">
+        <source>GoogleMaps Apikey:Use your own googlemaps apikey</source>
+        <target>crwdns422631:0crwdne422631:0</target>
+      </trans-unit>
+      <trans-unit id="tsc.defaultZoomSingle">
+        <source>Default zoom single:Default zoom for map in single view if no zoom is set</source>
+        <target>crwdns422633:0crwdne422633:0</target>
+      </trans-unit>
+      <trans-unit id="tsc.overrideCenterLatList">
+        <source>Override latitude list-map: Override automatic latitude for centering the map in list view</source>
+        <target>crwdns422635:0crwdne422635:0</target>
+      </trans-unit>
+      <trans-unit id="tsc.overrideCenterLongList">
+        <source>Override longitude list-map:Override automatic longitude for centering the map in list view</source>
+        <target>crwdns422637:0crwdne422637:0</target>
+      </trans-unit>
+      <trans-unit id="tsc.overrideZoomList">
+        <source>Override zoom list-map:Override automatic zoom of the map in list view</source>
+        <target>crwdns422639:0crwdne422639:0</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>
