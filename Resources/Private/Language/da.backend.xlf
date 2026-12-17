@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:2.0" version="2.0" srcLang="en" trgLang="da">
+  <file id="f1">
+    <unit id="plugin.title">
+      <segment state="final">
+        <source>Operations</source>
+        <target>Operationer</target>
+      </segment>
+    </unit>
+    <unit id="plugin.operationlist.title">
+      <segment state="final">
+        <source>Operations list</source>
+        <target>Operations liste</target>
+      </segment>
+    </unit>
+    <unit id="plugin.operationlist.description">
+      <segment state="final">
+        <source>Show list of firefighter operations</source>
+        <target>Vis brandslukningsoperationer</target>
+      </segment>
+    </unit>
+    <unit id="plugin.operationshow.title">
+      <segment state="final">
+        <source>Operations detail</source>
+        <target>Operationsoplysninger</target>
+      </segment>
+    </unit>
+    <unit id="plugin.operationshow.description">
+      <segment state="final">
+        <source>Detail view for a firefighter operation</source>
+        <target>Detalje for en brandslukningsoperation</target>
+      </segment>
+    </unit>
+    <unit id="plugin.operationstatistics.title">
+      <segment state="final">
+        <source>Operations statistics</source>
+        <target>Statistik over operationer</target>
+      </segment>
+    </unit>
+    <unit id="plugin.operationstatistics.description">
+      <segment state="final">
+        <source>Show statistics for the operations</source>
+        <target>Vis statistik for operationer</target>
+      </segment>
+    </unit>
+    <unit id="plugin.vehiclelist.title">
+      <segment state="final">
+        <source>Vehicles list</source>
+        <target>Liste over køretøjer</target>
+      </segment>
+    </unit>
+    <unit id="plugin.vehiclelist.description">
+      <segment state="final">
+        <source>Show list of vehicles</source>
+        <target>Vis liste over køretøjer</target>
+      </segment>
+    </unit>
+    <unit id="plugin.vehicleshow.title">
+      <segment state="final">
+        <source>Vehicles show</source>
+        <target>Køretøjsvisning</target>
+      </segment>
+    </unit>
+    <unit id="plugin.vehicleshow.description">
+      <segment state="final">
+        <source>Detail view of a vehicle</source>
+        <target>Detaljeret visning af et køretøj</target>
+      </segment>
+    </unit>
+    <unit id="plugin.resourcelist.title">
+      <segment state="final">
+        <source>Resources list</source>
+        <target>Ressourceliste</target>
+      </segment>
+    </unit>
+    <unit id="plugin.resourcelist.description">
+      <segment state="final">
+        <source>Show list of resources</source>
+        <target>Vis liste over ressourcer</target>
+      </segment>
+    </unit>
+    <unit id="plugin.resourceshow.title">
+      <segment state="final">
+        <source>Resources show</source>
+        <target>Vis ressourcer</target>
+      </segment>
+    </unit>
+    <unit id="plugin.resourceshow.description">
+      <segment state="final">
+        <source>Detail view of a resource</source>
+        <target>Detaljeret visning af en ressource</target>
+      </segment>
+    </unit>
+    <unit id="extconf.slugBehaviour">
+      <segment state="final">
+        <source>Slug behaviour for path_segment fields</source>
+        <target>Slug adfærd for sti_segment felter</target>
+      </segment>
+    </unit>
+  </file>
+</xliff>

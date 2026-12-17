@@ -1,0 +1,251 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:2.0" version="2.0" srcLang="en" trgLang="de">
+  <file id="f1">
+    <unit id="list.header">
+      <segment state="final">
+        <source>List of operations</source>
+        <target>Liste der Einsätze</target>
+      </segment>
+    </unit>
+    <unit id="list.mapHeader">
+      <segment state="final">
+        <source>Map of operations</source>
+        <target>Kartenübersicht der Einsätze</target>
+      </segment>
+    </unit>
+    <unit id="statistics.header">
+      <segment state="final">
+        <source>Statistics of operations</source>
+        <target>Statistiken der Einsätze</target>
+      </segment>
+    </unit>
+    <unit id="statistics.dataTable.header">
+      <segment state="final">
+        <source>Table with data</source>
+        <target>Tabelle mit Daten</target>
+      </segment>
+    </unit>
+    <unit id="statistics.sum.header">
+      <segment state="final">
+        <source>Sum</source>
+        <target>Summe</target>
+      </segment>
+    </unit>
+    <unit id="statistics.chart.header">
+      <segment state="final">
+        <source>Chart</source>
+        <target>Diagramm</target>
+      </segment>
+    </unit>
+    <unit id="backToList">
+      <segment state="final">
+        <source>back to list</source>
+        <target>zurück zur Liste</target>
+      </segment>
+    </unit>
+    <unit id="tx_operations_domain_model_operation.number">
+      <segment state="final">
+        <source>Operation number</source>
+        <target>Einsatznummer</target>
+      </segment>
+    </unit>
+    <unit id="tx_operations_domain_model_operation.location">
+      <segment state="final">
+        <source>Location of operation</source>
+        <target>Einsatzort</target>
+      </segment>
+    </unit>
+    <unit id="tx_operations_domain_model_operation.media">
+      <segment state="final">
+        <source>Media of operation</source>
+        <target>Medien/Bilder zum Einsatz</target>
+      </segment>
+    </unit>
+    <unit id="tx_operations_domain_model_operation.type">
+      <segment state="final">
+        <source>Type of operation</source>
+        <target>Einsatzart</target>
+      </segment>
+    </unit>
+    <unit id="tx_operations_domain_model_operation.assistance">
+      <segment state="final">
+        <source>Assistance to this operation</source>
+        <target>Unterstützung beim Einsatz</target>
+      </segment>
+    </unit>
+    <unit id="tx_operations_domain_model_operation.vehicles">
+      <segment state="final">
+        <source>Vehicles used on this operation</source>
+        <target>Eingesetzte Fahrzeuge</target>
+      </segment>
+    </unit>
+    <unit id="tx_operations_domain_model_operation.resources">
+      <segment state="final">
+        <source>Resources</source>
+        <target>Hilfsmittel</target>
+      </segment>
+    </unit>
+    <unit id="tx_operations_domain_model_vehicle.description">
+      <segment state="final">
+        <source>Description of vehicle</source>
+        <target>Beschreibung</target>
+      </segment>
+    </unit>
+    <unit id="tx_operations_domain_model_resource.description">
+      <segment state="final">
+        <source>Description of resource</source>
+        <target>Beschreibung des Hilfsmittels</target>
+      </segment>
+    </unit>
+    <unit id="tx_operations_domain_model_resource.media">
+      <segment state="final">
+        <source>Media of resource</source>
+        <target>Medien des Hilfsmittels</target>
+      </segment>
+    </unit>
+    <unit id="emptyResult">
+      <segment state="final">
+        <source>No results</source>
+        <target>Keine Ergebnisse</target>
+      </segment>
+    </unit>
+    <unit id="noReport">
+      <segment state="final">
+        <source>Sorry, there is no report here</source>
+        <target>Kein Bericht vorhanden.</target>
+      </segment>
+    </unit>
+    <unit id="filter">
+      <segment state="final">
+        <source>Filter the results</source>
+        <target>Einsätze filtern</target>
+      </segment>
+    </unit>
+    <unit id="filter.selectYear.first">
+      <segment state="final">
+        <source>Choose year..</source>
+        <target>Jahr auswählen...</target>
+      </segment>
+    </unit>
+    <unit id="filter.selectType.first">
+      <segment state="final">
+        <source>Choose Type...</source>
+        <target>Einsatzart auswählen...</target>
+      </segment>
+    </unit>
+    <unit id="filter.selectCategory.first">
+      <segment state="final">
+        <source>Choose Category...</source>
+        <target>Kategorie auswählen...</target>
+      </segment>
+    </unit>
+    <unit id="filter.searchstring.placeholder">
+      <segment state="final">
+        <source>searching for...</source>
+        <target>suchen nach...</target>
+      </segment>
+    </unit>
+    <unit id="filter.submit">
+      <segment state="final">
+        <source>Send</source>
+        <target>Senden</target>
+      </segment>
+    </unit>
+    <unit id="filter.reset">
+      <segment state="final">
+        <source>Reset filter</source>
+        <target>Alle Einsätze anzeigen</target>
+      </segment>
+    </unit>
+    <unit id="list.operationsFound">
+      <segment state="final">
+        <source>{count, plural, one {# operation found} other {# operations found}}</source>
+        <target>{count, plural, one {# Einsatz gefunden} other {# Einsätze gefunden}}</target>
+      </segment>
+    </unit>
+    <unit id="back">
+      <segment state="final">
+        <source>back</source>
+        <target>zurück</target>
+      </segment>
+    </unit>
+    <unit id="map.noscript">
+      <segment state="final">
+        <source>Please activate javascript to show map</source>
+        <target>Bitte aktiviert Javascript für die Anzeige der Karte</target>
+      </segment>
+    </unit>
+    <unit id="noData">
+      <segment state="final">
+        <source>No data available</source>
+        <target>Keine Daten verfügbar</target>
+      </segment>
+    </unit>
+    <unit id="list.vehicles.defaultImage.title">
+      <segment state="final">
+        <source>Default image (vehicles) if no image available.</source>
+        <target>Standardbild (Fahrzeuge), wenn kein Bild verfügbar ist.</target>
+      </segment>
+    </unit>
+    <unit id="list.resources.defaultImage.title">
+      <segment state="final">
+        <source>Default image (resources) if no image available.</source>
+        <target>Standardbild (Hilfsmittel), wenn kein Bild verfügbar ist.</target>
+      </segment>
+    </unit>
+    <unit id="meta.operation-time">
+      <segment state="final">
+        <source>Operating time</source>
+        <target>Einsatzzeit</target>
+      </segment>
+    </unit>
+    <unit id="meta.operation-begin">
+      <segment state="final">
+        <source>Begin</source>
+        <target>Einsatzbeginn</target>
+      </segment>
+    </unit>
+    <unit id="meta.operation-end">
+      <segment state="final">
+        <source>End</source>
+        <target>Einsatzende</target>
+      </segment>
+    </unit>
+    <unit id="meta.categories">
+      <segment state="final">
+        <source>Categories</source>
+        <target>Kategorien</target>
+      </segment>
+    </unit>
+    <unit id="pagination.visibleOperations">
+      <segment state="final">
+        <source>Visible Operations</source>
+        <target>Angezeigte Einsätze</target>
+      </segment>
+    </unit>
+    <unit id="pagination.first">
+      <segment state="final">
+        <source>First</source>
+        <target>Erste Seite</target>
+      </segment>
+    </unit>
+    <unit id="pagination.previous">
+      <segment state="final">
+        <source>Previous</source>
+        <target>Vorige Seite</target>
+      </segment>
+    </unit>
+    <unit id="pagination.next">
+      <segment state="final">
+        <source>Next</source>
+        <target>Nächste Seite</target>
+      </segment>
+    </unit>
+    <unit id="pagination.last">
+      <segment state="final">
+        <source>Last</source>
+        <target>Letzte Seite</target>
+      </segment>
+    </unit>
+  </file>
+</xliff>
