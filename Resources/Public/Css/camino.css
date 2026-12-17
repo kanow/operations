@@ -1,0 +1,483 @@
+/**
+ * Styles for the default templates of EXT:operations in the TYPO3 theme "Camino".
+ *
+ * Only the CSS variables of Camino are used, so the colour schemes of the
+ * theme (camino.colorScheme) apply to operations as well.
+ * Included by the site set "kanow/operations-camino".
+ */
+
+.tx_operations {
+    --operations-card-background: var(--color-neutral-10);
+    --operations-border-color: var(--color-neutral-20);
+    --operations-muted-color: var(--color-neutral-70);
+    --operations-gap: var(--spacing-l);
+}
+
+/* ---------- Headlines ---------- */
+
+.tx_operations h1 {
+    font-family: var(--headline-small-family);
+    font-size: var(--headline-small-size);
+    font-weight: var(--headline-small-weight);
+    line-height: var(--headline-small-line-height);
+    margin-bottom: var(--spacing-l);
+}
+
+.tx_operations h2,
+.tx_operations h3 {
+    font-family: var(--title-large-family);
+    font-size: var(--title-large-size);
+    font-weight: var(--title-large-weight);
+    line-height: var(--title-large-line-height);
+    letter-spacing: var(--title-letter-spacing);
+    margin: 0 0 var(--spacing-s);
+    max-width: none;
+}
+
+.tx_operations hr {
+    border: 0;
+    border-top: 1px solid var(--operations-border-color);
+    margin: var(--spacing-m) 0;
+}
+
+.tx_operations .list-items {
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.tx_operations .list-items > li {
+    margin: 0;
+}
+
+/* ---------- Filter form ---------- */
+
+.tx_operations .filter {
+    margin-bottom: var(--spacing-l);
+}
+
+.tx_operations .filter form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-s);
+    align-items: center;
+}
+
+.tx_operations .filter form > div {
+    /* hidden fields of the form view helper, must not take a place in the flex layout */
+    display: contents;
+}
+
+.tx_operations .filter select,
+.tx_operations .filter input[type='text'] {
+    flex: 1 1 180px;
+    min-height: var(--click-targets-default);
+    padding: var(--spacing-s) var(--spacing-m);
+    border: 2px solid var(--form-field-border-color, var(--color-neutral-40));
+    border-radius: var(--corners-s);
+    background-color: var(--form-field-background-color, var(--color-neutral-0));
+    color: var(--form-field-text-color, var(--color-neutral-90));
+    font: inherit;
+    box-sizing: border-box;
+}
+
+.tx_operations .filter select:focus-visible,
+.tx_operations .filter input[type='text']:focus-visible {
+    border-color: var(--color-primary-100);
+    outline: 2px solid var(--color-primary-100);
+}
+
+.tx_operations input.button {
+    color: var(--button-content-color);
+    font: inherit;
+    align-items: center;
+}
+
+.tx_operations .filter .reset {
+    display: inline-block;
+    margin-top: var(--spacing-s);
+}
+
+/* ---------- Result count and pagination ---------- */
+
+.tx_operations .countResult {
+    font-weight: var(--label-weight);
+}
+
+.tx_operations .countResult + p {
+    margin-top: var(--spacing-xs);
+    color: var(--operations-muted-color);
+}
+
+.tx_operations .pagination {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-s);
+    max-width: none;
+    margin: var(--spacing-m) 0;
+    padding: 0;
+    list-style: none;
+}
+
+.tx_operations .pagination li {
+    margin: 0;
+}
+
+.tx_operations .pagination a,
+.tx_operations .pagination span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: var(--click-targets-default);
+    min-height: var(--click-targets-default);
+    padding: 0 var(--spacing-m);
+    border: 2px solid var(--color-primary-100);
+    border-radius: var(--corners-l);
+    box-sizing: border-box;
+}
+
+.tx_operations .pagination a:hover {
+    background: var(--color-primary-100);
+    color: var(--color-neutral-0);
+}
+
+.tx_operations .pagination .current a {
+    background: var(--color-primary-100);
+    color: var(--color-neutral-0);
+}
+
+.tx_operations .pagination .disabled span {
+    border-color: var(--operations-border-color);
+    color: var(--operations-muted-color);
+}
+
+/* ---------- Operation list ---------- */
+
+.tx_operations .operations__list .list-items {
+    display: grid;
+    gap: var(--spacing-m);
+}
+
+.tx_operations .operations__list--item > a {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    grid-template-areas:
+        'meta number'
+        'title title'
+        'media media'
+        'teaser teaser';
+    gap: var(--spacing-s) var(--spacing-m);
+    padding: var(--inline-card-padding);
+    border-radius: var(--corners-m);
+    background: var(--operations-card-background);
+    color: var(--text-color);
+}
+
+.tx_operations .operations__list--item > a:hover {
+    color: var(--text-color);
+    outline: 2px solid var(--color-primary-75);
+}
+
+.tx_operations .operations__list--meta {
+    grid-area: meta;
+    color: var(--operations-muted-color);
+    font-size: var(--body-small-size);
+}
+
+.tx_operations .operations__list--number {
+    grid-area: number;
+    align-self: start;
+    padding: var(--spacing-xs) var(--spacing-s);
+    border-radius: var(--corners-s);
+    background: var(--color-primary-100);
+    color: var(--color-neutral-0);
+    font-weight: var(--title-weight);
+    white-space: nowrap;
+}
+
+.tx_operations .operations__list--title {
+    grid-area: title;
+}
+
+.tx_operations .operations__list--title h2 {
+    margin: 0;
+    color: var(--link-color);
+}
+
+.tx_operations .operations__list--media {
+    grid-area: media;
+}
+
+.tx_operations .operations__list--media img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    border-radius: var(--corners-s);
+}
+
+.tx_operations .operations__list--teaser {
+    grid-area: teaser;
+}
+
+@media (min-width: 768px) {
+    .tx_operations .operations__list--item > a {
+        grid-template-columns: 200px 1fr auto;
+        grid-template-rows: auto auto 1fr;
+        grid-template-areas:
+            'meta meta number'
+            'media title title'
+            'media teaser teaser';
+    }
+
+    .tx_operations .operations__list--item > a:not(:has(.operations__list--media)) {
+        grid-template-columns: 1fr auto;
+        grid-template-rows: auto;
+        grid-template-areas:
+            'meta number'
+            'title title'
+            'teaser teaser';
+    }
+}
+
+/* ---------- Vehicle and resource lists ---------- */
+
+.tx_operations .vehicles__list .list-items,
+.tx_operations .resources__list .list-items {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: var(--spacing-m);
+}
+
+.tx_operations .vehicles__list--item > a,
+.tx_operations .resources__list--item > a {
+    display: flex;
+    gap: var(--spacing-m);
+    align-items: center;
+    height: 100%;
+    padding: var(--inline-card-padding);
+    border-radius: var(--corners-m);
+    background: var(--operations-card-background);
+    color: var(--text-color);
+    box-sizing: border-box;
+}
+
+.tx_operations .vehicles__list--item > a:hover,
+.tx_operations .resources__list--item > a:hover {
+    color: var(--text-color);
+    outline: 2px solid var(--color-primary-75);
+}
+
+.tx_operations .list-media {
+    flex: 0 0 80px;
+    display: flex;
+    justify-content: center;
+}
+
+.tx_operations .list-media img {
+    max-width: 100%;
+    height: auto;
+    border-radius: var(--corners-s);
+}
+
+.tx_operations .list-media figcaption:empty {
+    display: none;
+}
+
+.tx_operations .vehicles__list--title,
+.tx_operations .resources__list--title {
+    min-width: 0;
+    overflow-wrap: break-word;
+    hyphens: auto;
+}
+
+.tx_operations .vehicles__list--title h3,
+.tx_operations .resources__list--title h3 {
+    margin: 0;
+    color: var(--link-color);
+}
+
+.tx_operations .vehicles__list--title p,
+.tx_operations .resources__list--title p {
+    margin: var(--spacing-xs) 0 0;
+    font-size: var(--body-small-size);
+}
+
+.tx_operations .short {
+    font-weight: var(--body-weight);
+    color: var(--operations-muted-color);
+}
+
+/* ---------- Operation detail ---------- */
+
+.tx_operations .operations__show {
+    display: grid;
+    gap: var(--operations-gap);
+}
+
+@media (min-width: 1024px) {
+    .tx_operations .operations__show {
+        grid-template-columns: 2fr 1fr;
+    }
+
+    .tx_operations .operations__show--backlink {
+        grid-column: 1 / -1;
+    }
+}
+
+.tx_operations .operations__show--header h1 {
+    margin-bottom: 0;
+}
+
+.tx_operations .operations__show--media-figure-wrap {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: var(--spacing-s);
+    margin: var(--spacing-m) 0;
+}
+
+.tx_operations .operations__show--media img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    border-radius: var(--corners-s);
+}
+
+.tx_operations .operations__show--aside {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-m);
+}
+
+.tx_operations .operations__show--aside-number {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    overflow: hidden;
+    border-radius: var(--corners-m);
+    background: var(--operations-card-background);
+}
+
+.tx_operations .operations__show--aside-number .text {
+    padding: var(--spacing-s) var(--spacing-m);
+}
+
+.tx_operations .operations__show--aside-number .number {
+    padding: var(--spacing-s) var(--spacing-m);
+    background: var(--color-primary-100);
+    color: var(--color-neutral-0);
+    font-weight: var(--title-weight);
+}
+
+.tx_operations .operations__show--aside-meta,
+.tx_operations .operations__show--aside-info {
+    padding: var(--inline-card-padding);
+    border-radius: var(--corners-m);
+    background: var(--operations-card-background);
+}
+
+.tx_operations .operations__show--aside-meta h3,
+.tx_operations .operations__show--aside-info h3 {
+    font-size: var(--title-small-size);
+    margin: var(--spacing-m) 0 var(--spacing-xs);
+    padding-bottom: var(--spacing-xs);
+    border-bottom: 1px solid var(--operations-border-color);
+}
+
+.tx_operations .operations__show--aside-meta h3:first-child,
+.tx_operations .operations__show--aside-info h3:first-child {
+    margin-top: 0;
+}
+
+.tx_operations .operations__show--aside-meta p,
+.tx_operations .operations__show--aside-info li {
+    margin: var(--spacing-xs) 0;
+    font-size: var(--body-small-size);
+}
+
+.tx_operations .leaflet-map,
+.tx_operations .leaflet-map.single {
+    border: 0;
+    border-radius: var(--corners-m);
+}
+
+.tx_operations .leaflet-map.single {
+    width: 100%;
+    margin: var(--spacing-s) 0;
+}
+
+/* ---------- Vehicle and resource detail ---------- */
+
+.tx_operations .single h1 .number {
+    display: inline-block;
+    padding: 0 var(--spacing-s);
+    border-radius: var(--corners-s);
+    background: var(--color-primary-100);
+    color: var(--color-neutral-0);
+}
+
+.tx_operations .single .layer {
+    margin: var(--spacing-m) 0;
+    padding: var(--inline-card-padding);
+    border-radius: var(--corners-m);
+    background: var(--operations-card-background);
+}
+
+/* ---------- Back links ---------- */
+
+.tx_operations .operations__show--backlink,
+.tx_operations .backToList {
+    display: inline-flex;
+    align-items: center;
+    justify-self: start;
+    min-height: var(--click-targets-default);
+    margin-top: var(--spacing-m);
+    padding: var(--spacing-s) var(--spacing-m);
+    border: 2px solid var(--color-primary-100);
+    border-radius: var(--corners-l);
+    box-sizing: border-box;
+}
+
+.tx_operations .operations__show--backlink:hover,
+.tx_operations .backToList:hover {
+    background: var(--color-primary-100);
+    color: var(--color-neutral-0);
+}
+
+/* ---------- Statistics ---------- */
+
+.tx_operations .operations__statistics table {
+    width: 100%;
+    margin: 0 0 var(--spacing-l);
+    border-collapse: collapse;
+    font-size: var(--body-small-size);
+}
+
+.tx_operations .operations__statistics th,
+.tx_operations .operations__statistics td {
+    padding: var(--spacing-s) var(--spacing-m);
+    border-bottom: 1px solid var(--operations-border-color);
+    text-align: left;
+}
+
+.tx_operations .operations__statistics--summary {
+    width: auto;
+    min-width: min(100%, 320px);
+}
+
+.tx_operations .operations__statistics thead th,
+.tx_operations .operations__statistics--summary th {
+    font-weight: var(--title-weight);
+}
+
+.tx_operations .operations__statistics tbody tr:hover {
+    background: var(--operations-card-background);
+}
+
+.tx_operations .operations__statistics h3 {
+    margin-top: var(--spacing-l);
+}
+
+.tx_operations .chart-container {
+    max-width: 100%;
+}

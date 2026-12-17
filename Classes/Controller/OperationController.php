@@ -40,86 +40,73 @@ use Kanow\Operations\Domain\Repository\TypeRepository;
 use Kanow\Operations\Service\CategoryService;
 use Kanow\Operations\Utility\SqlUtility;
 use Psr\Http\Message\ResponseInterface;
-use Psr\Http\Message\ServerRequestInterface;
-use Psr\Log\LoggerAwareInterface;
+use TYPO3\CMS\Core\Database\Connection;
 use TYPO3\CMS\Core\Database\ConnectionPool;
-use TYPO3\CMS\Core\Database\Query\QueryBuilder;
 use TYPO3\CMS\Core\Pagination\SimplePagination;
 use TYPO3\CMS\Core\Pagination\SlidingWindowPagination;
-use TYPO3\CMS\Core\SingletonInterface;
+use TYPO3\CMS\Core\Site\Entity\Site;
 use TYPO3\CMS\Core\Utility\GeneralUtility;
+use TYPO3\CMS\Extbase\Attribute\RateLimit;
 use TYPO3\CMS\Extbase\Configuration\ConfigurationManagerInterface;
-use TYPO3\CMS\Extbase\Http\ForwardResponse;
 use TYPO3\CMS\Extbase\Mvc\Exception\NoSuchArgumentException;
 use TYPO3\CMS\Extbase\Pagination\QueryResultPaginator;
 use TYPO3\CMS\Extbase\Persistence\Exception\InvalidQueryException;
 use TYPO3\CMS\Extbase\Persistence\Generic\QueryResult;
 use TYPO3\CMS\Extbase\Persistence\ObjectStorage;
 use TYPO3\CMS\Extbase\Property\TypeConverter\PersistentObjectConverter;
+use TYPO3\CMS\Extbase\Service\ExtensionService;
 
 class OperationController extends BaseController
 {
     /**
-     * operationRepository
+     * Whether a storage page was configured before the fallback to the current page
      */
-    private OperationRepository $operationRepository;
-
-    /**
-     * typeRepository
-     */
-    private TypeRepository $typeRepository;
-
-    /**
-     * categoryRepository
-     */
-    private CategoryRepository $categoryRepository;
-
-    /**
-     * category service
-     */
-    private CategoryService $categoryService;
+    protected bool $storageConfigured = false;
 
     public function __construct(
-        \Kanow\Operations\Domain\Repository\OperationRepository $operationRepository,
-        \Kanow\Operations\Domain\Repository\TypeRepository $typeRepository,
-        \Kanow\Operations\Domain\Repository\CategoryRepository $categoryRepository,
-        \Kanow\Operations\Service\CategoryService $categoryService
-    ) {
-        $this->operationRepository = $operationRepository;
-        $this->typeRepository = $typeRepository;
-        $this->categoryRepository = $categoryRepository;
-        $this->categoryService = $categoryService;
-    }
+        /**
+         * operationRepository
+         */
+        private readonly OperationRepository $operationRepository,
+        /**
+         * typeRepository
+         */
+        private readonly TypeRepository $typeRepository,
+        /**
+         * categoryRepository
+         */
+        private readonly CategoryRepository $categoryRepository,
+        /**
+         * category service
+         */
+        private readonly CategoryService $categoryService,
+        private readonly ConnectionPool $connectionPool,
+        private readonly ExtensionService $extensionService
+    ) {}
 
     /**
      * action list
      *
-     * @param OperationDemand|null $demand
-     * @param int $currentPage
-     * @return ResponseInterface
+     * The list action is cached. It must therefore only depend on the plugin settings and on
+     * arguments that are part of the cache identifier of the page (query parameters secured by
+     * cHash). A demand from the visitor is handled by the non-cacheable search action only.
+     *
      * @throws InvalidQueryException
      */
-    public function listAction(?OperationDemand $demand = null, int $currentPage = 1): ResponseInterface
+    public function listAction(): ResponseInterface
     {
-        if ($this->request->hasArgument('demand')) {
-            $forwardResponse = new ForwardResponse('search');
-            return $forwardResponse->withArguments($this->request->getArguments());
-        }
-
-        $demand = $this->createDemandObjectFromSettings($demand);
-        /** @var OperationDemand $demand */
+        $demand = $this->createDemandObjectFromSettings(null);
         $operations = $this->operationRepository->findDemanded($demand, $this->settings);
+        $this->addCacheTagForTable('tx_operations_domain_model_operation');
         $types = $this->typeRepository->findAll();
-        $years = $this->generateYears();
+        $years = $this->generateYearsOfPluginOperations();
 
-        if ($this->settings['hidePagination'] != 1) {
-            $currentPage = $this->request->hasArgument('currentPage') ? $this->request->getArgument('currentPage') : $currentPage;
+        if ((int)($this->settings['hidePagination'] ?? 0) !== 1) {
+            $currentPage = $this->getCurrentPageFromQueryParameters();
             $paginationConfiguration = $this->settings['paginate'] ?? [];
-            $itemsPerPage = (int)($paginationConfiguration['itemsPerPage'] ?? 0);
+            $itemsPerPage = $this->getItemsPerPage();
             $maximumNumberOfLinks = (int)($paginationConfiguration['maximumLinks'] ?? 0);
-            /* @todo use new core pagination in TYPO3 12 by default, if this is available.
-             only use SimplePagination as fallback in TYPO3 11 */
-            $paginationClass = $paginationConfiguration['class'] ?? SimplePagination::class;
+            $paginationClass = $paginationConfiguration['class'] ?? SlidingWindowPagination::class;
 
             $paginator = new QueryResultPaginator($operations, $currentPage, $itemsPerPage);
             $pagination = $this->getPagination($paginationClass, $maximumNumberOfLinks, $paginator);
@@ -141,25 +128,25 @@ class OperationController extends BaseController
     /**
      * action search
      *
-     * @param OperationDemand|null $demand
-     * @param int $currentPage
+     * Not cached and therefore limited per IP address. The links of the pagination call this
+     * action as well. The limit can be changed in $GLOBALS['TYPO3_CONF_VARS']['SYS']['rateLimiter'].
+     *
      * @throws InvalidQueryException
      * @throws NoSuchArgumentException
      */
+    #[RateLimit(limit: 30, interval: '1 minute')]
     public function searchAction(?OperationDemand $demand = null, int $currentPage = 1): ResponseInterface
     {
         $demand = $this->createDemandObjectFromSettings($demand);
         /** @var OperationDemand $demand */
         $demanded = $this->operationRepository->findDemanded($demand, $this->settings);
 
-        if ($this->settings['hidePagination'] != 1) {
-            $currentPage = $this->request->hasArgument('currentPage') ? $this->request->getArgument('currentPage') : $currentPage;
+        if ((int)($this->settings['hidePagination'] ?? 0) !== 1) {
+            $currentPage = max(1, $currentPage);
             $paginationConfiguration = $this->settings['paginate'] ?? [];
-            $itemsPerPage = (int)(($paginationConfiguration['itemsPerPage'] ?? '') ?: 10);
+            $itemsPerPage = $this->getItemsPerPage();
             $maximumNumberOfLinks = (int)($paginationConfiguration['maximumLinks'] ?? 0);
-            /* @todo use new core pagination in TYPO3 12 by default, if this is available.
-            only use SimplePagination as fallback in TYPO3 11 */
-            $paginationClass = $paginationConfiguration['class'] ?? SimplePagination::class;
+            $paginationClass = $paginationConfiguration['class'] ?? SlidingWindowPagination::class;
 
             $paginator = new QueryResultPaginator($demanded, $currentPage, $itemsPerPage);
             $pagination = $this->getPagination($paginationClass, $maximumNumberOfLinks, $paginator);
@@ -169,7 +156,7 @@ class OperationController extends BaseController
             ]);
         }
 
-        $years = $this->generateYears();
+        $years = $this->generateYearsOfPluginOperations();
         $types = $this->typeRepository->findAll();
 
         $this->view->assignMultiple([
@@ -185,24 +172,28 @@ class OperationController extends BaseController
     /**
      * Initializes the current action
      */
-    public function initializeAction(): void
+    protected function initializeAction(): void
     {
         $this->overrideFlexformSettings();
         $this->storagePidFallback();
         if ($this->arguments->hasArgument('demand')) {
             $propertyMappingConfiguration = $this->arguments->getArgument('demand')->getPropertyMappingConfiguration();
-            $propertyMappingConfiguration->allowAllProperties();
+            // Only the fields of the filter form. A visitor must not change e.g. the limit.
+            $propertyMappingConfiguration->allowProperties('begin', 'type', 'category', 'searchstring');
+            $propertyMappingConfiguration->skipUnknownProperties();
             $propertyMappingConfiguration->setTypeConverterOption(PersistentObjectConverter::class, PersistentObjectConverter::CONFIGURATION_CREATION_ALLOWED, true);
         }
     }
 
     /**
      * action show
-     *
-     * @param Operation $operation
      */
     public function showAction(Operation $operation): ResponseInterface
     {
+        if ((int)($this->settings['dontRespectStoragePage'] ?? 0) !== 1) {
+            $this->ensureRecordIsInConfiguredStorage($this->operationRepository, $operation);
+        }
+        $this->addCacheTagForRecord('tx_operations_domain_model_operation', $operation);
         $this->view->assign('operation', $operation);
         return $this->htmlResponse();
     }
@@ -210,18 +201,22 @@ class OperationController extends BaseController
     /**
      * action for statistics
      *
-     * @param OperationDemand|null $demand
+     * The statistics action is cached. It must therefore only depend on the plugin settings and on
+     * query parameters that are part of the cache identifier of the page, see listAction().
+     *
      * @throws InvalidQueryException
      */
-    public function statisticsAction(?OperationDemand $demand = null): ResponseInterface
+    public function statisticsAction(): ResponseInterface
     {
-        $demand = $this->createDemandObjectFromSettings($demand);
+        $demand = $this->createDemandFromQueryParameters();
+        $this->addCacheTagForTable('tx_operations_domain_model_operation');
+        $this->addCacheTagForTable('tx_operations_domain_model_type');
 
-        /** @var OperationDemand $demand */
         $operations = $this->operationRepository->findDemandedForStatistics($demand, $this->settings);
         $operationUids = $this->buildUidList($operations);
 
-        $years = $this->generateYears($operationUids);
+        // Without matching operations, the empty uid list must not lead to statistics of all operations
+        $years = $operationUids === '' ? [] : $this->generateYears($operationUids);
         $types = $this->typeRepository->findAll()->toArray();
 
         $operationsGroupedByYearAndType = $this->operationRepository->countGroupedByYearAndType($years, $types, $operationUids);
@@ -233,51 +228,126 @@ class OperationController extends BaseController
                 'operationsGroupedByYear' => $operationsGroupedByYear,
                 'count' => $this->operationRepository->countDemandedForStatistics($demand, $this->settings),
                 'years' => $years,
+                'availableYears' => $this->generateYearsOfPluginOperations(),
+                'types' => $types,
+                'demand' => $demand,
             ]
         );
         return $this->htmlResponse();
     }
 
     /**
-     * Update demand with current settings, if not exists it creates one
-     *
-     * @param ?OperationDemand $demand
-     * @return OperationDemand
+     * Items per page of the pagination: the setting of the plugin or the site setting, 10 if empty
      */
-    protected function createDemandObjectFromSettings(?OperationDemand $demand): OperationDemand
+    protected function getItemsPerPage(): int
     {
-        if (is_null($demand)) {
-            $demand = GeneralUtility::makeInstance(OperationDemand::class);
+        $itemsPerPage = (int)($this->settings['itemsPerPage'] ?? 0);
+        return $itemsPerPage > 0 ? $itemsPerPage : 10;
+    }
+
+    /**
+     * Reads the current page of the pagination from the query parameters of the plugin only.
+     * Values from the request body are ignored, because they are not part of the page cache
+     * identifier.
+     */
+    protected function getCurrentPageFromQueryParameters(): int
+    {
+        return max(1, $this->getIntegerOrNull($this->getPluginQueryParameters(), 'currentPage') ?? 1);
+    }
+
+    /**
+     * Creates the filter of the statistics (year, type and category) from the query parameters of
+     * the plugin only, see getCurrentPageFromQueryParameters().
+     */
+    protected function createDemandFromQueryParameters(): OperationDemand
+    {
+        $demand = $this->createDemandObjectFromSettings(null);
+        $filter = $this->getPluginQueryParameters()['demand'] ?? null;
+        if (is_array($filter)) {
+            $demand->setBegin($this->getIntegerOrNull($filter, 'begin'));
+            $demand->setType($this->getIntegerOrNull($filter, 'type'));
+            $demand->setCategory($this->getIntegerOrNull($filter, 'category'));
         }
         return $demand;
     }
 
     /**
-     * Get the years. Only from defined operation uid list.
-     *
-     * @param string $operationUids
-     * @return array
+     * @param array<mixed> $values
      */
-    protected function generateYears(string $operationUids = ''): array
+    private function getIntegerOrNull(array $values, string $key): ?int
     {
+        $value = $values[$key] ?? null;
+        return is_numeric($value) ? (int)$value : null;
+    }
+
+    /**
+     * @return array<mixed>
+     */
+    private function getPluginQueryParameters(): array
+    {
+        $pluginNamespace = $this->extensionService->getPluginNamespace(
+            $this->request->getControllerExtensionName(),
+            $this->request->getPluginName()
+        );
+        $pluginParameters = $this->request->getQueryParams()[$pluginNamespace] ?? [];
+        return is_array($pluginParameters) ? $pluginParameters : [];
+    }
+
+    /**
+     * Update demand with current settings, if not exists it creates one
+     */
+    protected function createDemandObjectFromSettings(?OperationDemand $demand): OperationDemand
+    {
+        $demand ??= GeneralUtility::makeInstance(OperationDemand::class);
+        return $demand;
+    }
+
+    /**
+     * Get the years of all operations the plugin may show (storage page, categories from the
+     * plugin settings, language and workspace), independent of a demand of the visitor.
+     *
+     * @return array<string, string>
+     * @throws InvalidQueryException
+     */
+    protected function generateYearsOfPluginOperations(): array
+    {
+        $operations = $this->operationRepository->findDemandedForStatistics(
+            GeneralUtility::makeInstance(OperationDemand::class),
+            array_merge($this->settings, ['noLimitForStatistics' => 1])
+        );
+        return $this->generateYears($this->buildUidList($operations));
+    }
+
+    /**
+     * Get the years. Only from defined operation uid list.
+     * An empty uid list results in no years, never in the years of all operations.
+     */
+    protected function generateYears(string $operationUids): array
+    {
+        if ($operationUids === '') {
+            return [];
+        }
         $years = [];
-        $lastYears = $this->settings['lastYears'];
-        $connection = GeneralUtility::makeInstance(ConnectionPool::class);
+        $lastYears = (int)($this->settings['lastYears'] ?? 0);
+        $connection = $this->connectionPool;
         $queryBuilder = $connection->getQueryBuilderForTable('tx_operations_domain_model_operation');
         $connection = $connection->getConnectionForTable('tx_operations_domain_model_operation');
         $rows = $queryBuilder
             ->addSelectLiteral(SqlUtility::getSelectYearFromUnixTime($connection, 'begin') . ' AS year')
-            ->from('tx_operations_domain_model_operation');
-        if ($operationUids != '') {
-            $rows = $rows->andWhere('uid IN (' . $operationUids . ')');
-        }
-        $rows = $rows->groupBy('year')
+            ->from('tx_operations_domain_model_operation')
+            ->where(
+                $queryBuilder->expr()->in(
+                    'uid',
+                    $queryBuilder->createNamedParameter(GeneralUtility::intExplode(',', $operationUids, true), Connection::PARAM_INT_ARRAY)
+                )
+            )
+            ->groupBy('year')
             ->orderBy('year', 'DESC')
-            ->setMaxResults($lastYears)
+            ->setMaxResults($lastYears > 0 ? $lastYears : null)
             ->executeQuery()
             ->fetchAllAssociative();
         foreach ($rows as $year) {
-            $years[$year['year']] = (string) intval($year['year']);
+            $years[$year['year']] = (string)(int)($year['year']);
         }
         return $years;
     }
@@ -289,23 +359,18 @@ class OperationController extends BaseController
      */
     protected function getOperationCategories(): ObjectStorage|QueryResult|null
     {
-        $site = $this->getRequest()->getAttribute('site');
-        $configuration = $site->getConfiguration();
-        $operationsRootCategory = $this->categoryRepository->findByUid((int)$configuration['settings']['operations']['rootCategory']);
+        $site = $this->request->getAttribute('site');
+        $rootCategoryUid = $site instanceof Site ? (int)$site->getSettings()->get('operations.rootCategory', 0) : 0;
+        $operationsRootCategory = $rootCategoryUid > 0 ? $this->categoryRepository->findByUid($rootCategoryUid) : null;
         if ($operationsRootCategory != null) {
             /** @var Category $operationsRootCategory */
-            $categories = $this->categoryService->findAllDescendants($operationsRootCategory);
-        } else {
-            $categories = $this->categoryRepository->findAll();
+            return $this->categoryService->findAllDescendants($operationsRootCategory);
         }
-        return $categories;
+        return $this->categoryRepository->findAll();
     }
 
     /**
      * collect all uids from a result
-     *
-     * @param array $result
-     * @return string
      */
     protected function buildUidList(array $result): string
     {
@@ -313,23 +378,11 @@ class OperationController extends BaseController
         foreach ($result as $item) {
             $uidList[] = $item['uid'];
         }
-        $uidList = implode(',', $uidList);
-        return $uidList;
+        return implode(',', $uidList);
     }
 
     /**
-     * @return ServerRequestInterface
-     */
-    protected function getRequest(): ServerRequestInterface
-    {
-        return $GLOBALS['TYPO3_REQUEST'];
-    }
-
-    /**
-     * @param string $paginationClass
-     * @param int $maximumNumberOfLinks
-     * @param QueryResultPaginator $paginator
-     * @return NumberedPagination|mixed|LoggerAwareInterface|string|SimplePagination|SlidingWindowPagination|SingletonInterface
+     * @return NumberedPagination|SimplePagination|SlidingWindowPagination|object
      */
     protected function getPagination(string $paginationClass, int $maximumNumberOfLinks, QueryResultPaginator $paginator): mixed
     {
@@ -374,6 +427,14 @@ class OperationController extends BaseController
     }
 
     /**
+     * The fallback to the current page in storagePidFallback() does not count as configured storage.
+     */
+    protected function isStorageConfigured(): bool
+    {
+        return $this->storageConfigured;
+    }
+
+    /**
      * StoragePid fallback: TypoScript settings will be overridden by plugin date.
      * No flexform settings, field pages of tt_content will be used.
      */
@@ -385,15 +446,17 @@ class OperationController extends BaseController
             'operations_pi1'
         );
 
+        // The configuration of the current plugin includes the record storage page of the content element
+        $this->storageConfigured = parent::isStorageConfigured();
         // Storage PID in plugin data (tt_content->pages) overrides storagePid from TypoScript
-        if ($configuration['persistence']['storagePid']) {
+        if (!empty($configuration['persistence']['storagePid'])) {
             $pid['persistence']['storagePid'] = $configuration['persistence']['storagePid'];
             $this->configurationManager->setConfiguration(array_merge($configuration, $pid));
         }
         // Use current page as storagePid if neither set in TypoScript nor plugin data
-        elseif (!$configuration['persistence']['storagePid']) {
+        else {
             // Use current PID as storage PID
-            $pid['persistence']['storagePid'] = $GLOBALS['TSFE']->id;
+            $pid['persistence']['storagePid'] = $this->request->getAttribute('frontend.page.information')->getId();
             $this->configurationManager->setConfiguration(array_merge($configuration, $pid));
         }
     }

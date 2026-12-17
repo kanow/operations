@@ -1,8 +1,10 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Kanow\Operations\Domain\Model;
 
-use TYPO3\CMS\Extbase\Annotation\Validate;
+use TYPO3\CMS\Extbase\Attribute as Extbase;
 use TYPO3\CMS\Extbase\DomainObject\AbstractEntity;
 
 /***************************************************************
@@ -33,20 +35,11 @@ use TYPO3\CMS\Extbase\DomainObject\AbstractEntity;
  */
 class Category extends AbstractEntity
 {
-    /**
-     * @var string
-     */
-    #[Validate(['validator' => 'NotEmpty'])]
+    #[Extbase\Validate(validator: 'NotEmpty')]
     protected string $title = '';
 
-    /**
-     * @var string
-     */
     protected string $description = '';
 
-    /**
-     * @var \Kanow\Operations\Domain\Model\Category|null
-     */
     protected ?Category $parent = null;
 
     /**

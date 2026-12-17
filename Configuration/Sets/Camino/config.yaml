@@ -1,0 +1,6 @@
+name: kanow/operations-camino
+label: 'Operations: styles for theme Camino'
+dependencies:
+  - kanow/operations
+optionalDependencies:
+  - typo3/theme-camino

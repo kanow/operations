@@ -16,15 +16,6 @@ What does it do?
 ================
 
 The extension were build to manage firefighter operations in a TYPO3 website.
-Quite originally the
-`Freiwillige Feuerwehr der Stadt Thale <https://www.feuerwehr-stadt-thale.de>`__,
-long time ago, got this extension from me in a TYPO3 website.
-In the meanwhile someone else takes care of it and this one thinks
-Wordpress is great. Well, what to say ;-).
-If it makes people happy, you're welcome.
-But the download numbers of the extension also suggest me,
-that there are other TYPO3 sites with need for this extension.
-But that's just by the way.
 
 The data for operations are managed in
 :ref:`TYPO3 Backend <t3start:concepts>` by editors. Many detailed information
@@ -71,5 +62,4 @@ Different views in :ref:`Frontend <t3start:concepts>` are possible.
 .. toctree::
    :hidden:
 
-   Screenshots/Index
    Support/Index

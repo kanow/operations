@@ -1,8 +1,10 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Kanow\Operations\Domain\Model;
 
-use TYPO3\CMS\Extbase\Annotation\Validate;
+use TYPO3\CMS\Extbase\Attribute as Extbase;
 use TYPO3\CMS\Extbase\DomainObject\AbstractValueObject;
 
 /***************************************************************
@@ -35,60 +37,46 @@ use TYPO3\CMS\Extbase\DomainObject\AbstractValueObject;
  */
 class OperationDemand extends AbstractValueObject
 {
+    public const MAXIMUM_SEARCHSTRING_LENGTH = 255;
+
     /**
      * Operation onlyEld for demand
-     *
-     * @var int
      */
     protected int $onlyEld = 0;
 
     /**
      * Type of operation
-     *
-     * @var ?int $type
      */
     protected ?int $type = null;
 
-    /**
-     * @var ?int $limit
-     */
     protected ?int $limit = null;
 
     /**
-      * Begin (year)
-      *
-      * @var int $begin
-      */
-    #[Validate(['validator' => 'NotEmpty'])]
+     * Begin (year)
+     */
+    #[Extbase\Validate(validator: 'NotEmpty')]
     protected int $begin = 0;
 
     /**
      * Searchstring
-     *
-     * @var string $searchstring
      */
     protected string $searchstring = '';
 
     /**
      * Category
-     *
-     * @var ?int $category
      */
     protected ?int $category = null;
 
     /**
-     * onlyEld for demanded
-     *
-     * @param int $onlyEld
+     * onlyEld for demanded, an empty request value is mapped to null
      */
-    public function setOnlyEld(int $onlyEld): void
+    public function setOnlyEld(?int $onlyEld): void
     {
-        $this->onlyEld = $onlyEld;
+        $this->onlyEld = $onlyEld ?? 0;
     }
 
     /**
      * onlyEld for demanded
-     * @return int
      */
     public function getOnlyEld(): int
     {
@@ -106,19 +94,15 @@ class OperationDemand extends AbstractValueObject
     }
 
     /**
-     * Sets the type
-     *
-     * @param int $type
+     * Sets the type, an empty request value is mapped to null
      */
-    public function setType(int $type): void
+    public function setType(?int $type): void
     {
         $this->type = $type;
     }
 
     /**
      * Set limit
-     *
-     * @param ?int $limit
      */
     public function setLimit(?int $limit): void
     {
@@ -137,8 +121,6 @@ class OperationDemand extends AbstractValueObject
 
     /**
      * Returns the begin
-     *
-     * @return int
      */
     public function getBegin(): int
     {
@@ -146,19 +128,15 @@ class OperationDemand extends AbstractValueObject
     }
 
     /**
-     * Sets the begin
-     *
-     * @param int $begin
+     * Sets the begin, an empty request value is mapped to null
      */
-    public function setBegin(int $begin): void
+    public function setBegin(?int $begin): void
     {
-        $this->begin = $begin;
+        $this->begin = $begin ?? 0;
     }
 
     /**
      * Returns the searchstring
-     *
-     * @return string
      */
     public function getSearchstring(): string
     {
@@ -166,13 +144,11 @@ class OperationDemand extends AbstractValueObject
     }
 
     /**
-     * Sets the searchstring
-     *
-     * @param string $searchstring
+     * Sets the searchstring, limited to the maximum length
      */
     public function setSearchstring(string $searchstring): void
     {
-        $this->searchstring = $searchstring;
+        $this->searchstring = mb_substr($searchstring, 0, self::MAXIMUM_SEARCHSTRING_LENGTH);
     }
 
     /**
@@ -186,11 +162,9 @@ class OperationDemand extends AbstractValueObject
     }
 
     /**
-     * Sets the category
-     *
-     * @param int $category
+     * Sets the category, an empty request value is mapped to null
      */
-    public function setCategory(int $category): void
+    public function setCategory(?int $category): void
     {
         $this->category = $category;
     }

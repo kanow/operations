@@ -21,8 +21,8 @@ Der News/Meldungen Ordner hier in den Screenshots ist einfach nur in meiner
 Entwicklungsumgebung enthalten und für den laufenden Betrieb der Extension
 nicht notwendig.
 
-Ihr solltet den Seitenbaum anlegen bevor ihr mit der TypoScript Konfiguration
-beginnt. Oft braucht ihr Uid Angaben von Seiten die wichtig sind und die ihr
+Ihr solltet den Seitenbaum anlegen, bevor ihr mit der Konfiguration der
+Einstellungen beginnt. Oft braucht ihr Uid Angaben von Seiten die wichtig sind und die ihr
 dann eventuell erst einmal anlegen müsst.
 Das macht es unnötig kompliziert.
 
@@ -30,10 +30,17 @@ Das macht es unnötig kompliziert.
    :alt: Beispiel Seitenbaum für eine Feuerwehr Webseite mit Einsätzen
    :class: with-shadow
 
+.. tip::
+
+   Wählt im SysOrdner im Feld „Enthält Plug-In“ den
+   Eintrag „Operations data“ aus (Seiteneigenschaften, Reiter „Verhalten“).
+   Der Seitenbaum zeigt den Ordner dann mit einem roten Ordner-Icon an.
+
 .. note::
 
    Die Seiten für die Einzelansichten sollten nicht im Menü zu sehen sein.
-   Das könnt ihr mit der Einstellung "Seite in Menüs aktiviert" steuern.
+   Das könnt ihr in den Seiteneigenschaften im Reiter „Zugriff“ mit dem Schalter
+   „Page enabled in menus“ (Seite in Menüs aktiviert) steuern.
 
 
 .. image:: /Images/Backend/disable-pageinmenu.png

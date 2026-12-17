@@ -1,0 +1,25 @@
+"tx_operations_domain_model_operation"
+,"uid","pid","title","media"
+,1,2,"Empty media",0
+,2,2,"Empty media with two references",0
+,3,2,"Counter set",1
+,4,2,"Old file name",0
+"tx_operations_domain_model_vehicle"
+,"uid","pid","title","media"
+,1,2,"Empty media",0
+"tx_operations_domain_model_resource"
+,"uid","pid","title","media"
+,1,2,"Empty media",0
+"tx_operations_domain_model_type"
+,"uid","pid","title","image"
+,1,2,"Empty image",0
+,2,2,"Image set",1
+"sys_file_reference"
+,"uid","pid","uid_local","uid_foreign","tablenames","fieldname","deleted"
+,1,2,1,2,"tx_operations_domain_model_operation","media",0
+,2,2,2,2,"tx_operations_domain_model_operation","media",0
+,3,2,3,2,"tx_operations_domain_model_operation","media",1
+,4,2,4,3,"tx_operations_domain_model_operation","media",0
+,5,2,5,4,"tx_operations_domain_model_operation","media",0
+,6,2,6,1,"tx_operations_domain_model_vehicle","media",0
+,7,2,7,1,"tx_operations_domain_model_type","image",0

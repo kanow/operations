@@ -1,0 +1,210 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:2.0" version="2.0" srcLang="en">
+  <file id="f1">
+    <unit id="list.header">
+      <segment>
+        <source>List of operations</source>
+      </segment>
+    </unit>
+    <unit id="list.mapHeader">
+      <segment>
+        <source>Map of operations</source>
+      </segment>
+    </unit>
+    <unit id="statistics.header">
+      <segment>
+        <source>Statistics of operations</source>
+      </segment>
+    </unit>
+    <unit id="statistics.dataTable.header">
+      <segment>
+        <source>Table with data</source>
+      </segment>
+    </unit>
+    <unit id="statistics.sum.header">
+      <segment>
+        <source>Sum</source>
+      </segment>
+    </unit>
+    <unit id="statistics.chart.header">
+      <segment>
+        <source>Chart</source>
+      </segment>
+    </unit>
+    <unit id="backToList">
+      <segment>
+        <source>back to list</source>
+      </segment>
+    </unit>
+    <unit id="tx_operations_domain_model_operation.number">
+      <segment>
+        <source>Operation number</source>
+      </segment>
+    </unit>
+    <unit id="tx_operations_domain_model_operation.location">
+      <segment>
+        <source>Location of operation</source>
+      </segment>
+    </unit>
+    <unit id="tx_operations_domain_model_operation.media">
+      <segment>
+        <source>Media of operation</source>
+      </segment>
+    </unit>
+    <unit id="tx_operations_domain_model_operation.type">
+      <segment>
+        <source>Type of operation</source>
+      </segment>
+    </unit>
+    <unit id="tx_operations_domain_model_operation.assistance">
+      <segment>
+        <source>Assistance to this operation</source>
+      </segment>
+    </unit>
+    <unit id="tx_operations_domain_model_operation.vehicles">
+      <segment>
+        <source>Vehicles used on this operation</source>
+      </segment>
+    </unit>
+    <unit id="tx_operations_domain_model_operation.resources">
+      <segment>
+        <source>Resources</source>
+      </segment>
+    </unit>
+    <unit id="tx_operations_domain_model_vehicle.description">
+      <segment>
+        <source>Description of vehicle</source>
+      </segment>
+    </unit>
+    <unit id="tx_operations_domain_model_resource.description">
+      <segment>
+        <source>Description of resource</source>
+      </segment>
+    </unit>
+    <unit id="tx_operations_domain_model_resource.media">
+      <segment>
+        <source>Media of resource</source>
+      </segment>
+    </unit>
+    <unit id="emptyResult">
+      <segment>
+        <source>No results</source>
+      </segment>
+    </unit>
+    <unit id="noReport">
+      <segment>
+        <source>Sorry, there is no report here</source>
+      </segment>
+    </unit>
+    <unit id="filter">
+      <segment>
+        <source>Filter the results</source>
+      </segment>
+    </unit>
+    <unit id="filter.selectYear.first">
+      <segment>
+        <source>Choose year..</source>
+      </segment>
+    </unit>
+    <unit id="filter.selectType.first">
+      <segment>
+        <source>Choose Type...</source>
+      </segment>
+    </unit>
+    <unit id="filter.selectCategory.first">
+      <segment>
+        <source>Choose Category...</source>
+      </segment>
+    </unit>
+    <unit id="filter.searchstring.placeholder">
+      <segment>
+        <source>searching for...</source>
+      </segment>
+    </unit>
+    <unit id="filter.submit">
+      <segment>
+        <source>Send</source>
+      </segment>
+    </unit>
+    <unit id="filter.reset">
+      <segment>
+        <source>Reset filter</source>
+      </segment>
+    </unit>
+    <unit id="list.operationsFound">
+      <segment>
+        <source>{count, plural, one {# operation found} other {# operations found}}</source>
+      </segment>
+    </unit>
+    <unit id="back">
+      <segment>
+        <source>back</source>
+      </segment>
+    </unit>
+    <unit id="map.noscript">
+      <segment>
+        <source>Please activate javascript to show map</source>
+      </segment>
+    </unit>
+    <unit id="noData">
+      <segment>
+        <source>No data available</source>
+      </segment>
+    </unit>
+    <unit id="list.vehicles.defaultImage.title">
+      <segment>
+        <source>Default image (vehicles) if no image available.</source>
+      </segment>
+    </unit>
+    <unit id="list.resources.defaultImage.title">
+      <segment>
+        <source>Default image (resources) if no image available.</source>
+      </segment>
+    </unit>
+    <unit id="meta.operation-time">
+      <segment>
+        <source>Operating time</source>
+      </segment>
+    </unit>
+    <unit id="meta.operation-begin">
+      <segment>
+        <source>Begin</source>
+      </segment>
+    </unit>
+    <unit id="meta.operation-end">
+      <segment>
+        <source>End</source>
+      </segment>
+    </unit>
+    <unit id="meta.categories">
+      <segment>
+        <source>Categories</source>
+      </segment>
+    </unit>
+    <unit id="pagination.visibleOperations">
+      <segment>
+        <source>Visible Operations</source>
+      </segment>
+    </unit>
+    <unit id="pagination.first">
+      <segment>
+        <source>First</source>
+      </segment>
+    </unit>
+    <unit id="pagination.previous">
+      <segment>
+        <source>Previous</source>
+      </segment>
+    </unit>
+    <unit id="pagination.next">
+      <segment>
+        <source>Next</source>
+      </segment>
+    </unit>
+    <unit id="pagination.last">
+      <segment>
+        <source>Last</source>
+      </segment>
+    </unit>
+  </file>
+</xliff>

@@ -29,7 +29,7 @@ Wenn ihr keine Kategorien braucht, dann ignoriert sie einfach.
 
 .. tip::
 
-   Nutzt die Einstellung der  in der :ref:`Site Configuration <t3coreapi:sitehandling-basics>` um die Anzeige der
-   Kategorien bei den Datensätzen oder im Plugin für die jeweilige Webseite einzuschränken.
+   Nutzt die Site-Einstellung :yaml:`operations.rootCategory` (siehe :ref:`Site Set und Einstellungen <site-set>`),
+   um die Anzeige der Kategorien bei den Datensätzen oder im Plugin für die jeweilige Webseite einzuschränken.
    Nützlich bei Multi-Domain Installationen.
 
