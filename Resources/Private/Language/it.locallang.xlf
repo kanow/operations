@@ -1,0 +1,300 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<xliff version="1.0">
+  <file source-language="en" datatype="plaintext" original="messages" date="2013-11-11T21:36:44Z" product-name="operations" target-language="it">
+    <header/>
+    <body>
+      <trans-unit id="list.header" approved="yes">
+        <source>List of operations</source>
+        <target state="final">Elenco di operazioni</target>
+      </trans-unit>
+      <trans-unit id="list.mapHeader" approved="yes">
+        <source>Map of operations</source>
+        <target state="final">Mappa di operazioni</target>
+      </trans-unit>
+      <trans-unit id="statistics.header" approved="yes">
+        <source>Statistics of operations</source>
+        <target state="final">Statistiche di operazioni</target>
+      </trans-unit>
+      <trans-unit id="statistics.dataTable.header" approved="yes">
+        <source>Table with data</source>
+        <target state="final">Tabella con dati</target>
+      </trans-unit>
+      <trans-unit id="statistics.sum.header" approved="yes">
+        <source>Sum</source>
+        <target state="final">Totale</target>
+      </trans-unit>
+      <trans-unit id="statistics.chart.header" approved="yes">
+        <source>Chart</source>
+        <target state="final">Diagramma</target>
+      </trans-unit>
+      <trans-unit id="backToList" approved="yes">
+        <source>back to list</source>
+        <target state="final">torna alla lista</target>
+      </trans-unit>
+      <trans-unit id="tx_operations_domain_model_operation" approved="yes">
+        <source>Operation</source>
+        <target state="final">Operazione</target>
+      </trans-unit>
+      <trans-unit id="tx_operations_domain_model_operation.number" approved="yes">
+        <source>Operation number</source>
+        <target state="final">Numero dell'operazione</target>
+      </trans-unit>
+      <trans-unit id="tx_operations_domain_model_operation.title" approved="yes">
+        <source>Title</source>
+        <target state="final">Titolo</target>
+      </trans-unit>
+      <trans-unit id="tx_operations_domain_model_operation.location" approved="yes">
+        <source>Location of operation</source>
+        <target state="final">Posizione</target>
+      </trans-unit>
+      <trans-unit id="tx_operations_domain_model_operation.begin" approved="yes">
+        <source>Begin</source>
+        <target state="final">Inizio dell’operazione</target>
+      </trans-unit>
+      <trans-unit id="tx_operations_domain_model_operation.end" approved="yes">
+        <source>Ending</source>
+        <target state="final">Fine</target>
+      </trans-unit>
+      <trans-unit id="tx_operations_domain_model_operation.report" approved="yes">
+        <source>Operation report</source>
+        <target state="final">Rapporto di operazione</target>
+      </trans-unit>
+      <trans-unit id="tx_operations_domain_model_operation.longitude" approved="yes">
+        <source>Longitude</source>
+        <target state="final">Longitudine</target>
+      </trans-unit>
+      <trans-unit id="tx_operations_domain_model_operation.latitude" approved="yes">
+        <source>Latitude</source>
+        <target state="final">Latitudine</target>
+      </trans-unit>
+      <trans-unit id="tx_operations_domain_model_operation.zoom" approved="yes">
+        <source>Zoom for maps</source>
+        <target state="final">Zoom per le mappe</target>
+      </trans-unit>
+      <trans-unit id="tx_operations_domain_model_operation.media" approved="yes">
+        <source>Media of operation</source>
+        <target state="final">Media di operazione</target>
+      </trans-unit>
+      <trans-unit id="tx_operations_domain_model_operation.type" approved="yes">
+        <source>Type of operation</source>
+        <target state="final">Tipo di operazione</target>
+      </trans-unit>
+      <trans-unit id="tx_operations_domain_model_operation.assistance" approved="yes">
+        <source>Assistance to this operation</source>
+        <target state="final">Assistenza a questa operazione</target>
+      </trans-unit>
+      <trans-unit id="tx_operations_domain_model_operation.vehicles" approved="yes">
+        <source>Vehicles used on this operation</source>
+        <target state="final">Veicoli utilizzati per questa operazione</target>
+      </trans-unit>
+      <trans-unit id="tx_operations_domain_model_operation.resources" approved="yes">
+        <source>Resources</source>
+        <target state="final">Utensili</target>
+      </trans-unit>
+      <trans-unit id="tx_operations_domain_model_assistance" approved="yes">
+        <source>Assistance</source>
+        <target state="final">Assistenza</target>
+      </trans-unit>
+      <trans-unit id="tx_operations_domain_model_assistance.title" approved="yes">
+        <source>Title of the assistance</source>
+        <target state="final">Titolo dell' assistenza</target>
+      </trans-unit>
+      <trans-unit id="tx_operations_domain_model_assistance.description" approved="yes">
+        <source>Description of assistance</source>
+        <target state="final">Descrizione dell' assistenza</target>
+      </trans-unit>
+      <trans-unit id="tx_operations_domain_model_assistance.link" approved="yes">
+        <source>A website url</source>
+        <target state="final">Un url del sito web</target>
+      </trans-unit>
+      <trans-unit id="tx_operations_domain_model_vehicle" approved="yes">
+        <source>Vehicle</source>
+        <target state="final">Veicolo</target>
+      </trans-unit>
+      <trans-unit id="tx_operations_domain_model_vehicle.title" approved="yes">
+        <source>Title of vehicle</source>
+        <target state="final">Titolo del veicolo</target>
+      </trans-unit>
+      <trans-unit id="tx_operations_domain_model_vehicle.short" approved="yes">
+        <source>Abbreviation of vehicle</source>
+        <target state="final">Abbreviazione del veicolo</target>
+      </trans-unit>
+      <trans-unit id="tx_operations_domain_model_vehicle.description" approved="yes">
+        <source>Description of vehicle</source>
+        <target state="final">Descrizione del veicolo</target>
+      </trans-unit>
+      <trans-unit id="tx_operations_domain_model_vehicle.media" approved="yes">
+        <source>Media of vehicle</source>
+        <target state="final">Media del veicolo</target>
+      </trans-unit>
+      <trans-unit id="tx_operations_domain_model_resources" approved="yes">
+        <source>Resources</source>
+        <target state="final">Utensili</target>
+      </trans-unit>
+      <trans-unit id="tx_operations_domain_model_resources.title" approved="yes">
+        <source>Title of resource</source>
+        <target state="final">Titolo del utensili</target>
+      </trans-unit>
+      <trans-unit id="tx_operations_domain_model_resources.short" approved="yes">
+        <source>Abbreviation title</source>
+        <target state="final">Titolo di abbreviazione</target>
+      </trans-unit>
+      <trans-unit id="tx_operations_domain_model_resources.description" approved="yes">
+        <source>Description of resource</source>
+        <target state="final">Descrizione dell' utensili</target>
+      </trans-unit>
+      <trans-unit id="tx_operations_domain_model_resources.media" approved="yes">
+        <source>Media of resource</source>
+        <target state="final">Media del utensili</target>
+      </trans-unit>
+      <trans-unit id="tx_operations_domain_model_type" approved="yes">
+        <source>Type</source>
+        <target state="final">Tipo</target>
+      </trans-unit>
+      <trans-unit id="tx_operations_domain_model_type.title" approved="yes">
+        <source>Operation type</source>
+        <target state="final">Tipo di operazione</target>
+      </trans-unit>
+      <trans-unit id="tx_operations_domain_model_type.image" approved="yes">
+        <source>icon for use in list</source>
+        <target state="final">icona da usare nella lista</target>
+      </trans-unit>
+      <trans-unit id="emptyResult" approved="yes">
+        <source>No results</source>
+        <target state="final">Nessun risultato</target>
+      </trans-unit>
+      <trans-unit id="noReport" approved="yes">
+        <source>Sorry, there is no report here</source>
+        <target state="final">Scusate, non c'è nessun rapporto qui</target>
+      </trans-unit>
+      <trans-unit id="filter" approved="yes">
+        <source>Filter the results</source>
+        <target state="final">Filtra i risultati</target>
+      </trans-unit>
+      <trans-unit id="filter.labelYear" approved="yes">
+        <source>Select year</source>
+        <target state="final">Seleziona anno</target>
+      </trans-unit>
+      <trans-unit id="filter.select.first" approved="yes">
+        <source>Please choose...</source>
+        <target state="final">Scegli per favore...</target>
+      </trans-unit>
+      <trans-unit id="filter.selectYear.first" approved="yes">
+        <source>Choose year..</source>
+        <target state="final">Scegli anno...</target>
+      </trans-unit>
+      <trans-unit id="filter.selectType.first" approved="yes">
+        <source>Choose Type...</source>
+        <target state="final">Scegli tipo...</target>
+      </trans-unit>
+      <trans-unit id="filter.selectCategory.first" approved="yes">
+        <source>Choose Category...</source>
+        <target state="final">Scegli categoria...</target>
+      </trans-unit>
+      <trans-unit id="filter.searchstring.placeholder" approved="yes">
+        <source>searching for...</source>
+        <target state="final">cercare...</target>
+      </trans-unit>
+      <trans-unit id="filter.submit" approved="yes">
+        <source>Send</source>
+        <target state="final">Invia</target>
+      </trans-unit>
+      <trans-unit id="filter.reset" approved="yes">
+        <source>Reset filter</source>
+        <target state="final">Resetta filtri</target>
+      </trans-unit>
+      <trans-unit id="operationsFound" approved="yes">
+        <source>operations found</source>
+        <target state="final">operazioni trovate</target>
+      </trans-unit>
+      <trans-unit id="singleOperationFound" approved="yes">
+        <source>operation found</source>
+        <target state="final">operazione trovata</target>
+      </trans-unit>
+      <trans-unit id="backToOperation" approved="yes">
+        <source>back to operation</source>
+        <target state="final">indietro all'operazione</target>
+      </trans-unit>
+      <trans-unit id="backToResources" approved="yes">
+        <source>back to resources</source>
+        <target state="final">indietro ai utensili</target>
+      </trans-unit>
+      <trans-unit id="backToVehicles" approved="yes">
+        <source>back to vehicles</source>
+        <target state="final">indietro ai veicoli</target>
+      </trans-unit>
+      <trans-unit id="back" approved="yes">
+        <source>back</source>
+        <target state="final">indietro</target>
+      </trans-unit>
+      <trans-unit id="map.noscript" approved="yes">
+        <source>Please activate javascript to show map</source>
+        <target state="final">Attiva javascript per mostrare la mappa</target>
+      </trans-unit>
+      <trans-unit id="update.ScriptDo" approved="yes">
+        <source>This script will do the following:</source>
+        <target state="final">Questo script farà quanto segue:</target>
+      </trans-unit>
+      <trans-unit id="update.Rename" approved="yes">
+        <source>Rename database table</source>
+        <target state="final">Rinomina tabella database</target>
+      </trans-unit>
+      <trans-unit id="update.Attention" approved="yes">
+        <source><b>Attention!</b> Please make a backup of your database before running!</source>
+        <target state="final">&lt;b&gt;Attenzione!&lt;/b&gt; Si prega di fare un backup del database prima di eseguire!</target>
+      </trans-unit>
+      <trans-unit id="update.NotNeeded" approved="yes">
+        <source>Database tables are already renamed. No update script needed.</source>
+        <target state="final">Le tabelle del database sono già rinominate. Non è necessario uno script di aggiornamento.</target>
+      </trans-unit>
+      <trans-unit id="update.Button" approved="yes">
+        <source>Update</source>
+        <target state="final">Aggiornamento</target>
+      </trans-unit>
+      <trans-unit id="noData" approved="yes">
+        <source>No data available</source>
+        <target state="final">Nessun dato</target>
+      </trans-unit>
+      <trans-unit id="list.vehicles.defaultImage.title" approved="yes">
+        <source>Default image (vehicles) if no image available.</source>
+        <target state="final">Immagine predefinita (veicoli) se non è disponibile nessuna immagine.</target>
+      </trans-unit>
+      <trans-unit id="meta.operation-time" approved="yes">
+        <source>Operating time</source>
+        <target state="final">Tempo di esecuzione</target>
+      </trans-unit>
+      <trans-unit id="meta.operation-begin" approved="yes">
+        <source>Begin</source>
+        <target state="final">Inizio dell’operazione</target>
+      </trans-unit>
+      <trans-unit id="meta.operation-end" approved="yes">
+        <source>End</source>
+        <target state="final">Fine dell’operazione</target>
+      </trans-unit>
+      <trans-unit id="meta.categories" approved="yes">
+        <source>Categories</source>
+        <target state="final">Categorie</target>
+      </trans-unit>
+      <trans-unit id="pagination.visibleOperations" approved="yes">
+        <source>Visible Operations</source>
+        <target state="final">Operazioni visibili</target>
+      </trans-unit>
+      <trans-unit id="pagination.first" approved="yes">
+        <source>First</source>
+        <target state="final">Primo</target>
+      </trans-unit>
+      <trans-unit id="pagination.previous" approved="yes">
+        <source>Previous</source>
+        <target state="final">Precedente</target>
+      </trans-unit>
+      <trans-unit id="pagination.next" approved="yes">
+        <source>Next</source>
+        <target state="final">Prossimo</target>
+      </trans-unit>
+      <trans-unit id="pagination.last" approved="yes">
+        <source>Last</source>
+        <target state="final">Ultimo</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>
